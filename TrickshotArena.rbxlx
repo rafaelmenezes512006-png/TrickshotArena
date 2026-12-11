@@ -1,0 +1,4803 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+	<External>null</External>
+	<External>nil</External>
+	<Item class="Workspace" referent="RBX_WORKSPACE">
+		<Properties>
+			<string name="Name">Workspace</string>
+		</Properties>
+	</Item>
+	<Item class="Lighting" referent="RBX_LIGHTING">
+		<Properties>
+			<string name="Name">Lighting</string>
+		</Properties>
+	</Item>
+	<Item class="ReplicatedStorage" referent="RBX_RS">
+		<Properties>
+			<string name="Name">ReplicatedStorage</string>
+		</Properties>
+		<Item class="Folder" referent="RBX_REMOTES">
+			<Properties>
+				<string name="Name">Remotes</string>
+			</Properties>
+			<Item class="RemoteEvent" referent="RBX_REM_QueueEvent">
+				<Properties>
+					<string name="Name">QueueEvent</string>
+				</Properties>
+			</Item>
+			<Item class="RemoteEvent" referent="RBX_REM_QueueStatus">
+				<Properties>
+					<string name="Name">QueueStatus</string>
+				</Properties>
+			</Item>
+			<Item class="RemoteEvent" referent="RBX_REM_FireWeapon">
+				<Properties>
+					<string name="Name">FireWeapon</string>
+				</Properties>
+			</Item>
+			<Item class="RemoteEvent" referent="RBX_REM_SwitchWeapon">
+				<Properties>
+					<string name="Name">SwitchWeapon</string>
+				</Properties>
+			</Item>
+			<Item class="RemoteEvent" referent="RBX_REM_DashEvent">
+				<Properties>
+					<string name="Name">DashEvent</string>
+				</Properties>
+			</Item>
+			<Item class="RemoteEvent" referent="RBX_REM_CombatFX">
+				<Properties>
+					<string name="Name">CombatFX</string>
+				</Properties>
+			</Item>
+			<Item class="RemoteEvent" referent="RBX_REM_HitFeedback">
+				<Properties>
+					<string name="Name">HitFeedback</string>
+				</Properties>
+			</Item>
+			<Item class="RemoteEvent" referent="RBX_REM_AnnounceEvent">
+				<Properties>
+					<string name="Name">AnnounceEvent</string>
+				</Properties>
+			</Item>
+			<Item class="RemoteEvent" referent="RBX_REM_CrateEvent">
+				<Properties>
+					<string name="Name">CrateEvent</string>
+				</Properties>
+			</Item>
+		</Item>
+		<Item class="Folder" referent="RBX_MODULES">
+			<Properties>
+				<string name="Name">Modules</string>
+			</Properties>
+		<Item class="ModuleScript" referent="RBX_MOD_MATCH">
+			<Properties>
+				<string name="Name">MatchConfig</string>
+				<ProtectedString name="Source"><![CDATA[return {
+	Mode = "1v1",
+	MinimumPlayers = 2,
+	MaximumPlayers = 2,
+	RoundSeconds = 180,
+	ArenaName = "Arena1",
+	KillsToWin = 10,
+	RespawnSeconds = 2.5,
+	CrystalSpawnInterval = 12,
+	MaxCrystals = 3,
+}
+]]></ProtectedString>
+			</Properties>
+		</Item>
+		<Item class="ModuleScript" referent="RBX_MOD_WEAPON">
+			<Properties>
+				<string name="Name">WeaponConfig</string>
+				<ProtectedString name="Source"><![CDATA[local WeaponConfig = {}
+
+WeaponConfig.Weapons = {
+	PulseRail = {
+		Name = "Pistola Tática",
+		Slot = 1,
+		Type = "Beam",
+		Damage = 38,
+		HeadshotMult = 2.0,
+		FireRate = 0.28,
+		MaxBounces = 1,
+		BounceDamageMult = 1.15,
+		Range = 300,
+		Pellets = 1,
+		SpreadDeg = 0.6,
+		ZoomFOV = 62,
+		ImpulseSelf = 0,
+		Color = Color3.fromRGB(255, 210, 130),
+	},
+	ScatterCannon = {
+		Name = "Scatter Cannon",
+		Slot = 2,
+		Type = "Beam",
+		Damage = 16,
+		HeadshotMult = 1.6,
+		FireRate = 0.78,
+		MaxBounces = 1,
+		BounceDamageMult = 1.1,
+		Range = 100,
+		Pellets = 7,
+		SpreadDeg = 6.0,
+		ZoomFOV = 75,
+		ImpulseSelf = 32,
+		Color = Color3.fromRGB(255, 175, 90),
+	},
+	RicochetDisc = {
+		Name = "Granada",
+		Slot = 3,
+		Type = "Projectile",
+		Damage = 85,
+		HeadshotMult = 1.2,
+		FireRate = 1.35,
+		MaxBounces = 4,
+		BounceDamageMult = 1.0,
+		Speed = 95,
+		Radius = 16,
+		Lifetime = 2.2,
+		ZoomFOV = 75,
+		ImpulseSelf = 0,
+		Color = Color3.fromRGB(95, 115, 80),
+	},
+	DashBlade = {
+		Name = "Faca de Mão",
+		Slot = 4,
+		Type = "Melee",
+		Damage = 55,
+		HeadshotMult = 1.5,
+		FireRate = 0.42,
+		Range = 10,
+		DashImpulse = 0,
+		ZoomFOV = 75,
+		Color = Color3.fromRGB(180, 188, 198),
+	},
+}
+
+WeaponConfig.CrateCost = 200
+WeaponConfig.KnifeSkins = {
+	Normal = {
+		Id = "Normal",
+		Name = "Faca Tática",
+		Spin = false,
+		Color = Color3.fromRGB(170, 178, 188),
+		Trail = false,
+	},
+	KarambitSpin = {
+		Id = "KarambitSpin",
+		Name = "Karambit Giratória",
+		Spin = true,
+		Color = Color3.fromRGB(45, 210, 255),
+		Trail = true,
+	},
+	GoldTactical = {
+		Id = "GoldTactical",
+		Name = "Faca Dourada",
+		Spin = true,
+		Color = Color3.fromRGB(255, 200, 50),
+		Trail = true,
+	},
+	ShadowDamascus = {
+		Id = "ShadowDamascus",
+		Name = "Damascus Sombria",
+		Spin = true,
+		Color = Color3.fromRGB(185, 80, 255),
+		Trail = true,
+	},
+}
+
+WeaponConfig.WeaponOrder = { "PulseRail", "ScatterCannon", "RicochetDisc", "DashBlade" }
+
+WeaponConfig.Tiers = {
+	{ Name = "Novice", MinStreak = 0, WalkSpeed = 18, JumpPower = 52, Color = Color3.fromRGB(200, 210, 225) },
+	{ Name = "Sharpshooter", MinStreak = 2, WalkSpeed = 20, JumpPower = 55, Color = Color3.fromRGB(0, 220, 255) },
+	{ Name = "Trickster", MinStreak = 4, WalkSpeed = 22, JumpPower = 58, Color = Color3.fromRGB(60, 255, 140) },
+	{ Name = "Deadeye", MinStreak = 6, WalkSpeed = 24, JumpPower = 60, Color = Color3.fromRGB(255, 210, 40) },
+	{ Name = "Phantom", MinStreak = 8, WalkSpeed = 26, JumpPower = 62, Color = Color3.fromRGB(185, 90, 255) },
+	{ Name = "Apex", MinStreak = 10, WalkSpeed = 28, JumpPower = 65, Color = Color3.fromRGB(255, 75, 120) },
+	{ Name = "Mythic", MinStreak = 13, WalkSpeed = 30, JumpPower = 68, Color = Color3.fromRGB(255, 245, 160) },
+}
+
+function WeaponConfig.GetTierForStreak(streak: number): (number, { [string]: any })
+	local value = streak or 0
+	local chosenIndex = 1
+	local chosenTier = WeaponConfig.Tiers[1]
+
+	for i, tier in ipairs(WeaponConfig.Tiers) do
+		if value >= tier.MinStreak then
+			chosenIndex = i
+			chosenTier = tier
+		end
+	end
+
+	return chosenIndex, chosenTier
+end
+
+return WeaponConfig
+]]></ProtectedString>
+			</Properties>
+		</Item>
+		</Item>
+	</Item>
+	<Item class="ServerScriptService" referent="RBX_SSS">
+		<Properties>
+			<string name="Name">ServerScriptService</string>
+		</Properties>
+		<Item class="Script" referent="RBX_SRV_ILUM">
+			<Properties>
+				<string name="Name">Iluminacao</string>
+				<ProtectedString name="Source"><![CDATA[local Lighting = game:GetService("Lighting")
+
+local function getOrCreate(parent: Instance, className: string, name: string)
+	local existing = parent:FindFirstChild(name)
+	if existing and existing:IsA(className) then
+		return existing
+	end
+	if existing then
+		existing:Destroy()
+	end
+	local inst = Instance.new(className)
+	inst.Name = name
+	inst.Parent = parent
+	return inst
+end
+
+-- Realistic tactical afternoon lighting
+Lighting.ClockTime = 15.5
+Lighting.GeographicLatitude = 35
+Lighting.Brightness = 2.6
+Lighting.Ambient = Color3.fromRGB(72, 76, 84)
+Lighting.OutdoorAmbient = Color3.fromRGB(128, 134, 144)
+Lighting.ColorShift_Top = Color3.fromRGB(255, 242, 224)
+Lighting.ColorShift_Bottom = Color3.fromRGB(68, 74, 86)
+Lighting.FogColor = Color3.fromRGB(198, 206, 214)
+Lighting.FogStart = 220
+Lighting.FogEnd = 1100
+Lighting.GlobalShadows = true
+Lighting.ShadowSoftness = 0.2
+Lighting.ExposureCompensation = 0.05
+Lighting.EnvironmentDiffuseScale = 0.75
+Lighting.EnvironmentSpecularScale = 0.65
+
+local atmosphere = getOrCreate(Lighting, "Atmosphere", "ArenaAtmosphere")
+atmosphere.Density = 0.28
+atmosphere.Offset = 0.1
+atmosphere.Color = Color3.fromRGB(205, 214, 224)
+atmosphere.Decay = Color3.fromRGB(130, 140, 155)
+atmosphere.Glare = 0.2
+atmosphere.Haze = 1.1
+
+local bloom = getOrCreate(Lighting, "BloomEffect", "ArenaBloom")
+bloom.Enabled = true
+bloom.Intensity = 0.35
+bloom.Size = 20
+bloom.Threshold = 1.2
+
+local sunRays = getOrCreate(Lighting, "SunRaysEffect", "ArenaSunRays")
+sunRays.Enabled = true
+sunRays.Intensity = 0.12
+sunRays.Spread = 0.55
+
+local colorCorrection = getOrCreate(Lighting, "ColorCorrectionEffect", "ArenaColorCorrection")
+colorCorrection.Enabled = true
+colorCorrection.Brightness = 0.01
+colorCorrection.Contrast = 0.12
+colorCorrection.Saturation = 0.05
+colorCorrection.TintColor = Color3.fromRGB(255, 250, 244)
+
+local terrain = workspace:FindFirstChildOfClass("Terrain")
+if terrain then
+	local clouds = getOrCreate(terrain, "Clouds", "ArenaClouds")
+	clouds.Enabled = true
+	clouds.Cover = 0.45
+	clouds.Density = 0.35
+	clouds.Color = Color3.fromRGB(245, 245, 248)
+end
+]]></ProtectedString>
+			</Properties>
+		</Item>
+		<Item class="Script" referent="RBX_SRV_ARENA">
+			<Properties>
+				<string name="Name">ArenaBuilder</string>
+				<ProtectedString name="Source"><![CDATA[local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local COLOR_ASPHALT = Color3.fromRGB(44, 46, 50)
+local COLOR_CONCRETE = Color3.fromRGB(92, 95, 98)
+local COLOR_DARK_CONCRETE = Color3.fromRGB(58, 60, 64)
+local COLOR_METAL = Color3.fromRGB(74, 78, 84)
+local COLOR_CRATE_OLIVE = Color3.fromRGB(78, 86, 68)
+local COLOR_CRATE_TAN = Color3.fromRGB(128, 114, 92)
+local COLOR_ACCENT_BLUE = Color3.fromRGB(70, 175, 220)
+local COLOR_ACCENT_AMBER = Color3.fromRGB(235, 165, 55)
+
+local function getCombatFX(): RemoteEvent?
+	local remotes = ReplicatedStorage:FindFirstChild("Remotes")
+	if remotes then
+		local fx = remotes:FindFirstChild("CombatFX")
+		if fx and fx:IsA("RemoteEvent") then
+			return fx
+		end
+	end
+	return nil
+end
+
+local function makePart(props: { [string]: any }): Part
+	local part = Instance.new("Part")
+	part.Anchored = true
+	part.TopSurface = Enum.SurfaceType.Smooth
+	part.BottomSurface = Enum.SurfaceType.Smooth
+	for key, val in pairs(props) do
+		(part :: any)[key] = val
+	end
+	return part
+end
+
+local function addPaintedStrip(parent: Instance, size: Vector3, cframe: CFrame, color: Color3, name: string?, material: Enum.Material?)
+	local strip = makePart({
+		Name = name or "TacticalStrip",
+		Size = size,
+		CFrame = cframe,
+		Color = color,
+		Material = material or Enum.Material.SmoothPlastic,
+		CanCollide = false,
+	})
+	strip.Parent = parent
+	return strip
+end
+
+local function addNeonTrim(parent: Instance, size: Vector3, cframe: CFrame, color: Color3, name: string?)
+	local trim = makePart({
+		Name = name or "AccentStrip",
+		Size = size,
+		CFrame = cframe,
+		Color = color,
+		Material = Enum.Material.Neon,
+		CanCollide = false,
+	})
+	trim.Parent = parent
+	return trim
+end
+
+local function createRicochetPanel(parent: Instance, cframe: CFrame, size: Vector3, accentColor: Color3, name: string)
+	local panel = makePart({
+		Name = name,
+		Size = size,
+		CFrame = cframe,
+		Color = Color3.fromRGB(150, 170, 185),
+		Material = Enum.Material.Glass,
+		Transparency = 0.45,
+		Reflectance = 0.3,
+		CanCollide = true,
+	})
+	panel:SetAttribute("RicochetWall", true)
+	panel.Parent = parent
+
+	-- Subtle tactical accent strips so ricochet affordance stays clear
+	local frameThickness = 0.25
+	addNeonTrim(panel, Vector3.new(size.X + 0.15, frameThickness, size.Z + 0.15), cframe * CFrame.new(0, size.Y * 0.5, 0), accentColor, name .. "_Top")
+	addNeonTrim(panel, Vector3.new(size.X + 0.15, frameThickness, size.Z + 0.15), cframe * CFrame.new(0, -size.Y * 0.5, 0), accentColor, name .. "_Bot")
+	return panel
+end
+
+local function hookJumpPad(pad: Part, boostY: number, forwardBoost: number?)
+	local debounce: { [Player]: number } = {}
+	pad.Touched:Connect(function(hit)
+		local character = hit.Parent
+		if not character then
+			return
+		end
+		local player = Players:GetPlayerFromCharacter(character)
+		local root = character:FindFirstChild("HumanoidRootPart")
+		local humanoid = character:FindFirstChildOfClass("Humanoid")
+		if not root or not root:IsA("BasePart") or not humanoid or humanoid.Health <= 0 then
+			return
+		end
+
+		local key = player or (character :: any)
+		local now = os.clock()
+		if debounce[key] and now - debounce[key] < 0.45 then
+			return
+		end
+		debounce[key] = now
+
+		local vel = root.AssemblyLinearVelocity
+		local horiz = Vector3.new(vel.X, 0, vel.Z)
+		if forwardBoost and forwardBoost > 0 and horiz.Magnitude > 1 then
+			horiz = horiz.Unit * (horiz.Magnitude + forwardBoost)
+		end
+		root.AssemblyLinearVelocity = Vector3.new(horiz.X, boostY, horiz.Z)
+
+		local fx = getCombatFX()
+		if fx then
+			fx:FireAllClients("JumpPad", {
+				Position = pad.Position,
+				Color = pad.Color,
+			})
+		end
+	end)
+end
+
+local function createJumpPad(parent: Instance, position: Vector3, color: Color3, name: string, boostY: number)
+	local base = makePart({
+		Name = name .. "_Base",
+		Size = Vector3.new(9, 0.6, 9),
+		Position = position,
+		Color = COLOR_METAL,
+		Material = Enum.Material.DiamondPlate,
+	})
+	base.Parent = parent
+
+	local pad = makePart({
+		Name = name,
+		Size = Vector3.new(6.5, 0.35, 6.5),
+		Position = position + Vector3.new(0, 0.35, 0),
+		Color = COLOR_DARK_CONCRETE,
+		Material = Enum.Material.Metal,
+		CanCollide = false,
+	})
+	pad:SetAttribute("JumpPad", true)
+	pad.Parent = parent
+
+	-- Subtle accent ring on JumpPad for clear affordance
+	addNeonTrim(pad, Vector3.new(6.8, 0.14, 0.28), CFrame.new(position + Vector3.new(0, 0.52, 3.25)), color, name .. "_StripN")
+	addNeonTrim(pad, Vector3.new(6.8, 0.14, 0.28), CFrame.new(position + Vector3.new(0, 0.52, -3.25)), color, name .. "_StripS")
+	addNeonTrim(pad, Vector3.new(0.28, 0.14, 6.8), CFrame.new(position + Vector3.new(3.25, 0.52, 0)), color, name .. "_StripE")
+	addNeonTrim(pad, Vector3.new(0.28, 0.14, 6.8), CFrame.new(position + Vector3.new(-3.25, 0.52, 0)), color, name .. "_StripW")
+
+	hookJumpPad(pad, boostY, 12)
+	return pad
+end
+
+local function createRamp(parent: Instance, startPos: Vector3, endPos: Vector3, width: number, color: Color3, name: string)
+	local diff = endPos - startPos
+	local length = diff.Magnitude
+	local mid = (startPos + endPos) * 0.5
+	local cf = CFrame.lookAt(mid, endPos)
+	local ramp = makePart({
+		Name = name,
+		Size = Vector3.new(width, 1.2, length),
+		CFrame = cf,
+		Color = COLOR_METAL,
+		Material = Enum.Material.DiamondPlate,
+	})
+	ramp.Parent = parent
+	addPaintedStrip(ramp, Vector3.new(width, 0.2, 0.4), cf * CFrame.new(0, 0.62, -length * 0.48), color, name .. "_Edge")
+	return ramp
+end
+
+local function createIndustrialCrate(parent: Instance, position: Vector3, size: Vector3, color: Color3, material: Enum.Material, yawDeg: number, name: string)
+	local crate = makePart({
+		Name = name,
+		Size = size,
+		CFrame = CFrame.new(position) * CFrame.Angles(0, math.rad(yawDeg), 0),
+		Color = color,
+		Material = material,
+	})
+	crate.Parent = parent
+	return crate
+end
+
+local function buildArena1()
+	local arena = workspace:FindFirstChild("Arena1")
+	if arena and arena:GetAttribute("ArenaBuilt") then
+		return
+	end
+	if not arena then
+		arena = Instance.new("Folder")
+		arena.Name = "Arena1"
+		arena.Parent = workspace
+	end
+
+	-- Main floor (150x2x150) at (0,0,0) - dark tactical asphalt
+	local floor = makePart({
+		Name = "ArenaFloor",
+		Size = Vector3.new(150, 2, 150),
+		Position = Vector3.new(0, 0, 0),
+		Color = COLOR_ASPHALT,
+		Material = Enum.Material.Asphalt,
+	})
+	floor.Parent = arena
+
+	-- Painted tactical floor border & court lines
+	addPaintedStrip(arena, Vector3.new(150, 0.12, 1.5), CFrame.new(0, 1.04, 74.25), COLOR_ACCENT_AMBER, "BorderN")
+	addPaintedStrip(arena, Vector3.new(150, 0.12, 1.5), CFrame.new(0, 1.04, -74.25), COLOR_ACCENT_AMBER, "BorderS")
+	addPaintedStrip(arena, Vector3.new(1.5, 0.12, 150), CFrame.new(74.25, 1.04, 0), COLOR_ACCENT_AMBER, "BorderE")
+	addPaintedStrip(arena, Vector3.new(1.5, 0.12, 150), CFrame.new(-74.25, 1.04, 0), COLOR_ACCENT_AMBER, "BorderW")
+
+	addPaintedStrip(arena, Vector3.new(146, 0.06, 0.4), CFrame.new(0, 1.03, 0), Color3.fromRGB(165, 168, 172), "CenterLineX")
+	addPaintedStrip(arena, Vector3.new(0.4, 0.06, 146), CFrame.new(0, 1.03, 0), Color3.fromRGB(165, 168, 172), "CenterLineZ")
+
+	-- Perimeter walls (height 32) - tactical concrete
+	local wallHeight = 32
+	local wallConfigs = {
+		{ Name = "WallNorth", Size = Vector3.new(154, wallHeight, 2), Pos = Vector3.new(0, wallHeight * 0.5, -76) },
+		{ Name = "WallSouth", Size = Vector3.new(154, wallHeight, 2), Pos = Vector3.new(0, wallHeight * 0.5, 76) },
+		{ Name = "WallEast", Size = Vector3.new(2, wallHeight, 154), Pos = Vector3.new(76, wallHeight * 0.5, 0) },
+		{ Name = "WallWest", Size = Vector3.new(2, wallHeight, 154), Pos = Vector3.new(-76, wallHeight * 0.5, 0) },
+	}
+	for _, w in ipairs(wallConfigs) do
+		local wall = makePart({
+			Name = w.Name,
+			Size = w.Size,
+			Position = w.Pos,
+			Color = COLOR_CONCRETE,
+			Material = Enum.Material.Concrete,
+		})
+		wall.Parent = arena
+		addPaintedStrip(wall, Vector3.new(w.Size.X, 0.6, w.Size.Z), CFrame.new(w.Pos + Vector3.new(0, wallHeight * 0.5 + 0.3, 0)), COLOR_DARK_CONCRETE, w.Name .. "_Crown", Enum.Material.Metal)
+	end
+
+	-- Angled RicochetWall panels at 4 corners and 4 mid-sides
+	local cornerOffset = 66
+	local cornerAngles = {
+		{ Pos = Vector3.new(-cornerOffset, 15, -cornerOffset), Yaw = math.rad(45), Color = COLOR_ACCENT_BLUE },
+		{ Pos = Vector3.new(cornerOffset, 15, -cornerOffset), Yaw = math.rad(-45), Color = COLOR_ACCENT_AMBER },
+		{ Pos = Vector3.new(-cornerOffset, 15, cornerOffset), Yaw = math.rad(-45), Color = COLOR_ACCENT_AMBER },
+		{ Pos = Vector3.new(cornerOffset, 15, cornerOffset), Yaw = math.rad(45), Color = COLOR_ACCENT_BLUE },
+	}
+	for i, c in ipairs(cornerAngles) do
+		local cf = CFrame.new(c.Pos) * CFrame.Angles(0, c.Yaw, 0)
+		createRicochetPanel(arena, cf, Vector3.new(24, 26, 1.2), c.Color, "RicochetCorner" .. i)
+	end
+
+	local midPanels = {
+		{ Pos = Vector3.new(0, 14, -71), Rot = CFrame.Angles(math.rad(14), 0, 0), Color = COLOR_ACCENT_AMBER },
+		{ Pos = Vector3.new(0, 14, 71), Rot = CFrame.Angles(math.rad(-14), 0, 0), Color = COLOR_ACCENT_AMBER },
+		{ Pos = Vector3.new(-71, 14, 0), Rot = CFrame.Angles(0, math.rad(90), 0) * CFrame.Angles(math.rad(14), 0, 0), Color = COLOR_ACCENT_BLUE },
+		{ Pos = Vector3.new(71, 14, 0), Rot = CFrame.Angles(0, math.rad(-90), 0) * CFrame.Angles(math.rad(14), 0, 0), Color = COLOR_ACCENT_BLUE },
+	}
+	for i, m in ipairs(midPanels) do
+		createRicochetPanel(arena, CFrame.new(m.Pos) * m.Rot, Vector3.new(28, 20, 1.2), m.Color, "RicochetMid" .. i)
+	end
+
+	-- 4 Corner Sniper Towers (elevated platforms at y=16) with ramps
+	local towerPositions = {
+		{ Pos = Vector3.new(-52, 16, -52), RampStart = Vector3.new(-30, 1, -52), RampEnd = Vector3.new(-42, 16, -52) },
+		{ Pos = Vector3.new(52, 16, -52), RampStart = Vector3.new(30, 1, -52), RampEnd = Vector3.new(42, 16, -52) },
+		{ Pos = Vector3.new(-52, 16, 52), RampStart = Vector3.new(-30, 1, 52), RampEnd = Vector3.new(-42, 16, 52) },
+		{ Pos = Vector3.new(52, 16, 52), RampStart = Vector3.new(30, 1, 52), RampEnd = Vector3.new(42, 16, 52) },
+	}
+	for i, t in ipairs(towerPositions) do
+		local plat = makePart({
+			Name = "SniperTower" .. i,
+			Size = Vector3.new(20, 2, 20),
+			Position = t.Pos,
+			Color = COLOR_METAL,
+			Material = Enum.Material.Metal,
+		})
+		plat.Parent = arena
+		addPaintedStrip(plat, Vector3.new(20.4, 0.3, 20.4), CFrame.new(t.Pos + Vector3.new(0, 0.9, 0)), COLOR_DARK_CONCRETE, "TowerTrim" .. i, Enum.Material.Metal)
+		createRamp(arena, t.RampStart, t.RampEnd, 7, COLOR_ACCENT_AMBER, "TowerRamp" .. i)
+	end
+
+	-- Central elevated bridge/platform (y=12) + ramps
+	local centerPlat = makePart({
+		Name = "CenterBridge",
+		Size = Vector3.new(34, 2, 18),
+		Position = Vector3.new(0, 12, 0),
+		Color = COLOR_METAL,
+		Material = Enum.Material.Metal,
+	})
+	centerPlat.Parent = arena
+	addPaintedStrip(centerPlat, Vector3.new(34.4, 0.3, 18.4), CFrame.new(0, 12.9, 0), COLOR_DARK_CONCRETE, "CenterBridgeTrim", Enum.Material.Metal)
+	createRamp(arena, Vector3.new(-36, 1, 0), Vector3.new(-17, 12, 0), 8, COLOR_ACCENT_AMBER, "CenterRampW")
+	createRamp(arena, Vector3.new(36, 1, 0), Vector3.new(17, 12, 0), 8, COLOR_ACCENT_AMBER, "CenterRampE")
+
+	-- Industrial crates & concrete barriers for tactical cover
+	createIndustrialCrate(arena, Vector3.new(-22, 4, -20), Vector3.new(6, 6, 6), COLOR_CRATE_OLIVE, Enum.Material.CorrugatedMetal, 10, "CrateNW")
+	createIndustrialCrate(arena, Vector3.new(22, 4, -20), Vector3.new(6, 6, 6), COLOR_CRATE_TAN, Enum.Material.CorrugatedMetal, -15, "CrateNE")
+	createIndustrialCrate(arena, Vector3.new(-22, 4, 20), Vector3.new(6, 6, 6), COLOR_CRATE_TAN, Enum.Material.CorrugatedMetal, -10, "CrateSW")
+	createIndustrialCrate(arena, Vector3.new(22, 4, 20), Vector3.new(6, 6, 6), COLOR_CRATE_OLIVE, Enum.Material.CorrugatedMetal, 15, "CrateSE")
+	createIndustrialCrate(arena, Vector3.new(0, 3, -34), Vector3.new(12, 4, 2.5), COLOR_CONCRETE, Enum.Material.Concrete, 0, "BarrierN")
+	createIndustrialCrate(arena, Vector3.new(0, 3, 34), Vector3.new(12, 4, 2.5), COLOR_CONCRETE, Enum.Material.Concrete, 0, "BarrierS")
+	createIndustrialCrate(arena, Vector3.new(-46, 3.5, 0), Vector3.new(3, 5, 10), COLOR_CRATE_OLIVE, Enum.Material.CorrugatedMetal, 0, "ContainerW")
+	createIndustrialCrate(arena, Vector3.new(46, 3.5, 0), Vector3.new(3, 5, 10), COLOR_CRATE_OLIVE, Enum.Material.CorrugatedMetal, 0, "ContainerE")
+
+	-- 4 JumpPads launching players upward
+	local jumpPads = {
+		{ Pos = Vector3.new(-32, 1.3, -24), Color = COLOR_ACCENT_BLUE },
+		{ Pos = Vector3.new(32, 1.3, -24), Color = COLOR_ACCENT_BLUE },
+		{ Pos = Vector3.new(-32, 1.3, 24), Color = COLOR_ACCENT_BLUE },
+		{ Pos = Vector3.new(32, 1.3, 24), Color = COLOR_ACCENT_BLUE },
+	}
+	for i, jp in ipairs(jumpPads) do
+		createJumpPad(arena, jp.Pos, jp.Color, "JumpPad" .. i, 78)
+	end
+
+	-- Spawns folder (6 spawns at varied positions/heights)
+	local spawns = arena:FindFirstChild("Spawns")
+	if not spawns then
+		spawns = Instance.new("Folder")
+		spawns.Name = "Spawns"
+		spawns.Parent = arena
+	end
+
+	if #spawns:GetChildren() == 0 then
+		local spawnPoints = {
+			{ Name = "Spawn1", CFrame = CFrame.new(-52, 19, -52) * CFrame.Angles(0, math.rad(-135), 0) },
+			{ Name = "Spawn2", CFrame = CFrame.new(52, 19, 52) * CFrame.Angles(0, math.rad(45), 0) },
+			{ Name = "Spawn3", CFrame = CFrame.new(-52, 19, 52) * CFrame.Angles(0, math.rad(-45), 0) },
+			{ Name = "Spawn4", CFrame = CFrame.new(52, 19, -52) * CFrame.Angles(0, math.rad(135), 0) },
+			{ Name = "Spawn5", CFrame = CFrame.new(0, 4, -56) },
+			{ Name = "Spawn6", CFrame = CFrame.new(0, 15, 0) },
+		}
+		for _, sp in ipairs(spawnPoints) do
+			local spawnPart = makePart({
+				Name = sp.Name,
+				Size = Vector3.new(5, 0.5, 5),
+				CFrame = sp.CFrame,
+				Color = COLOR_ACCENT_BLUE,
+				Material = Enum.Material.SmoothPlastic,
+				Transparency = 0.7,
+				CanCollide = false,
+			})
+			spawnPart.Parent = spawns
+		end
+	end
+
+	arena:SetAttribute("ArenaBuilt", true)
+end
+
+local function createPracticeTarget(parent: Instance, position: Vector3, index: number, color: Color3?, customName: string?)
+	local spawnCFrame = CFrame.new(position)
+	local dummyColor = color or Color3.fromRGB(165, 68, 68)
+	local dummyName = customName or ("PracticeTarget" .. index)
+
+	local model = Instance.new("Model")
+	model.Name = dummyName
+	model:SetAttribute("TargetDummy", true)
+
+	local torso = makePart({
+		Name = "Torso",
+		Size = Vector3.new(2.4, 2.8, 1.2),
+		Position = spawnCFrame.Position + Vector3.new(0, 3.0, 0),
+		Color = dummyColor,
+		Material = Enum.Material.Metal,
+	})
+	torso.Parent = model
+
+	local root = makePart({
+		Name = "HumanoidRootPart",
+		Size = Vector3.new(2.4, 2.8, 1.2),
+		Position = torso.Position,
+		Transparency = 1,
+		CanCollide = false,
+	})
+	root.Parent = model
+
+	local head = makePart({
+		Name = "Head",
+		Size = Vector3.new(1.5, 1.5, 1.5),
+		Shape = Enum.PartType.Ball,
+		Position = spawnCFrame.Position + Vector3.new(0, 5.2, 0),
+		Color = Color3.fromRGB(220, 175, 70),
+		Material = Enum.Material.SmoothPlastic,
+	})
+	head.Parent = model
+
+	local pedestal = makePart({
+		Name = "Pedestal",
+		Size = Vector3.new(3.2, 1.4, 3.2),
+		Position = spawnCFrame.Position + Vector3.new(0, 0.9, 0),
+		Color = COLOR_METAL,
+		Material = Enum.Material.Metal,
+	})
+	pedestal.Parent = model
+
+	local humanoid = Instance.new("Humanoid")
+	humanoid.MaxHealth = 100
+	humanoid.Health = 100
+	humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+	humanoid.Parent = model
+
+	model.PrimaryPart = root
+	model.Parent = parent
+
+	-- Auto-respawn dummy by destroying and recreating a fresh model after 2.5s
+	humanoid.Died:Connect(function()
+		torso.Transparency = 0.8
+		head.Transparency = 0.8
+		torso.CanCollide = false
+		head.CanCollide = false
+		task.delay(2.5, function()
+			local targetParent = model.Parent
+			if model.Parent then
+				model:Destroy()
+			end
+			if targetParent and targetParent.Parent then
+				createPracticeTarget(targetParent, spawnCFrame.Position, index, dummyColor, dummyName)
+			end
+		end)
+	end)
+
+	return model
+end
+
+local function buildLobby()
+	local lobby = workspace:FindFirstChild("Lobby")
+	if lobby and lobby:GetAttribute("ArenaBuilt") then
+		return
+	end
+	if not lobby then
+		lobby = Instance.new("Folder")
+		lobby.Name = "Lobby"
+		lobby.Parent = workspace
+	end
+
+	-- Floor at (0, 0, 120) sized (60, 1, 50)
+	local floor = makePart({
+		Name = "LobbyFloor",
+		Size = Vector3.new(60, 1, 50),
+		Position = Vector3.new(0, 0, 120),
+		Color = COLOR_ASPHALT,
+		Material = Enum.Material.Concrete,
+	})
+	floor.Parent = lobby
+
+	addPaintedStrip(lobby, Vector3.new(60, 0.12, 1), CFrame.new(0, 0.54, 95.5), COLOR_ACCENT_AMBER, "LobbyTrimN")
+	addPaintedStrip(lobby, Vector3.new(60, 0.12, 1), CFrame.new(0, 0.54, 144.5), COLOR_ACCENT_AMBER, "LobbyTrimS")
+	addPaintedStrip(lobby, Vector3.new(1, 0.12, 50), CFrame.new(-29.5, 0.54, 120), COLOR_ACCENT_AMBER, "LobbyTrimW")
+	addPaintedStrip(lobby, Vector3.new(1, 0.12, 50), CFrame.new(29.5, 0.54, 120), COLOR_ACCENT_AMBER, "LobbyTrimE")
+
+	-- SpawnLocation in Lobby
+	local spawnLoc = lobby:FindFirstChildOfClass("SpawnLocation")
+	if not spawnLoc then
+		spawnLoc = Instance.new("SpawnLocation")
+		spawnLoc.Name = "LobbySpawn"
+		spawnLoc.Anchored = true
+		spawnLoc.Size = Vector3.new(8, 1, 8)
+		spawnLoc.Position = Vector3.new(0, 0.6, 132)
+		spawnLoc.Color = COLOR_METAL
+		spawnLoc.Material = Enum.Material.Metal
+		spawnLoc.Transparency = 0.2
+		spawnLoc.Neutral = true
+		spawnLoc.Enabled = true
+		spawnLoc.Duration = 0
+		spawnLoc.Parent = lobby
+	end
+
+	-- Ricochet practice wall behind targets
+	createRicochetPanel(lobby, CFrame.new(0, 7, 96.5), Vector3.new(28, 12, 1), COLOR_ACCENT_AMBER, "LobbyRicochetPanel")
+
+	-- 3 glowing Practice Targets
+	local targetPositions = {
+		Vector3.new(-16, 0.5, 104),
+		Vector3.new(0, 0.5, 104),
+		Vector3.new(16, 0.5, 104),
+	}
+	for i, pos in ipairs(targetPositions) do
+		createPracticeTarget(lobby, pos, i)
+	end
+
+	lobby:SetAttribute("ArenaBuilt", true)
+end
+
+buildArena1()
+buildLobby()
+]]></ProtectedString>
+			</Properties>
+		</Item>
+		<Item class="Script" referent="RBX_SRV_MATCH">
+			<Properties>
+				<string name="Name">MatchService</string>
+				<ProtectedString name="Source"><![CDATA[local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Config = require(ReplicatedStorage:WaitForChild("Modules"):WaitForChild("MatchConfig"))
+local WeaponConfig = require(ReplicatedStorage:WaitForChild("Modules"):WaitForChild("WeaponConfig"))
+
+local function ensureRemotes(): Folder
+	local remotes = ReplicatedStorage:FindFirstChild("Remotes")
+	if not remotes then
+		remotes = Instance.new("Folder")
+		remotes.Name = "Remotes"
+		remotes.Parent = ReplicatedStorage
+	end
+
+	local remoteNames = {
+		"QueueEvent",
+		"QueueStatus",
+		"FireWeapon",
+		"SwitchWeapon",
+		"DashEvent",
+		"CombatFX",
+		"HitFeedback",
+		"AnnounceEvent",
+		"CrateEvent",
+	}
+
+	for _, name in ipairs(remoteNames) do
+		if not remotes:FindFirstChild(name) then
+			local re = Instance.new("RemoteEvent")
+			re.Name = name
+			re.Parent = remotes
+		end
+	end
+
+	return remotes :: Folder
+end
+
+local Remotes = ensureRemotes()
+Players.RespawnTime = Config.RespawnSeconds
+
+local queue: { Player } = {}
+local active = false
+local matchId = 0
+local matchPlayers: { [Player]: boolean } = {}
+local matchKills: { [Player]: number } = {}
+
+local function hasInQueue(player: Player): boolean
+	for _, v in ipairs(queue) do
+		if v == player then
+			return true
+		end
+	end
+	return false
+end
+
+local function removeFromQueue(player: Player)
+	for i = #queue, 1, -1 do
+		if queue[i] == player then
+			table.remove(queue, i)
+		end
+	end
+end
+
+local function applyTierMovement(player: Player, character: Model?)
+	local char = character or player.Character
+	if not char then
+		return
+	end
+	local humanoid = char:FindFirstChildOfClass("Humanoid")
+	if not humanoid then
+		return
+	end
+	local tierIdx = player:GetAttribute("Tier") or 1
+	local tierData = WeaponConfig.Tiers[tierIdx] or WeaponConfig.Tiers[1]
+	humanoid.UseJumpPower = true
+	humanoid.WalkSpeed = tierData.WalkSpeed
+	humanoid.JumpPower = tierData.JumpPower
+end
+
+local function getArenaSpawns(): { BasePart }
+	local arena = workspace:FindFirstChild(Config.ArenaName)
+	local spawns = arena and arena:FindFirstChild("Spawns")
+	if not spawns then
+		return {}
+	end
+	local list = {}
+	for _, child in ipairs(spawns:GetChildren()) do
+		if child:IsA("BasePart") then
+			table.insert(list, child)
+		end
+	end
+	return list
+end
+
+local function teleportToArenaSpawn(player: Player, preferredIndex: number?)
+	local char = player.Character
+	if not char then
+		return
+	end
+	local spawnList = getArenaSpawns()
+	if #spawnList == 0 then
+		return
+	end
+	local idx = preferredIndex or math.random(1, #spawnList)
+	local spawnPart = spawnList[((idx - 1) % #spawnList) + 1]
+	char:PivotTo(spawnPart.CFrame + Vector3.new(0, 3.5, 0))
+end
+
+local function teleportToLobby(player: Player)
+	if not player or not player.Parent then
+		return
+	end
+	local lobby = workspace:FindFirstChild("Lobby")
+	local spawnLoc = lobby and lobby:FindFirstChildOfClass("SpawnLocation")
+	if player.Character and spawnLoc then
+		local humanoid = player.Character:FindFirstChildOfClass("Humanoid")
+		if humanoid and humanoid.Health > 0 then
+			humanoid.Health = humanoid.MaxHealth
+			player.Character:PivotTo(spawnLoc.CFrame + Vector3.new(0, 3.5, 0))
+			return
+		end
+	end
+	player:LoadCharacter()
+end
+
+local startMatch: () -> ()
+
+local function buildMatchState(): { [string]: any }
+	local participantIds: { [number]: boolean } = {}
+	for p in pairs(matchPlayers) do
+		participantIds[p.UserId] = true
+	end
+	return {
+		InMatch = active,
+		KillsToWin = Config.KillsToWin,
+		Participants = participantIds,
+	}
+end
+
+local function endMatch(winner: Player?, reason: string)
+	if not active then
+		return
+	end
+	active = false
+	matchId += 1
+
+	local participants = {}
+	local scoresSummary = {}
+	local topKills = 0
+	for p in pairs(matchPlayers) do
+		table.insert(participants, p)
+		local kills = matchKills[p] or 0
+		scoresSummary[p.Name] = kills
+		if kills > topKills then
+			topKills = kills
+		end
+	end
+	if winner and scoresSummary[winner.Name] ~= nil then
+		topKills = scoresSummary[winner.Name]
+	end
+
+	matchPlayers = {}
+	matchKills = {}
+
+	for _, p in ipairs(participants) do
+		if p and p.Parent then
+			p:SetAttribute("InMatch", false)
+			teleportToLobby(p)
+		end
+	end
+
+	Remotes.AnnounceEvent:FireAllClients("MatchEnd", {
+		Winner = winner and winner.Name or nil,
+		Reason = reason,
+		Kills = topKills,
+		Scores = scoresSummary,
+	})
+
+	Remotes.QueueStatus:FireAllClients(#queue, Config.MaximumPlayers, buildMatchState())
+	task.delay(1.0, function()
+		startMatch()
+	end)
+end
+
+startMatch = function()
+	if active or #queue < Config.MinimumPlayers then
+		return
+	end
+
+	local playerA = table.remove(queue, 1)
+	local playerB = table.remove(queue, 1)
+	if not (playerA and playerA.Parent and playerB and playerB.Parent) then
+		if playerA and playerA.Parent then
+			table.insert(queue, 1, playerA)
+		end
+		if playerB and playerB.Parent then
+			table.insert(queue, 1, playerB)
+		end
+		Remotes.QueueStatus:FireAllClients(#queue, Config.MaximumPlayers, buildMatchState())
+		return
+	end
+
+	active = true
+	matchId += 1
+	local currentMatchId = matchId
+
+	matchPlayers = {
+		[playerA] = true,
+		[playerB] = true,
+	}
+	matchKills = {
+		[playerA] = 0,
+		[playerB] = 0,
+	}
+
+	local players = { playerA, playerB }
+	for i, p in ipairs(players) do
+		p:SetAttribute("InMatch", true)
+		p:SetAttribute("Tier", 1)
+		p:SetAttribute("Streak", 0)
+		p:SetAttribute("OverchargedUntil", 0)
+		p:SetAttribute("Overcharged", false)
+		local ls = p:FindFirstChild("leaderstats")
+		if ls then
+			local streak = ls:FindFirstChild("Streak") :: IntValue?
+			if streak then
+				streak.Value = 0
+			end
+		end
+
+		if p.Character then
+			local hum = p.Character:FindFirstChildOfClass("Humanoid")
+			if hum and hum.Health > 0 then
+				hum.Health = hum.MaxHealth
+				applyTierMovement(p, p.Character)
+				teleportToArenaSpawn(p, i)
+			else
+				p:LoadCharacter()
+			end
+		else
+			p:LoadCharacter()
+		end
+	end
+
+	local participantIds = {
+		[playerA.UserId] = true,
+		[playerB.UserId] = true,
+	}
+
+	local matchState = buildMatchState()
+	matchState.TimeLeft = Config.RoundSeconds
+
+	Remotes.QueueStatus:FireAllClients(#queue, Config.MaximumPlayers, matchState)
+	Remotes.AnnounceEvent:FireAllClients("MatchStart", {
+		Players = { playerA.Name, playerB.Name },
+		Participants = participantIds,
+		RoundSeconds = Config.RoundSeconds,
+		KillsToWin = Config.KillsToWin,
+	})
+
+	task.delay(Config.RoundSeconds, function()
+		if not active or matchId ~= currentMatchId then
+			return
+		end
+
+		local killsA = matchKills[playerA] or 0
+		local killsB = matchKills[playerB] or 0
+		local winner: Player? = nil
+		if killsA > killsB then
+			winner = playerA
+		elseif killsB > killsA then
+			winner = playerB
+		end
+
+		endMatch(winner, "TimeUp")
+	end)
+end
+
+-- Shared bridge for CombatService
+_G.TrickshotMatch = {
+	IsActive = function(): boolean
+		return active
+	end,
+	IsInMatch = function(player: Player): boolean
+		return active and matchPlayers[player] == true
+	end,
+	CanDamage = function(attacker: Player, victim: Player): boolean
+		if attacker == victim then
+			return false
+		end
+		if active and matchPlayers[attacker] and matchPlayers[victim] then
+			return true
+		end
+		return false
+	end,
+	RecordKill = function(killer: Player, victim: Player)
+		if not active then
+			return
+		end
+		if not (matchPlayers[killer] and matchPlayers[victim]) or killer == victim then
+			return
+		end
+
+		matchKills[killer] = (matchKills[killer] or 0) + 1
+		if matchKills[killer] >= Config.KillsToWin then
+			endMatch(killer, "KillsToWin")
+		end
+	end,
+	ApplyTierMovement = applyTierMovement,
+}
+
+local function onPlayerAdded(player: Player)
+	local leaderstats = Instance.new("Folder")
+	leaderstats.Name = "leaderstats"
+	leaderstats.Parent = player
+
+	local kills = Instance.new("IntValue")
+	kills.Name = "Kills"
+	kills.Value = 0
+	kills.Parent = leaderstats
+
+	local trickshots = Instance.new("IntValue")
+	trickshots.Name = "Trickshots"
+	trickshots.Value = 0
+	trickshots.Parent = leaderstats
+
+	local streak = Instance.new("IntValue")
+	streak.Name = "Streak"
+	streak.Value = 0
+	streak.Parent = leaderstats
+
+	local score = Instance.new("IntValue")
+	score.Name = "Score"
+	score.Value = 0
+	score.Parent = leaderstats
+
+	local cash = Instance.new("IntValue")
+	cash.Name = "Cash"
+	cash.Value = 0
+	cash.Parent = leaderstats
+
+	player:SetAttribute("Tier", 1)
+	player:SetAttribute("Streak", 0)
+	player:SetAttribute("EquippedWeapon", "PulseRail")
+	player:SetAttribute("OverchargedUntil", 0)
+	player:SetAttribute("Overcharged", false)
+	player:SetAttribute("InMatch", false)
+	player:SetAttribute("KnifeSkin", "Normal")
+	player:SetAttribute("UnlockedKnifeSkins", "Normal")
+
+	player.CharacterAdded:Connect(function(character)
+		local humanoid = character:WaitForChild("Humanoid", 5)
+		if humanoid then
+			applyTierMovement(player, character)
+		end
+
+		if active and matchPlayers[player] then
+			task.wait()
+			if character.Parent and active and matchPlayers[player] then
+				teleportToArenaSpawn(player)
+			end
+		end
+	end)
+end
+
+Players.PlayerAdded:Connect(onPlayerAdded)
+for _, existing in ipairs(Players:GetPlayers()) do
+	task.spawn(onPlayerAdded, existing)
+end
+
+Remotes.QueueEvent.OnServerEvent:Connect(function(player, action)
+	if action == "Join" and not active and not matchPlayers[player] and #queue < Config.MaximumPlayers and not hasInQueue(player) then
+		table.insert(queue, player)
+	elseif action == "Leave" then
+		removeFromQueue(player)
+	end
+
+	Remotes.QueueStatus:FireAllClients(#queue, Config.MaximumPlayers, buildMatchState())
+	startMatch()
+end)
+
+Players.PlayerRemoving:Connect(function(player)
+	removeFromQueue(player)
+	if active and matchPlayers[player] then
+		local opponent: Player? = nil
+		for p in pairs(matchPlayers) do
+			if p ~= player and p.Parent then
+				opponent = p
+				break
+			end
+		end
+		endMatch(opponent, "OpponentLeft")
+	end
+	Remotes.QueueStatus:FireAllClients(#queue, Config.MaximumPlayers, buildMatchState())
+end)
+]]></ProtectedString>
+			</Properties>
+		</Item>
+		<Item class="Script" referent="RBX_SRV_COMBAT">
+			<Properties>
+				<string name="Name">CombatService</string>
+				<ProtectedString name="Source"><![CDATA[local HttpService = game:GetService("HttpService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Modules = ReplicatedStorage:WaitForChild("Modules")
+local MatchConfig = require(Modules:WaitForChild("MatchConfig"))
+local WeaponConfig = require(Modules:WaitForChild("WeaponConfig"))
+
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local FireWeapon = Remotes:WaitForChild("FireWeapon") :: RemoteEvent
+local SwitchWeapon = Remotes:WaitForChild("SwitchWeapon") :: RemoteEvent
+local DashEvent = Remotes:WaitForChild("DashEvent") :: RemoteEvent
+local CombatFX = Remotes:WaitForChild("CombatFX") :: RemoteEvent
+local HitFeedback = Remotes:WaitForChild("HitFeedback") :: RemoteEvent
+local AnnounceEvent = Remotes:WaitForChild("AnnounceEvent") :: RemoteEvent
+local CrateEvent = Remotes:WaitForChild("CrateEvent") :: RemoteEvent
+
+local DASH_COOLDOWN = 1.6
+local OVERCHARGE_DURATION = 8.0
+local OVERCHARGE_FIRERATE_MULT = 0.7
+
+local lastFireTime: { [Player]: number } = {}
+local lastDashTime: { [Player]: number } = {}
+
+type ActiveDisc = {
+	Id: string,
+	Owner: Player,
+	WeaponKey: string,
+	Position: Vector3,
+	Velocity: Vector3,
+	Damage: number,
+	HeadshotMult: number,
+	BounceDamageMult: number,
+	BouncesUsed: number,
+	MaxBounces: number,
+	BonusBounceGranted: boolean,
+	Radius: number,
+	Scale: number,
+	ExpireAt: number,
+	Color: Color3,
+	IsAirborne: boolean,
+	IsSpin360: boolean,
+	StartPosition: Vector3,
+}
+
+local activeDiscs: { ActiveDisc } = {}
+local activeCrystals: { Model } = {}
+local crystalIdCounter = 0
+
+local CRYSTAL_SPOTS = {
+	Vector3.new(0, 15.5, 0),
+	Vector3.new(-52, 19.5, -52),
+	Vector3.new(52, 19.5, 52),
+	Vector3.new(-52, 19.5, 52),
+	Vector3.new(52, 19.5, -52),
+	Vector3.new(0, 4.5, -45),
+	Vector3.new(0, 4.5, 45),
+	Vector3.new(-45, 4.5, 0),
+	Vector3.new(45, 4.5, 0),
+}
+
+local function getLeaderstat(player: Player, name: string): IntValue?
+	local ls = player:FindFirstChild("leaderstats")
+	if not ls then
+		return nil
+	end
+	local stat = ls:FindFirstChild(name)
+	if stat and stat:IsA("IntValue") then
+		return stat
+	end
+	return nil
+end
+
+local function updatePlayerTier(player: Player)
+	local streakStat = getLeaderstat(player, "Streak")
+	if not streakStat then
+		return
+	end
+	local oldTier = player:GetAttribute("Tier") or 1
+	local newTier, tierData = WeaponConfig.GetTierForStreak(streakStat.Value)
+	if newTier ~= oldTier then
+		player:SetAttribute("Tier", newTier)
+		if _G.TrickshotMatch and _G.TrickshotMatch.ApplyTierMovement then
+			_G.TrickshotMatch.ApplyTierMovement(player)
+		end
+		if newTier > oldTier then
+			AnnounceEvent:FireAllClients("TierUp", {
+				Player = player.Name,
+				Tier = newTier,
+				TierName = tierData.Name,
+				Color = tierData.Color,
+			})
+		end
+	end
+end
+
+local function isPlayerAirborne(character: Model, root: BasePart): boolean
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	if humanoid and humanoid:GetState() == Enum.HumanoidStateType.Freefall then
+		return true
+	end
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = { character }
+	local result = workspace:Raycast(root.Position, Vector3.new(0, -4.5, 0), params)
+	return result == nil
+end
+
+local function findCrystalFromPart(part: Instance?): Model?
+	local cur = part
+	while cur and cur ~= workspace do
+		if cur:GetAttribute("BonusCrystal") then
+			return cur :: Model
+		end
+		cur = cur.Parent
+	end
+	return nil
+end
+
+local function shatterCrystal(crystal: Model, attacker: Player)
+	if not crystal or not crystal.Parent then
+		return
+	end
+	local pos = crystal:GetPivot().Position
+	crystal:Destroy()
+
+	for i = #activeCrystals, 1, -1 do
+		if activeCrystals[i] == crystal or not activeCrystals[i].Parent then
+			table.remove(activeCrystals, i)
+		end
+	end
+
+	local scoreStat = getLeaderstat(attacker, "Score")
+	if scoreStat then
+		scoreStat.Value += 100
+	end
+	local streakStat = getLeaderstat(attacker, "Streak")
+	if streakStat then
+		streakStat.Value += 1
+		attacker:SetAttribute("Streak", streakStat.Value)
+	end
+
+	attacker:SetAttribute("OverchargedUntil", os.clock() + OVERCHARGE_DURATION)
+	attacker:SetAttribute("Overcharged", true)
+	updatePlayerTier(attacker)
+
+	CombatFX:FireAllClients("CrystalShatter", {
+		Position = pos,
+		Player = attacker,
+	})
+	HitFeedback:FireClient(attacker, {
+		Type = "Crystal",
+		Score = 100,
+		Overcharged = OVERCHARGE_DURATION,
+		HitPos = pos,
+	})
+	AnnounceEvent:FireAllClients("Crystal", {
+		PlayerName = attacker.Name,
+		Bonus = "+100 Score | +1 Streak | OVERCHARGE!",
+	})
+end
+
+local function applyDamageToTarget(
+	attacker: Player,
+	weaponName: string,
+	targetModel: Model,
+	hitPart: BasePart,
+	hitPos: Vector3,
+	damage: number,
+	isHeadshot: boolean,
+	bounces: number,
+	isAirborne: boolean,
+	isSpin360: boolean,
+	totalDist: number
+)
+	local humanoid = targetModel:FindFirstChildOfClass("Humanoid")
+	if not humanoid or humanoid.Health <= 0 then
+		return false
+	end
+
+	local isDummy = targetModel:GetAttribute("TargetDummy") == true
+	local targetPlayer = Players:GetPlayerFromCharacter(targetModel)
+
+	if not isDummy then
+		if not targetPlayer then
+			return false
+		end
+		if _G.TrickshotMatch and _G.TrickshotMatch.CanDamage then
+			if not _G.TrickshotMatch.CanDamage(attacker, targetPlayer) then
+				return false
+			end
+		elseif attacker == targetPlayer then
+			return false
+		end
+	end
+
+	local tags: { string } = {}
+	if isHeadshot then
+		table.insert(tags, "Headshot")
+	end
+	if bounces >= 1 then
+		table.insert(tags, "Bankshot")
+	end
+	if isAirborne then
+		table.insert(tags, "Airborne")
+	end
+	if isSpin360 then
+		table.insert(tags, "Spin360")
+	end
+	if totalDist >= 65 then
+		table.insert(tags, "Longshot")
+	end
+
+	local finalDamage = math.max(1, math.round(damage))
+	local wasAlive = humanoid.Health > 0
+	humanoid:TakeDamage(finalDamage)
+	local didKill = wasAlive and humanoid.Health <= 0
+
+	local isTrickshot = bounces >= 1 or isAirborne or isSpin360 or totalDist >= 65
+
+	if isDummy then
+		local scoreStat = getLeaderstat(attacker, "Score")
+		if scoreStat then
+			scoreStat.Value += (didKill and 50 or 10) + (#tags * 15)
+		end
+		if didKill and isTrickshot then
+			local trickStat = getLeaderstat(attacker, "Trickshots")
+			if trickStat then
+				trickStat.Value += 1
+			end
+		end
+	elseif targetPlayer then
+		local scoreStat = getLeaderstat(attacker, "Score")
+		if scoreStat then
+			local bonus = (didKill and 100 or 20) + (#tags * 35)
+			scoreStat.Value += bonus
+		end
+
+		if didKill then
+			local killsStat = getLeaderstat(attacker, "Kills")
+			if killsStat then
+				killsStat.Value += 1
+			end
+			local streakStat = getLeaderstat(attacker, "Streak")
+			if streakStat then
+				streakStat.Value += 1
+				attacker:SetAttribute("Streak", streakStat.Value)
+			end
+			if isTrickshot then
+				local trickStat = getLeaderstat(attacker, "Trickshots")
+				if trickStat then
+					trickStat.Value += 1
+				end
+			end
+
+			local cashStat = getLeaderstat(attacker, "Cash")
+			if cashStat then
+				local cashBonus = (isHeadshot or bounces >= 1 or isSpin360) and 50 or 0
+				cashStat.Value += 100 + cashBonus
+			end
+
+			local victimStreak = getLeaderstat(targetPlayer, "Streak")
+			if victimStreak then
+				victimStreak.Value = 0
+			end
+			targetPlayer:SetAttribute("Streak", 0)
+			targetPlayer:SetAttribute("Tier", 1)
+
+			updatePlayerTier(attacker)
+
+			AnnounceEvent:FireAllClients("Kill", {
+				Killer = attacker.Name,
+				Victim = targetPlayer.Name,
+				Weapon = weaponName,
+				Tags = tags,
+			})
+
+			if _G.TrickshotMatch and _G.TrickshotMatch.RecordKill then
+				_G.TrickshotMatch.RecordKill(attacker, targetPlayer)
+			end
+		end
+	end
+
+	HitFeedback:FireClient(attacker, {
+		Damage = finalDamage,
+		Headshot = isHeadshot,
+		IsKill = didKill,
+		Dummy = isDummy,
+		Tags = tags,
+		HitPos = hitPos,
+	})
+
+	return true
+end
+
+local function randomSpreadDirection(dir: Vector3, spreadDeg: number): Vector3
+	if spreadDeg <= 0 then
+		return dir.Unit
+	end
+	local spreadRad = math.rad(spreadDeg)
+	local rx = (math.random() * 2 - 1) * spreadRad
+	local ry = (math.random() * 2 - 1) * spreadRad
+	local cf = CFrame.lookAt(Vector3.zero, dir) * CFrame.Angles(rx, ry, 0)
+	return cf.LookVector.Unit
+end
+
+local function fireBeamWeapon(
+	player: Player,
+	character: Model,
+	root: BasePart,
+	weaponKey: string,
+	weapon: { [string]: any },
+	origin: Vector3,
+	baseDir: Vector3,
+	isAirborne: boolean,
+	isSpin360: boolean
+)
+	if weapon.ImpulseSelf and weapon.ImpulseSelf > 0 then
+		root.AssemblyLinearVelocity -= baseDir.Unit * weapon.ImpulseSelf
+	end
+
+	local pellets = weapon.Pellets or 1
+	local allSegments = {}
+
+	for _ = 1, pellets do
+		local curOrigin = origin
+		local curDir = randomSpreadDirection(baseDir, weapon.SpreadDeg or 0)
+		local remainingRange = weapon.Range or 250
+		local maxBounces = weapon.MaxBounces or 0
+		local bouncesUsed = 0
+		local bonusBounceGranted = false
+		local totalDist = 0
+
+		local params = RaycastParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		params.FilterDescendantsInstances = { character }
+
+		for _ = 1, maxBounces + 2 do
+			if remainingRange <= 0.1 then
+				break
+			end
+
+			local result = workspace:Raycast(curOrigin, curDir * remainingRange, params)
+			if not result then
+				local endPos = curOrigin + curDir * remainingRange
+				table.insert(allSegments, { Start = curOrigin, End = endPos, Bounce = bouncesUsed })
+				break
+			end
+
+			local hitPos = result.Position
+			local hitPart = result.Instance
+			local segDist = (hitPos - curOrigin).Magnitude
+			totalDist += segDist
+			remainingRange -= segDist
+
+			table.insert(allSegments, { Start = curOrigin, End = hitPos, Bounce = bouncesUsed })
+
+			local crystal = findCrystalFromPart(hitPart)
+			if crystal then
+				shatterCrystal(crystal, player)
+				break
+			end
+
+			local model = hitPart:FindFirstAncestorOfClass("Model")
+			local humanoid = model and model:FindFirstChildOfClass("Humanoid")
+			if model and humanoid then
+				local isHeadshot = hitPart.Name == "Head"
+				local mult = (weapon.BounceDamageMult or 1) ^ bouncesUsed
+				local dmg = weapon.Damage * mult * (isHeadshot and (weapon.HeadshotMult or 1) or 1)
+				local hitApplied = applyDamageToTarget(
+					player,
+					weapon.Name,
+					model,
+					hitPart,
+					hitPos,
+					dmg,
+					isHeadshot,
+					bouncesUsed,
+					isAirborne,
+					isSpin360,
+					totalDist
+				)
+				if hitApplied then
+					break
+				end
+			end
+
+			if hitPart:GetAttribute("RicochetWall") == true and not bonusBounceGranted then
+				maxBounces += 1
+				bonusBounceGranted = true
+			end
+
+			if bouncesUsed < maxBounces then
+				local normal = result.Normal
+				curDir = (curDir - 2 * curDir:Dot(normal) * normal).Unit
+				curOrigin = hitPos + normal * 0.08
+				bouncesUsed += 1
+			else
+				break
+			end
+		end
+	end
+
+	CombatFX:FireAllClients("Beam", {
+		Player = player,
+		Weapon = weaponKey,
+		Color = weapon.Color,
+		Segments = allSegments,
+	})
+end
+
+local function spawnDiscProjectile(
+	player: Player,
+	weaponKey: string,
+	weapon: { [string]: any },
+	origin: Vector3,
+	dir: Vector3,
+	isAirborne: boolean,
+	isSpin360: boolean
+)
+	local disc: ActiveDisc = {
+		Id = HttpService:GenerateGUID(false),
+		Owner = player,
+		WeaponKey = weaponKey,
+		Position = origin + dir.Unit * 2,
+		Velocity = dir.Unit * (weapon.Speed or 160),
+		Damage = weapon.Damage,
+		HeadshotMult = weapon.HeadshotMult or 1.5,
+		BounceDamageMult = weapon.BounceDamageMult or 1.4,
+		BouncesUsed = 0,
+		MaxBounces = weapon.MaxBounces or 5,
+		BonusBounceGranted = false,
+		Radius = weapon.Radius or 1.8,
+		Scale = 1,
+		ExpireAt = os.clock() + (weapon.Lifetime or 3.2),
+		Color = weapon.Color,
+		IsAirborne = isAirborne,
+		IsSpin360 = isSpin360,
+		StartPosition = origin,
+	}
+
+	table.insert(activeDiscs, disc)
+	CombatFX:FireAllClients("DiscSpawn", {
+		Id = disc.Id,
+		Player = player,
+		Position = disc.Position,
+		Velocity = disc.Velocity,
+		Color = disc.Color,
+		Radius = disc.Radius,
+	})
+end
+
+local function performMeleeSlash(
+	player: Player,
+	character: Model,
+	root: BasePart,
+	weapon: { [string]: any },
+	origin: Vector3,
+	dir: Vector3,
+	isAirborne: boolean,
+	isSpin360: boolean
+)
+	if weapon.DashImpulse and weapon.DashImpulse > 0 then
+		local flatDir = Vector3.new(dir.X, math.max(dir.Y, 0.12), dir.Z).Unit
+		root.AssemblyLinearVelocity = flatDir * weapon.DashImpulse + Vector3.new(0, 12, 0)
+	end
+
+	local range = weapon.Range or 13
+	CombatFX:FireAllClients("Slash", {
+		Player = player,
+		Origin = origin,
+		Direction = dir.Unit,
+		Range = range,
+		Color = weapon.Color,
+	})
+
+	-- Check crystals in range
+	for i = #activeCrystals, 1, -1 do
+		local crystal = activeCrystals[i]
+		if crystal and crystal.Parent then
+			local cPos = crystal:GetPivot().Position
+			if (cPos - root.Position).Magnitude <= range then
+				shatterCrystal(crystal, player)
+			end
+		end
+	end
+
+	-- Check enemy players & lobby dummies in slash cone/radius
+	local candidates: { Model } = {}
+	for _, other in ipairs(Players:GetPlayers()) do
+		if other ~= player and other.Character then
+			table.insert(candidates, other.Character)
+		end
+	end
+	local lobby = workspace:FindFirstChild("Lobby")
+	if lobby then
+		for _, child in ipairs(lobby:GetChildren()) do
+			if child:IsA("Model") and child:GetAttribute("TargetDummy") then
+				table.insert(candidates, child)
+			end
+		end
+	end
+
+	for _, targetModel in ipairs(candidates) do
+		local tRoot = targetModel:FindFirstChild("HumanoidRootPart")
+		local tHead = targetModel:FindFirstChild("Head")
+		if tRoot and tRoot:IsA("BasePart") then
+			local offset = tRoot.Position - root.Position
+			local dist = offset.Magnitude
+			if dist <= range and (dist < 2 or offset.Unit:Dot(dir.Unit) >= 0.15) then
+				local isHead = tHead and tHead:IsA("BasePart") and dir.Y > 0.25
+				local hitPart = (isHead and tHead or tRoot) :: BasePart
+				local dmg = weapon.Damage * (isHead and (weapon.HeadshotMult or 1.5) or 1)
+				applyDamageToTarget(
+					player,
+					weapon.Name,
+					targetModel,
+					hitPart,
+					hitPart.Position,
+					dmg,
+					isHead == true,
+					0,
+					isAirborne,
+					isSpin360,
+					dist
+				)
+			end
+		end
+	end
+end
+
+SwitchWeapon.OnServerEvent:Connect(function(player: Player, weaponKey: any)
+	if typeof(weaponKey) ~= "string" then
+		return
+	end
+	if not WeaponConfig.Weapons[weaponKey] then
+		return
+	end
+	player:SetAttribute("EquippedWeapon", weaponKey)
+end)
+
+local CRATE_SKIN_POOL = { "KarambitSpin", "GoldTactical", "ShadowDamascus" }
+
+local function getOwnedSkins(player: Player): { string }
+	local raw = player:GetAttribute("UnlockedKnifeSkins")
+	if typeof(raw) ~= "string" or raw == "" then
+		return { "Normal" }
+	end
+	local list: { string } = {}
+	local seen: { [string]: boolean } = {}
+	for part in string.gmatch(raw, "[^,]+") do
+		local trimmed = string.gsub(part, "^%s*(.-)%s*$", "%1")
+		if trimmed ~= "" and not seen[trimmed] then
+			seen[trimmed] = true
+			table.insert(list, trimmed)
+		end
+	end
+	if not seen["Normal"] then
+		table.insert(list, 1, "Normal")
+	end
+	return list
+end
+
+local function hasOwnedSkin(owned: { string }, skinId: string): boolean
+	for _, id in ipairs(owned) do
+		if id == skinId then
+			return true
+		end
+	end
+	return false
+end
+
+CrateEvent.OnServerEvent:Connect(function(player: Player, payload: any)
+	local action = if typeof(payload) == "string" then payload elseif typeof(payload) == "table" then payload.Action else nil
+	local cashStat = getLeaderstat(player, "Cash")
+	local ownedList = getOwnedSkins(player)
+
+	if action == "OpenCrate" then
+		local cost = WeaponConfig.CrateCost or 200
+		if not cashStat or cashStat.Value < cost then
+			CrateEvent:FireClient(player, {
+				Success = false,
+				Message = string.format("Dinheiro insuficiente ($%d)", cost),
+				Cash = cashStat and cashStat.Value or 0,
+				EquippedSkin = player:GetAttribute("KnifeSkin") or "Normal",
+				OwnedSkins = ownedList,
+			})
+			return
+		end
+
+		cashStat.Value -= cost
+		local skinId = CRATE_SKIN_POOL[math.random(1, #CRATE_SKIN_POOL)]
+		if not hasOwnedSkin(ownedList, skinId) then
+			table.insert(ownedList, skinId)
+			player:SetAttribute("UnlockedKnifeSkins", table.concat(ownedList, ","))
+		end
+		player:SetAttribute("KnifeSkin", skinId)
+
+		CrateEvent:FireClient(player, {
+			Success = true,
+			UnlockedSkin = skinId,
+			Cash = cashStat.Value,
+			EquippedSkin = skinId,
+			OwnedSkins = ownedList,
+		})
+	elseif action == "Equip" and typeof(payload) == "table" and typeof(payload.SkinId) == "string" then
+		local skinId = payload.SkinId
+		if WeaponConfig.KnifeSkins and WeaponConfig.KnifeSkins[skinId] and hasOwnedSkin(ownedList, skinId) then
+			player:SetAttribute("KnifeSkin", skinId)
+			CrateEvent:FireClient(player, {
+				Success = true,
+				Cash = cashStat and cashStat.Value or 0,
+				EquippedSkin = skinId,
+				OwnedSkins = ownedList,
+			})
+		else
+			CrateEvent:FireClient(player, {
+				Success = false,
+				Message = "Skin não desbloqueada",
+				Cash = cashStat and cashStat.Value or 0,
+				EquippedSkin = player:GetAttribute("KnifeSkin") or "Normal",
+				OwnedSkins = ownedList,
+			})
+		end
+	end
+end)
+
+DashEvent.OnServerEvent:Connect(function(player: Player, moveDir: any)
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if not character or not root or not root:IsA("BasePart") or not humanoid or humanoid.Health <= 0 then
+		return
+	end
+
+	local now = os.clock()
+	if lastDashTime[player] and now - lastDashTime[player] < DASH_COOLDOWN then
+		return
+	end
+	lastDashTime[player] = now
+
+	local dir = root.CFrame.LookVector
+	if typeof(moveDir) == "Vector3" and moveDir.Magnitude > 0.05 then
+		local flat = Vector3.new(moveDir.X, 0, moveDir.Z)
+		if flat.Magnitude > 0.05 then
+			dir = flat.Unit
+		end
+	end
+
+	root.AssemblyLinearVelocity = dir * 72 + Vector3.new(0, 14, 0)
+
+	local weaponKey = player:GetAttribute("EquippedWeapon") or "PulseRail"
+	local weapon = WeaponConfig.Weapons[weaponKey] or WeaponConfig.Weapons.PulseRail
+	CombatFX:FireAllClients("Dash", {
+		Player = player,
+		Origin = root.Position,
+		Direction = dir,
+		Color = weapon.Color,
+	})
+end)
+
+FireWeapon.OnServerEvent:Connect(function(player: Player, arg1: any, arg2: any, arg3: any, arg4: any)
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if not character or not root or not root:IsA("BasePart") or not humanoid or humanoid.Health <= 0 then
+		return
+	end
+
+	local requestedWeaponId: string? = nil
+	local origin: Vector3?
+	local direction: Vector3?
+	local spinDegrees = 0
+
+	if typeof(arg1) == "table" then
+		if typeof(arg1.WeaponId) == "string" then
+			requestedWeaponId = arg1.WeaponId
+		elseif typeof(arg1.Weapon) == "string" then
+			requestedWeaponId = arg1.Weapon
+		end
+		origin = arg1.Origin
+		direction = arg1.Direction
+		spinDegrees = tonumber(arg1.SpinDegrees) or 0
+	elseif typeof(arg1) == "Vector3" and typeof(arg2) == "Vector3" then
+		origin = arg1
+		direction = arg2
+		spinDegrees = tonumber(arg3) or 0
+	elseif (arg1 == nil or typeof(arg1) == "string") and typeof(arg2) == "Vector3" and typeof(arg3) == "Vector3" then
+		requestedWeaponId = arg1
+		origin = arg2
+		direction = arg3
+		spinDegrees = tonumber(arg4) or 0
+	end
+
+	if typeof(origin) ~= "Vector3" or typeof(direction) ~= "Vector3" or direction.Magnitude < 0.01 then
+		return
+	end
+
+	local head = character:FindFirstChild("Head")
+	local anchorPos = (head and head:IsA("BasePart")) and head.Position or root.Position
+	if (origin - anchorPos).Magnitude > 18 then
+		origin = anchorPos
+	end
+
+	local weaponKey: string
+	if typeof(requestedWeaponId) == "string" and WeaponConfig.Weapons[requestedWeaponId] then
+		weaponKey = requestedWeaponId
+	else
+		weaponKey = (player:GetAttribute("EquippedWeapon") :: string?) or "PulseRail"
+	end
+	local weapon = WeaponConfig.Weapons[weaponKey]
+	if not weapon then
+		weaponKey = "PulseRail"
+		weapon = WeaponConfig.Weapons.PulseRail
+	end
+
+	local now = os.clock()
+	local overcharged = now < (player:GetAttribute("OverchargedUntil") or 0)
+	if not overcharged and player:GetAttribute("Overcharged") == true then
+		player:SetAttribute("Overcharged", false)
+	end
+	local cooldown = weapon.FireRate * (overcharged and OVERCHARGE_FIRERATE_MULT or 1)
+	if lastFireTime[player] and now - lastFireTime[player] < cooldown * 0.92 then
+		return
+	end
+	lastFireTime[player] = now
+
+	local isAirborne = isPlayerAirborne(character, root)
+	local isSpin360 = math.abs(spinDegrees) >= 300
+
+	if weapon.Type == "Beam" then
+		fireBeamWeapon(player, character, root, weaponKey, weapon, origin, direction.Unit, isAirborne, isSpin360)
+	elseif weapon.Type == "Projectile" then
+		spawnDiscProjectile(player, weaponKey, weapon, origin, direction.Unit, isAirborne, isSpin360)
+	elseif weapon.Type == "Melee" then
+		performMeleeSlash(player, character, root, weapon, origin, direction.Unit, isAirborne, isSpin360)
+	end
+end)
+
+-- Bonus Crystal spawner
+local function spawnBonusCrystal()
+	local arena = workspace:FindFirstChild(MatchConfig.ArenaName)
+	if not arena then
+		return
+	end
+	local folder = arena:FindFirstChild("Crystals")
+	if not folder then
+		folder = Instance.new("Folder")
+		folder.Name = "Crystals"
+		folder.Parent = arena
+	end
+
+	-- Prune destroyed crystals
+	for i = #activeCrystals, 1, -1 do
+		if not activeCrystals[i] or not activeCrystals[i].Parent then
+			table.remove(activeCrystals, i)
+		end
+	end
+	if #activeCrystals >= MatchConfig.MaxCrystals then
+		return
+	end
+
+	-- Pick a spot not occupied
+	local shuffled = table.clone(CRYSTAL_SPOTS)
+	for i = #shuffled, 2, -1 do
+		local j = math.random(1, i)
+		shuffled[i], shuffled[j] = shuffled[j], shuffled[i]
+	end
+
+	local chosenPos: Vector3? = nil
+	for _, spot in ipairs(shuffled) do
+		local occupied = false
+		for _, c in ipairs(activeCrystals) do
+			if c.Parent and (c:GetPivot().Position - spot).Magnitude < 8 then
+				occupied = true
+				break
+			end
+		end
+		if not occupied then
+			chosenPos = spot
+			break
+		end
+	end
+	if not chosenPos then
+		return
+	end
+
+	crystalIdCounter += 1
+	local model = Instance.new("Model")
+	model.Name = "BonusCrystal_" .. crystalIdCounter
+	model:SetAttribute("BonusCrystal", true)
+	model:SetAttribute("CrystalId", crystalIdCounter)
+
+	local core = Instance.new("Part")
+	core.Name = "CrystalCore"
+	core.Anchored = true
+	core.CanCollide = false
+	core.Size = Vector3.new(2.8, 4.2, 2.8)
+	core.CFrame = CFrame.new(chosenPos) * CFrame.Angles(math.rad(25), 0, math.rad(25))
+	core.Color = Color3.fromRGB(0, 255, 210)
+	core.Material = Enum.Material.Neon
+	core.Parent = model
+
+	local light = Instance.new("PointLight")
+	light.Color = Color3.fromRGB(0, 255, 210)
+	light.Range = 18
+	light.Brightness = 2
+	light.Parent = core
+
+	model.PrimaryPart = core
+	model.Parent = folder
+	table.insert(activeCrystals, model)
+end
+
+task.spawn(function()
+	while true do
+		task.wait(MatchConfig.CrystalSpawnInterval)
+		spawnBonusCrystal()
+	end
+end)
+
+local function explodeGrenade(disc: ActiveDisc, explodePos: Vector3)
+	CombatFX:FireAllClients("DiscExplode", {
+		Id = disc.Id,
+		Position = explodePos,
+		Color = disc.Color,
+		Radius = disc.Radius,
+	})
+
+	if not disc.Owner or not disc.Owner.Parent then
+		return
+	end
+
+	local radius = disc.Radius > 0 and disc.Radius or 16
+	local totalDist = (explodePos - disc.StartPosition).Magnitude
+
+	-- Shatter nearby crystals
+	for i = #activeCrystals, 1, -1 do
+		local crystal = activeCrystals[i]
+		if crystal and crystal.Parent then
+			local cPos = crystal:GetPivot().Position
+			if (cPos - explodePos).Magnitude <= radius then
+				shatterCrystal(crystal, disc.Owner)
+			end
+		end
+	end
+
+	-- AoE splash damage with distance falloff to enemy players & lobby dummies
+	local candidates: { Model } = {}
+	for _, other in ipairs(Players:GetPlayers()) do
+		if other ~= disc.Owner and other.Character then
+			table.insert(candidates, other.Character)
+		end
+	end
+	local lobby = workspace:FindFirstChild("Lobby")
+	if lobby then
+		for _, child in ipairs(lobby:GetChildren()) do
+			if child:IsA("Model") and child:GetAttribute("TargetDummy") then
+				table.insert(candidates, child)
+			end
+		end
+	end
+
+	for _, targetModel in ipairs(candidates) do
+		local tRoot = targetModel:FindFirstChild("HumanoidRootPart") or targetModel.PrimaryPart
+		if tRoot and tRoot:IsA("BasePart") then
+			local dist = (tRoot.Position - explodePos).Magnitude
+			if dist <= radius then
+				local falloff = math.clamp(1 - (dist / radius) * 0.75, 0.25, 1)
+				local dmg = disc.Damage * falloff
+				applyDamageToTarget(
+					disc.Owner,
+					WeaponConfig.Weapons.RicochetDisc.Name,
+					targetModel,
+					tRoot,
+					tRoot.Position,
+					dmg,
+					false,
+					disc.BouncesUsed,
+					disc.IsAirborne,
+					disc.IsSpin360,
+					totalDist
+				)
+			end
+		end
+	end
+end
+
+-- Heartbeat: rotate crystals + simulate bouncing grenades
+RunService.Heartbeat:Connect(function(dt: number)
+	local now = os.clock()
+
+	-- Expire Overcharged attribute when OverchargedUntil elapses
+	for _, player in ipairs(Players:GetPlayers()) do
+		if player:GetAttribute("Overcharged") == true and now >= (player:GetAttribute("OverchargedUntil") or 0) then
+			player:SetAttribute("Overcharged", false)
+		end
+	end
+
+	-- Rotate crystals
+	for _, crystal in ipairs(activeCrystals) do
+		if crystal and crystal.Parent and crystal.PrimaryPart then
+			local cf = crystal.PrimaryPart.CFrame
+			crystal.PrimaryPart.CFrame = cf * CFrame.Angles(0, dt * 1.8, 0)
+		end
+	end
+
+	-- Simulate grenades
+	for i = #activeDiscs, 1, -1 do
+		local disc = activeDiscs[i]
+		if now >= disc.ExpireAt or not disc.Owner or not disc.Owner.Parent then
+			explodeGrenade(disc, disc.Position)
+			table.remove(activeDiscs, i)
+			continue
+		end
+
+		disc.Velocity += Vector3.new(0, -55, 0) * dt
+		local step = disc.Velocity * dt
+		if step.Magnitude < 0.001 then
+			continue
+		end
+
+		local params = RaycastParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		if disc.Owner.Character then
+			params.FilterDescendantsInstances = { disc.Owner.Character }
+		end
+
+		local result = workspace:Raycast(disc.Position, step, params)
+		if result then
+			local hitPart = result.Instance
+			local hitPos = result.Position
+
+			local crystal = findCrystalFromPart(hitPart)
+			if crystal then
+				shatterCrystal(crystal, disc.Owner)
+				explodeGrenade(disc, hitPos)
+				table.remove(activeDiscs, i)
+				continue
+			end
+
+			local model = hitPart:FindFirstAncestorOfClass("Model")
+			local humanoid = model and model:FindFirstChildOfClass("Humanoid")
+			if model and humanoid then
+				local targetPlayer = Players:GetPlayerFromCharacter(model)
+				local isDummy = model:GetAttribute("TargetDummy") == true
+				local canHit = isDummy or (targetPlayer ~= nil and targetPlayer ~= disc.Owner and (not _G.TrickshotMatch or not _G.TrickshotMatch.CanDamage or _G.TrickshotMatch.CanDamage(disc.Owner, targetPlayer)))
+				if canHit then
+					explodeGrenade(disc, hitPos)
+					table.remove(activeDiscs, i)
+					continue
+				end
+			end
+
+			if hitPart:GetAttribute("RicochetWall") == true and not disc.BonusBounceGranted then
+				disc.MaxBounces += 1
+				disc.BonusBounceGranted = true
+			end
+
+			if disc.BouncesUsed < disc.MaxBounces then
+				local normal = result.Normal
+				local reflected = disc.Velocity - 2 * disc.Velocity:Dot(normal) * normal
+				disc.Velocity = reflected * 0.55
+				disc.Position = hitPos + normal * 0.15
+				disc.BouncesUsed += 1
+				disc.Damage *= disc.BounceDamageMult
+				CombatFX:FireAllClients("DiscBounce", {
+					Id = disc.Id,
+					Position = disc.Position,
+					Velocity = disc.Velocity,
+					Color = disc.Color,
+					Scale = disc.Scale,
+					Bounces = disc.BouncesUsed,
+				})
+			else
+				disc.Position = hitPos + result.Normal * 0.15
+				disc.Velocity = Vector3.zero
+			end
+		else
+			disc.Position += step
+		end
+	end
+end)
+
+Players.PlayerRemoving:Connect(function(player)
+	lastFireTime[player] = nil
+	lastDashTime[player] = nil
+end)
+]]></ProtectedString>
+			</Properties>
+		</Item>
+	</Item>
+	<Item class="StarterPlayer" referent="RBX_SP">
+		<Properties>
+			<string name="Name">StarterPlayer</string>
+			<token name="CameraMode">1</token>
+		</Properties>
+		<Item class="StarterPlayerScripts" referent="RBX_SPS">
+			<Properties>
+				<string name="Name">StarterPlayerScripts</string>
+			</Properties>
+		<Item class="LocalScript" referent="RBX_CLI_LOBBY">
+			<Properties>
+				<string name="Name">LobbyClient</string>
+				<ProtectedString name="Source"><![CDATA[local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+local SoundService = game:GetService("SoundService")
+
+local localPlayer = Players.LocalPlayer
+local playerGui = localPlayer:WaitForChild("PlayerGui")
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
+
+local queueEvent = remotes:WaitForChild("QueueEvent")
+local queueStatus = remotes:WaitForChild("QueueStatus")
+local announceEvent = remotes:WaitForChild("AnnounceEvent")
+
+-- Remove legacy QueueGui if present 
+local legacyGui = playerGui:FindFirstChild("QueueGui")
+if legacyGui then
+	legacyGui:Destroy()
+end
+
+-- Safe audio helper
+local function playUiSound(soundId, volume, pitch)
+	pcall(function()
+		local sound = Instance.new("Sound")
+		sound.SoundId = soundId
+		sound.Volume = volume or 0.5
+		sound.PlaybackSpeed = pitch or 1
+		sound.Parent = SoundService
+		sound:Play()
+		sound.Ended:Connect(function()
+			sound:Destroy()
+		end)
+		task.delay(4, function()
+			if sound.Parent then
+				sound:Destroy()
+			end
+		end)
+	end)
+end
+
+-- ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "ArenaHudGui"
+screenGui.ResetOnSpawn = false
+screenGui.IgnoreGuiInset = true
+screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+screenGui.Parent = playerGui
+
+-- Helper for sleek rounded frames
+local function addCorner(instance, radius)
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, radius or 10)
+	corner.Parent = instance
+	return corner
+end
+
+local function addStroke(instance, color, thickness, transparency)
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = color or Color3.fromRGB(0, 220, 255)
+	stroke.Thickness = thickness or 1.5
+	stroke.Transparency = transparency or 0.35
+	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	stroke.Parent = instance
+	return stroke
+end
+
+-- ============================================================================
+-- 1. TOP-CENTER MATCH / QUEUE BAR
+-- ============================================================================
+local topBar = Instance.new("Frame")
+topBar.Name = "TopMatchBar"
+topBar.AnchorPoint = Vector2.new(0.5, 0)
+topBar.Position = UDim2.new(0.5, 0, 0, 14)
+topBar.Size = UDim2.fromOffset(420, 52)
+topBar.BackgroundColor3 = Color3.fromRGB(14, 18, 28)
+topBar.BackgroundTransparency = 0.15
+topBar.Parent = screenGui
+addCorner(topBar, 12)
+local topBarStroke = addStroke(topBar, Color3.fromRGB(0, 210, 255), 1.5, 0.25)
+
+local topGradient = Instance.new("UIGradient")
+topGradient.Color = ColorSequence.new({
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(22, 28, 44)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(10, 13, 22)),
+})
+topGradient.Rotation = 90
+topGradient.Parent = topBar
+
+local statusLabel = Instance.new("TextLabel")
+statusLabel.Name = "StatusLabel"
+statusLabel.BackgroundTransparency = 1
+statusLabel.Position = UDim2.fromOffset(16, 0)
+statusLabel.Size = UDim2.new(1, -156, 1, 0)
+statusLabel.Font = Enum.Font.GothamBold
+statusLabel.Text = "Queue: 0/2"
+statusLabel.TextColor3 = Color3.fromRGB(235, 245, 255)
+statusLabel.TextSize = 15
+statusLabel.TextXAlignment = Enum.TextXAlignment.Left
+statusLabel.Parent = topBar
+
+local queueButton = Instance.new("TextButton")
+queueButton.Name = "QueueButton"
+queueButton.AnchorPoint = Vector2.new(1, 0.5)
+queueButton.Position = UDim2.new(1, -8, 0.5, 0)
+queueButton.Size = UDim2.fromOffset(128, 36)
+queueButton.BackgroundColor3 = Color3.fromRGB(0, 175, 255)
+queueButton.Font = Enum.Font.GothamBold
+queueButton.Text = "JOIN QUEUE"
+queueButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+queueButton.TextSize = 13
+queueButton.AutoButtonColor = false
+queueButton.Parent = topBar
+addCorner(queueButton, 8)
+
+local liveBadge = Instance.new("TextLabel")
+liveBadge.Name = "LiveBadge"
+liveBadge.AnchorPoint = Vector2.new(1, 0.5)
+liveBadge.Position = UDim2.new(1, -10, 0.5, 0)
+liveBadge.Size = UDim2.fromOffset(88, 28)
+liveBadge.BackgroundColor3 = Color3.fromRGB(255, 65, 95)
+liveBadge.Font = Enum.Font.GothamBlack
+liveBadge.Text = "LIVE"
+liveBadge.TextColor3 = Color3.fromRGB(255, 255, 255)
+liveBadge.TextSize = 13
+liveBadge.Visible = false
+liveBadge.Parent = topBar
+addCorner(liveBadge, 7)
+
+-- State
+local queued = false
+local inMatch = false
+local queueCount = 0
+local queueMax = 2
+local matchTimeLeft = 0
+local matchKillsToWin = 10
+
+local function formatTime(seconds)
+	local s = math.max(0, math.floor(seconds))
+	local mins = math.floor(s / 60)
+	local secs = s % 60
+	return string.format("%02d:%02d", mins, secs)
+end
+
+local function refreshTopBar()
+	if inMatch then
+		queueButton.Visible = false
+		liveBadge.Visible = true
+		topBarStroke.Color = Color3.fromRGB(255, 80, 110)
+		statusLabel.Text = string.format("MATCH LIVE | %s | First to %d", formatTime(matchTimeLeft), matchKillsToWin)
+		statusLabel.Size = UDim2.new(1, -110, 1, 0)
+	else
+		queueButton.Visible = true
+		liveBadge.Visible = false
+		topBarStroke.Color = queued and Color3.fromRGB(255, 185, 45) or Color3.fromRGB(0, 210, 255)
+		statusLabel.Size = UDim2.new(1, -156, 1, 0)
+		statusLabel.Text = string.format("Queue: %d/%d", queueCount, queueMax)
+
+		local targetColor = queued and Color3.fromRGB(220, 70, 80) or Color3.fromRGB(0, 175, 255)
+		queueButton.Text = queued and "[F] LEAVE QUEUE" or "[F] JOIN QUEUE"
+		TweenService:Create(queueButton, TweenInfo.new(0.18, Enum.EasingStyle.Quad), {
+			BackgroundColor3 = targetColor,
+		}):Play()
+	end
+end
+
+queueButton.MouseEnter:Connect(function()
+	TweenService:Create(queueButton, TweenInfo.new(0.12), {
+		Size = UDim2.fromOffset(132, 38),
+	}):Play()
+end)
+
+queueButton.MouseLeave:Connect(function()
+	TweenService:Create(queueButton, TweenInfo.new(0.12), {
+		Size = UDim2.fromOffset(128, 36),
+	}):Play()
+end)
+
+local function toggleQueue()
+	if inMatch then
+		return
+	end
+	queued = not queued
+	playUiSound("rbxassetid://6895079853", 0.35, queued and 1.15 or 0.9)
+	refreshTopBar()
+	queueEvent:FireServer(queued and "Join" or "Leave")
+end
+
+queueButton.Activated:Connect(toggleQueue)
+
+local UserInputService = game:GetService("UserInputService")
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+	if UserInputService:GetFocusedTextBox() then
+		return
+	end
+	if gameProcessed and input.KeyCode ~= Enum.KeyCode.F then
+		return
+	end
+	if input.KeyCode == Enum.KeyCode.F then
+		toggleQueue()
+	end
+end)
+
+local function isLocalParticipant(participants)
+	if typeof(participants) ~= "table" then
+		return false
+	end
+	local userId = localPlayer.UserId
+	local userIdStr = tostring(userId)
+	if participants[userId] == true or participants[userIdStr] == true then
+		return true
+	end
+	for _, value in ipairs(participants) do
+		if value == userId or tostring(value) == userIdStr then
+			return true
+		end
+	end
+	return false
+end
+
+queueStatus.OnClientEvent:Connect(function(arg1, arg2, arg3)
+	if typeof(arg1) == "table" then
+		queueCount = arg1.Count or arg1.QueueCount or 0
+		queueMax = arg1.Max or arg1.MaxPlayers or 2
+		local matchActive = (arg1.InMatch == true) or (arg1.Active == true)
+		if arg1.Participants ~= nil then
+			inMatch = matchActive and isLocalParticipant(arg1.Participants)
+		else
+			inMatch = matchActive
+		end
+		matchTimeLeft = arg1.TimeLeft or matchTimeLeft
+		matchKillsToWin = arg1.KillsToWin or matchKillsToWin
+		if arg1.Queued ~= nil then
+			queued = arg1.Queued
+		end
+	else
+		queueCount = tonumber(arg1) or 0
+		queueMax = tonumber(arg2) or 2
+		if typeof(arg3) == "table" then
+			local matchActive = (arg3.InMatch == true) or (arg3.Active == true)
+			if arg3.Participants ~= nil then
+				inMatch = matchActive and isLocalParticipant(arg3.Participants)
+			else
+				inMatch = matchActive
+			end
+			matchTimeLeft = arg3.TimeLeft or matchTimeLeft
+			matchKillsToWin = arg3.KillsToWin or matchKillsToWin
+			if arg3.Queued ~= nil then
+				queued = arg3.Queued
+			end
+		elseif typeof(arg3) == "boolean" then
+			inMatch = arg3
+		end
+	end
+
+	if inMatch then
+		queued = false
+	end
+	refreshTopBar()
+end)
+
+-- Smooth client-side match timer tick
+task.spawn(function()
+	while true do
+		task.wait(1)
+		if inMatch and matchTimeLeft > 0 then
+			matchTimeLeft = math.max(0, matchTimeLeft - 1)
+			refreshTopBar()
+		end
+	end
+end)
+
+-- ============================================================================
+-- 2. TOP-RIGHT KILLFEED / STYLE FEED
+-- ============================================================================
+local feedContainer = Instance.new("Frame")
+feedContainer.Name = "KillfeedContainer"
+feedContainer.AnchorPoint = Vector2.new(1, 0)
+feedContainer.Position = UDim2.new(1, -16, 0, 14)
+feedContainer.Size = UDim2.fromOffset(330, 260)
+feedContainer.BackgroundTransparency = 1
+feedContainer.Parent = screenGui
+
+local feedLayout = Instance.new("UIListLayout")
+feedLayout.SortOrder = Enum.SortOrder.LayoutOrder
+feedLayout.HorizontalAlignment = Enum.HorizontalAlignment.Right
+feedLayout.VerticalAlignment = Enum.VerticalAlignment.Top
+feedLayout.Padding = UDim.new(0, 6)
+feedLayout.Parent = feedContainer
+
+local feedOrder = 0
+local MAX_FEED_ITEMS = 5
+
+local function pushFeedItem(titleText, accentColor, iconText)
+	feedOrder -= 1 -- negative order puts newest at top
+
+	local children = {}
+	for _, child in ipairs(feedContainer:GetChildren()) do
+		if child:IsA("Frame") then
+			table.insert(children, child)
+		end
+	end
+	if #children >= MAX_FEED_ITEMS then
+		table.sort(children, function(a, b)
+			return a.LayoutOrder < b.LayoutOrder
+		end)
+		local oldest = children[#children]
+		if oldest then
+			oldest:Destroy()
+		end
+	end
+
+	local item = Instance.new("Frame")
+	item.Name = "FeedItem"
+	item.LayoutOrder = feedOrder
+	item.Size = UDim2.fromOffset(320, 34)
+	item.BackgroundColor3 = Color3.fromRGB(14, 18, 28)
+	item.BackgroundTransparency = 0.15
+	item.ClipsDescendants = true
+	item.Parent = feedContainer
+	addCorner(item, 8)
+	local stroke = addStroke(item, accentColor, 1.25, 0.2)
+
+	local accentBar = Instance.new("Frame")
+	accentBar.Size = UDim2.new(0, 4, 1, 0)
+	accentBar.BackgroundColor3 = accentColor
+	accentBar.BorderSizePixel = 0
+	accentBar.Parent = item
+
+	local label = Instance.new("TextLabel")
+	label.BackgroundTransparency = 1
+	label.Position = UDim2.fromOffset(12, 0)
+	label.Size = UDim2.new(1, -18, 1, 0)
+	label.Font = Enum.Font.GothamSemibold
+	label.Text = (iconText and (iconText .. " ") or "") .. titleText
+	label.TextColor3 = Color3.fromRGB(240, 246, 255)
+	label.TextSize = 13
+	label.TextXAlignment = Enum.TextXAlignment.Left
+	label.TextTruncate = Enum.TextTruncate.AtEnd
+	label.Parent = item
+
+	-- Pop-in animation
+	item.Size = UDim2.fromOffset(260, 0)
+	TweenService:Create(item, TweenInfo.new(0.2, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+		Size = UDim2.fromOffset(320, 34),
+	}):Play()
+
+	task.delay(4.2, function()
+		if not item.Parent then
+			return
+		end
+		local fade = TweenService:Create(item, TweenInfo.new(0.35, Enum.EasingStyle.Quad), {
+			BackgroundTransparency = 1,
+			Size = UDim2.fromOffset(320, 0),
+		})
+		TweenService:Create(label, TweenInfo.new(0.3), { TextTransparency = 1 }):Play()
+		TweenService:Create(stroke, TweenInfo.new(0.3), { Transparency = 1 }):Play()
+		TweenService:Create(accentBar, TweenInfo.new(0.3), { BackgroundTransparency = 1 }):Play()
+		fade:Play()
+		fade.Completed:Connect(function()
+			if item.Parent then
+				item:Destroy()
+			end
+		end)
+	end)
+end
+
+-- ============================================================================
+-- 3. CENTER-TOP TRICKSHOT / TIER-UP BANNER
+-- ============================================================================
+local bannerFrame = Instance.new("Frame")
+bannerFrame.Name = "CenterBanner"
+bannerFrame.AnchorPoint = Vector2.new(0.5, 0)
+bannerFrame.Position = UDim2.new(0.5, 0, 0, 82)
+bannerFrame.Size = UDim2.fromOffset(480, 74)
+bannerFrame.BackgroundColor3 = Color3.fromRGB(16, 20, 34)
+bannerFrame.BackgroundTransparency = 0.1
+bannerFrame.Visible = false
+bannerFrame.Parent = screenGui
+addCorner(bannerFrame, 14)
+local bannerStroke = addStroke(bannerFrame, Color3.fromRGB(255, 205, 60), 2, 0.1)
+
+local bannerScale = Instance.new("UIScale")
+bannerScale.Scale = 1
+bannerScale.Parent = bannerFrame
+
+local bannerTitle = Instance.new("TextLabel")
+bannerTitle.Name = "BannerTitle"
+bannerTitle.BackgroundTransparency = 1
+bannerTitle.Position = UDim2.fromOffset(12, 8)
+bannerTitle.Size = UDim2.new(1, -24, 0, 36)
+bannerTitle.Font = Enum.Font.GothamBlack
+bannerTitle.Text = "TIER UP: DEADEYE!"
+bannerTitle.TextColor3 = Color3.fromRGB(255, 220, 75)
+bannerTitle.TextSize = 24
+bannerTitle.Parent = bannerFrame
+
+local bannerSub = Instance.new("TextLabel")
+bannerSub.Name = "BannerSub"
+bannerSub.BackgroundTransparency = 1
+bannerSub.Position = UDim2.fromOffset(12, 42)
+bannerSub.Size = UDim2.new(1, -24, 0, 22)
+bannerSub.Font = Enum.Font.GothamBold
+bannerSub.Text = "Streak bonus active"
+bannerSub.TextColor3 = Color3.fromRGB(220, 235, 255)
+bannerSub.TextSize = 13
+bannerSub.Parent = bannerFrame
+
+local bannerToken = 0
+
+local function showCenterBanner(title, subtitle, accentColor, duration)
+	bannerToken += 1
+	local myToken = bannerToken
+
+	bannerTitle.Text = title
+	bannerTitle.TextColor3 = accentColor
+	bannerSub.Text = subtitle or ""
+	bannerStroke.Color = accentColor
+
+	bannerFrame.Visible = true
+	bannerFrame.BackgroundTransparency = 0.12
+	bannerTitle.TextTransparency = 0
+	bannerSub.TextTransparency = 0
+	bannerStroke.Transparency = 0.1
+	bannerScale.Scale = 0.65
+
+	TweenService:Create(bannerScale, TweenInfo.new(0.28, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+		Scale = 1,
+	}):Play()
+
+	task.delay(duration or 2.8, function()
+		if bannerToken ~= myToken then
+			return
+		end
+		local t1 = TweenService:Create(bannerFrame, TweenInfo.new(0.35), { BackgroundTransparency = 1 })
+		TweenService:Create(bannerTitle, TweenInfo.new(0.35), { TextTransparency = 1 }):Play()
+		TweenService:Create(bannerSub, TweenInfo.new(0.35), { TextTransparency = 1 }):Play()
+		TweenService:Create(bannerStroke, TweenInfo.new(0.35), { Transparency = 1 }):Play()
+		t1:Play()
+		t1.Completed:Connect(function()
+			if bannerToken == myToken then
+				bannerFrame.Visible = false
+			end
+		end)
+	end)
+end
+
+local WEAPON_DISPLAY_NAMES = {
+	PulseRail = "Pistola Tática",
+	ScatterCannon = "Espingarda Tática",
+	RicochetDisc = "Granada",
+	DashBlade = "Faca de Mão",
+	["Pulse Railgun"] = "Pistola Tática",
+	["Scatter Cannon"] = "Espingarda Tática",
+	["Plasma Disc"] = "Granada",
+	["Cyber Katana"] = "Faca de Mão",
+}
+
+-- ============================================================================
+-- ANNOUNCE EVENT HANDLER
+-- ============================================================================
+announceEvent.OnClientEvent:Connect(function(eventType, data)
+	local payload = typeof(data) == "table" and data or { Text = tostring(data or "") }
+
+	if eventType == "Kill" then
+		local killer = payload.Killer or payload.Attacker or "Player"
+		local victim = payload.Victim or payload.Target or "Opponent"
+		local rawWeapon = tostring(payload.Weapon or "")
+		local weapon = WEAPON_DISPLAY_NAMES[rawWeapon] or rawWeapon
+		local tags = payload.Tags
+		local tagStr = ""
+		if typeof(tags) == "table" and #tags > 0 then
+			tagStr = " [" .. table.concat(tags, " + ") .. "]"
+		end
+		local weaponStr = weapon ~= "" and (" (" .. weapon .. ")") or ""
+		pushFeedItem(string.format("%s -> %s%s%s", killer, victim, weaponStr, tagStr), Color3.fromRGB(255, 85, 105), "⚡")
+
+	elseif eventType == "TierUp" then
+		local playerName = payload.Player or payload.PlayerName or localPlayer.Name
+		local tierName = string.upper(tostring(payload.TierName or payload.Tier or "TRICKSTER"))
+		local isLocal = (playerName == localPlayer.Name) or (payload.UserId == localPlayer.UserId)
+
+		pushFeedItem(string.format("%s reached TIER: %s!", playerName, tierName), Color3.fromRGB(255, 210, 60), "★")
+		if isLocal or payload.Player == nil then
+			showCenterBanner("TIER UP: " .. tierName .. "!", payload.Subtitle or "Trickshot multiplier increased!", Color3.fromRGB(255, 215, 65), 2.8)
+			playUiSound("rbxassetid://4612375233", 0.55, 1.05)
+		end
+
+	elseif eventType == "MatchEnd" then
+		inMatch = false
+		queued = false
+		refreshTopBar()
+
+		local winner = payload.Winner or payload.WinnerName or payload.Text or "Match Complete"
+		local kills = tonumber(payload.Kills) or 0
+		local scoreText = payload.ScoreText or string.format("%d Kills", kills)
+		pushFeedItem("MATCH WINNER: " .. tostring(winner), Color3.fromRGB(80, 255, 165), "🏆")
+		showCenterBanner("WINNER: " .. string.upper(tostring(winner)) .. "!", scoreText, Color3.fromRGB(80, 255, 165), 4.0)
+		playUiSound("rbxassetid://1843404009", 0.5, 1.0)
+
+	elseif eventType == "Crystal" then
+		local playerName = payload.Player or payload.PlayerName or "Player"
+		local bonus = payload.Points or payload.Bonus or 100
+		pushFeedItem(string.format("%s shattered Crystal (+%s)", playerName, tostring(bonus)), Color3.fromRGB(0, 240, 255), "◆")
+
+	elseif eventType == "MatchStart" then
+		if isLocalParticipant(payload.Participants) then
+			inMatch = true
+			queued = false
+		else
+			inMatch = false
+		end
+		matchTimeLeft = payload.RoundSeconds or payload.TimeLeft or 180
+		matchKillsToWin = payload.KillsToWin or 10
+		refreshTopBar()
+		showCenterBanner("MATCH LIVE!", "Style kills & ricochets earn bonus points!", Color3.fromRGB(0, 225, 255), 2.2)
+	end
+end)
+
+refreshTopBar()
+
+]]></ProtectedString>
+			</Properties>
+		</Item>
+		<Item class="LocalScript" referent="RBX_CLI_COMBAT">
+			<Properties>
+				<string name="Name">CombatClient</string>
+				<ProtectedString name="Source"><![CDATA[local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local SoundService = game:GetService("SoundService")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local Workspace = game:GetService("Workspace")
+
+local localPlayer = Players.LocalPlayer
+local playerGui = localPlayer:WaitForChild("PlayerGui")
+local camera = Workspace.CurrentCamera
+
+local cursorUnlocked = false
+
+local function applyCursorState()
+	if cursorUnlocked then
+		UserInputService.MouseIconEnabled = true
+		UserInputService.MouseBehavior = Enum.MouseBehavior.Default
+		localPlayer.CameraMode = Enum.CameraMode.Classic
+	else
+		UserInputService.MouseIconEnabled = false
+		UserInputService.MouseBehavior = Enum.MouseBehavior.LockCenter
+		localPlayer.CameraMode = Enum.CameraMode.LockFirstPerson
+	end
+end
+
+localPlayer.CameraMode = Enum.CameraMode.LockFirstPerson
+localPlayer.CameraMinZoomDistance = 0.5
+localPlayer.CameraMaxZoomDistance = 0.5
+UserInputService.MouseIconEnabled = false
+UserInputService.MouseBehavior = Enum.MouseBehavior.LockCenter
+localPlayer.CharacterAdded:Connect(function()
+	applyCursorState()
+end)
+
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
+local fireWeaponEvent = remotes:WaitForChild("FireWeapon")
+local switchWeaponEvent = remotes:WaitForChild("SwitchWeapon")
+local dashEvent = remotes:WaitForChild("DashEvent")
+local combatFXEvent = remotes:WaitForChild("CombatFX")
+local hitFeedbackEvent = remotes:WaitForChild("HitFeedback")
+local announceEvent = remotes:WaitForChild("AnnounceEvent")
+local crateEvent = remotes:FindFirstChild("CrateEvent")
+
+-- ============================================================================
+-- WEAPON CONFIG LOADING (with safe defaults)
+-- ============================================================================
+local DEFAULT_WEAPONS = {
+	PulseRail = {
+		Id = "PulseRail",
+		Name = "Pistola Tática",
+		Slot = 1,
+		FireRate = 0.85,
+		Color = Color3.fromRGB(255, 200, 110),
+		Recoil = 2.4,
+		FovPunch = 4.5,
+		Bloom = 10,
+	},
+	ScatterCannon = {
+		Id = "ScatterCannon",
+		Name = "Espingarda Tática",
+		Slot = 2,
+		FireRate = 0.72,
+		Color = Color3.fromRGB(255, 165, 80),
+		Recoil = 3.2,
+		FovPunch = 6.0,
+		Bloom = 16,
+	},
+	RicochetDisc = {
+		Id = "RicochetDisc",
+		Name = "Granada",
+		Slot = 3,
+		FireRate = 0.8,
+		Color = Color3.fromRGB(110, 145, 85),
+		Recoil = 1.6,
+		FovPunch = 3.5,
+		Bloom = 9,
+	},
+	DashBlade = {
+		Id = "DashBlade",
+		Name = "Faca de Mão",
+		Slot = 4,
+		FireRate = 0.45,
+		Color = Color3.fromRGB(215, 225, 235),
+		Recoil = 1.2,
+		FovPunch = 4.0,
+		Bloom = 6,
+	},
+}
+
+local REALISTIC_NAMES = {
+	PulseRail = "Pistola Tática",
+	ScatterCannon = "Espingarda Tática",
+	RicochetDisc = "Granada",
+	DashBlade = "Faca de Mão",
+}
+
+local WEAPON_ORDER = { "PulseRail", "ScatterCannon", "RicochetDisc", "DashBlade" }
+local weaponDefs = {}
+
+local function loadWeaponConfig()
+	local modulesFolder = ReplicatedStorage:FindFirstChild("Modules")
+	local configModule = modulesFolder and modulesFolder:FindFirstChild("WeaponConfig")
+	local loaded = nil
+	if configModule and configModule:IsA("ModuleScript") then
+		local ok, result = pcall(require, configModule)
+		if ok and typeof(result) == "table" then
+			loaded = result
+		end
+	end
+
+	if loaded and typeof(loaded.WeaponOrder) == "table" and #loaded.WeaponOrder > 0 then
+		WEAPON_ORDER = loaded.WeaponOrder
+	end
+
+	local weaponsTable = (loaded and typeof(loaded.Weapons) == "table" and loaded.Weapons) or loaded
+
+	for index, id in ipairs(WEAPON_ORDER) do
+		local base = DEFAULT_WEAPONS[id] or {}
+		local override = weaponsTable and (weaponsTable[id] or weaponsTable[index])
+		local fireRate = (override and (override.FireRate or override.Cooldown)) or base.FireRate or 0.85
+		weaponDefs[id] = {
+			Id = id,
+			Name = REALISTIC_NAMES[id] or (override and (override.Name or override.DisplayName)) or base.Name or id,
+			Slot = (override and override.Slot) or base.Slot or index,
+			FireRate = fireRate,
+			Cooldown = fireRate,
+			Color = base.Color or (override and (override.Color or override.BeamColor)) or Color3.fromRGB(255, 200, 110),
+			Recoil = (override and override.Recoil) or base.Recoil or 1.5,
+			FovPunch = (override and override.FovPunch) or base.FovPunch or 4.0,
+			Bloom = (override and override.Bloom) or base.Bloom or 8,
+		}
+	end
+end
+
+loadWeaponConfig()
+
+-- ============================================================================
+-- AUDIO ENGINE (Safe pcall playback)
+-- ============================================================================
+local SOUND_IDS = {
+	PulseRail = "rbxassetid://168143115", -- Tactical pistol gunshot
+	ScatterCannon = "rbxassetid://168143115", -- Heavy shotgun blast (lower pitch)
+	RicochetDisc = "rbxassetid://12222058", -- Grenade pin / throw
+	DiscBounce = "rbxassetid://130785805", -- Metallic clink on bounce
+	DiscExplode = "rbxassetid://138186576", -- Heavy realistic explosion
+	DashBlade = "rbxassetid://12222216", -- Clean knife slash
+	Ricochet = "rbxassetid://130785805",
+	HitBody = "rbxassetid://160432334",
+	HitHeadshot = "rbxassetid://1837829565",
+	Dash = "rbxassetid://12222200",
+	DoubleJump = "rbxassetid://12222200",
+	JumpPad = "rbxassetid://130833677",
+	CrystalShatter = "rbxassetid://130785805",
+	TierUp = "rbxassetid://4612375233",
+	CrateOpen = "rbxassetid://4612375233",
+}
+
+local function playSound(key, volume, pitch, parentInstance)
+	local soundId = SOUND_IDS[key]
+	if not soundId then
+		return
+	end
+	pcall(function()
+		local sound = Instance.new("Sound")
+		sound.SoundId = soundId
+		sound.Volume = volume or 0.45
+		sound.PlaybackSpeed = pitch or 1
+		sound.Parent = parentInstance or SoundService
+		sound:Play()
+		sound.Ended:Connect(function()
+			sound:Destroy()
+		end)
+		task.delay(3.5, function()
+			if sound.Parent then
+				sound:Destroy()
+			end
+		end)
+	end)
+end
+
+-- ============================================================================
+-- STATE
+-- ============================================================================
+local currentWeaponId = "PulseRail"
+local weaponLastFired = {}
+local isAdsZooming = false
+local baseFov = 75
+local adsFov = 42
+local fovPunchOffset = 0
+
+local DASH_COOLDOWN = 1.6
+local lastDashTime = -10
+local doubleJumpAvailable = true
+
+local currentTierName = "ROOKIE"
+local currentStreak = 0
+
+-- Camera juice state
+local recoilPitch = 0
+local recoilYaw = 0
+local shakeIntensity = 0
+local crosshairBloom = 0
+
+-- 360° Spin tracker (accumulated yaw delta over last 0.75s)
+local SPIN_WINDOW = 0.75
+local yawSamples = {}
+local lastCameraYaw = nil
+
+local function getCameraYaw()
+	if not camera then
+		return 0
+	end
+	local look = camera.CFrame.LookVector
+	return math.atan2(-look.X, -look.Z)
+end
+
+local function normalizeAngleDelta(delta)
+	while delta > math.pi do
+		delta -= math.pi * 2
+	end
+	while delta < -math.pi do
+		delta += math.pi * 2
+	end
+	return delta
+end
+
+local function getAccumulatedSpinDegrees(now)
+	local totalRad = 0
+	for i = #yawSamples, 1, -1 do
+		local sample = yawSamples[i]
+		if now - sample.t > SPIN_WINDOW then
+			table.remove(yawSamples, i)
+		else
+			totalRad += math.abs(sample.d)
+		end
+	end
+	return math.floor(math.deg(totalRad) + 0.5)
+end
+
+-- ============================================================================
+-- UI HELPERS & COMBAT HUD
+-- ============================================================================
+local existingHud = playerGui:FindFirstChild("CombatHudGui")
+if existingHud then
+	existingHud:Destroy()
+end
+
+local hudGui = Instance.new("ScreenGui")
+hudGui.Name = "CombatHudGui"
+hudGui.ResetOnSpawn = false
+hudGui.IgnoreGuiInset = true
+hudGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+hudGui.Parent = playerGui
+
+local function addCorner(inst, radius)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, radius or 8)
+	c.Parent = inst
+	return c
+end
+
+local function addStroke(inst, color, thickness, transparency)
+	local s = Instance.new("UIStroke")
+	s.Color = color or Color3.fromRGB(0, 225, 255)
+	s.Thickness = thickness or 1.5
+	s.Transparency = transparency or 0.3
+	s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	s.Parent = inst
+	return s
+end
+
+-- Modal overlay for Alt cursor unlock (allows dragging cursor & clicking UI freely)
+local modalOverlay = Instance.new("TextButton")
+modalOverlay.Name = "ModalCursorOverlay"
+modalOverlay.Size = UDim2.fromScale(1, 1)
+modalOverlay.BackgroundTransparency = 1
+modalOverlay.Text = ""
+modalOverlay.Modal = true
+modalOverlay.Visible = false
+modalOverlay.ZIndex = 0
+modalOverlay.AutoButtonColor = false
+modalOverlay.Parent = hudGui
+
+-- Bottom-left tactical HUD controls: Cash, Knife Crate button, Alt Cursor hint
+local leftUtilityFrame = Instance.new("Frame")
+leftUtilityFrame.Name = "LeftUtilityHUD"
+leftUtilityFrame.AnchorPoint = Vector2.new(0, 1)
+leftUtilityFrame.Position = UDim2.new(0, 18, 1, -18)
+leftUtilityFrame.Size = UDim2.fromOffset(270, 96)
+leftUtilityFrame.BackgroundTransparency = 1
+leftUtilityFrame.Parent = hudGui
+
+local leftLayout = Instance.new("UIListLayout")
+leftLayout.SortOrder = Enum.SortOrder.LayoutOrder
+leftLayout.VerticalAlignment = Enum.VerticalAlignment.Bottom
+leftLayout.Padding = UDim.new(0, 6)
+leftLayout.Parent = leftUtilityFrame
+
+local cashPill = Instance.new("Frame")
+cashPill.LayoutOrder = 1
+cashPill.Size = UDim2.fromOffset(250, 28)
+cashPill.BackgroundColor3 = Color3.fromRGB(14, 18, 28)
+cashPill.BackgroundTransparency = 0.18
+cashPill.Parent = leftUtilityFrame
+addCorner(cashPill, 7)
+addStroke(cashPill, Color3.fromRGB(85, 220, 130), 1.2, 0.3)
+
+local cashLabel = Instance.new("TextLabel")
+cashLabel.BackgroundTransparency = 1
+cashLabel.Position = UDim2.fromOffset(10, 0)
+cashLabel.Size = UDim2.new(1, -20, 1, 0)
+cashLabel.Font = Enum.Font.GothamBlack
+cashLabel.Text = "CASH: $0"
+cashLabel.TextColor3 = Color3.fromRGB(115, 255, 160)
+cashLabel.TextSize = 13
+cashLabel.TextXAlignment = Enum.TextXAlignment.Left
+cashLabel.Parent = cashPill
+
+local crateToggleBtn = Instance.new("TextButton")
+crateToggleBtn.LayoutOrder = 2
+crateToggleBtn.Size = UDim2.fromOffset(250, 32)
+crateToggleBtn.BackgroundColor3 = Color3.fromRGB(24, 30, 46)
+crateToggleBtn.BackgroundTransparency = 0.1
+crateToggleBtn.AutoButtonColor = false
+crateToggleBtn.Font = Enum.Font.GothamBold
+crateToggleBtn.Text = "[B] Caixas de Facas ($200)"
+crateToggleBtn.TextColor3 = Color3.fromRGB(255, 215, 95)
+crateToggleBtn.TextSize = 13
+crateToggleBtn.Parent = leftUtilityFrame
+addCorner(crateToggleBtn, 8)
+addStroke(crateToggleBtn, Color3.fromRGB(255, 195, 65), 1.4, 0.2)
+
+local altHintPill = Instance.new("Frame")
+altHintPill.LayoutOrder = 3
+altHintPill.Size = UDim2.fromOffset(250, 24)
+altHintPill.BackgroundColor3 = Color3.fromRGB(12, 16, 24)
+altHintPill.BackgroundTransparency = 0.25
+altHintPill.Parent = leftUtilityFrame
+addCorner(altHintPill, 6)
+local altHintStroke = addStroke(altHintPill, Color3.fromRGB(120, 145, 175), 1, 0.45)
+
+local altHintLabel = Instance.new("TextLabel")
+altHintLabel.BackgroundTransparency = 1
+altHintLabel.Size = UDim2.fromScale(1, 1)
+altHintLabel.Font = Enum.Font.GothamSemibold
+altHintLabel.Text = "[ALT] Liberar/Travar Mouse"
+altHintLabel.TextColor3 = Color3.fromRGB(205, 220, 238)
+altHintLabel.TextSize = 11
+altHintLabel.Parent = altHintPill
+
+local function setCursorUnlocked(unlocked)
+	cursorUnlocked = unlocked
+	modalOverlay.Visible = unlocked
+	if unlocked then
+		isAdsZooming = false
+		altHintStroke.Color = Color3.fromRGB(0, 225, 255)
+		altHintLabel.Text = "[ALT] Mouse Liberado (Travar)"
+		altHintLabel.TextColor3 = Color3.fromRGB(120, 245, 255)
+	else
+		altHintStroke.Color = Color3.fromRGB(120, 145, 175)
+		altHintLabel.Text = "[ALT] Liberar/Travar Mouse"
+		altHintLabel.TextColor3 = Color3.fromRGB(205, 220, 238)
+	end
+	applyCursorState()
+end
+
+-- ============================================================================
+-- KNIFE CRATE / SKIN SHOP UI ([B])
+-- ============================================================================
+local KNIFE_SKINS = {
+	{ Id = "Normal", Name = "Faca Padrão", Color = Color3.fromRGB(185, 195, 205), Desc = "Aço tático clássico (Estática)" },
+	{ Id = "KarambitSpin", Name = "Karambit Spin", Color = Color3.fromRGB(0, 220, 255), Desc = "Lâmina curva giratória ciano" },
+	{ Id = "GoldTactical", Name = "Gold Tactical", Color = Color3.fromRGB(255, 200, 60), Desc = "Ouro tático giratório" },
+	{ Id = "ShadowDamascus", Name = "Shadow Damascus", Color = Color3.fromRGB(165, 85, 255), Desc = "Damasco sombrio giratório" },
+}
+
+local unlockedSkins = {
+	Normal = true,
+}
+
+local function getPlayerCash()
+	local attrCash = localPlayer:GetAttribute("Cash")
+	if attrCash ~= nil then
+		return tonumber(attrCash) or 0
+	end
+	local ls = localPlayer:FindFirstChild("leaderstats")
+	local cashStat = ls and ls:FindFirstChild("Cash")
+	if cashStat then
+		return tonumber(cashStat.Value) or 0
+	end
+	return 0
+end
+
+local function refreshUnlockedFromAttribute()
+	local raw = localPlayer:GetAttribute("UnlockedSkins")
+	if typeof(raw) == "string" and raw ~= "" then
+		for token in string.gmatch(raw, "[^,]+") do
+			local trimmed = token:match("^%s*(.-)%s*$")
+			if trimmed ~= "" then
+				unlockedSkins[trimmed] = true
+			end
+		end
+	end
+end
+refreshUnlockedFromAttribute()
+
+local cratePanel = Instance.new("Frame")
+cratePanel.Name = "KnifeCratePanel"
+cratePanel.AnchorPoint = Vector2.new(0.5, 0.5)
+cratePanel.Position = UDim2.fromScale(0.5, 0.5)
+cratePanel.Size = UDim2.fromOffset(420, 390)
+cratePanel.BackgroundColor3 = Color3.fromRGB(14, 18, 28)
+cratePanel.BackgroundTransparency = 0.05
+cratePanel.Visible = false
+cratePanel.ZIndex = 20
+cratePanel.Parent = hudGui
+addCorner(cratePanel, 12)
+addStroke(cratePanel, Color3.fromRGB(255, 195, 65), 1.8, 0.15)
+
+local crateHeader = Instance.new("TextLabel")
+crateHeader.BackgroundTransparency = 1
+crateHeader.Position = UDim2.fromOffset(18, 12)
+crateHeader.Size = UDim2.new(1, -70, 0, 28)
+crateHeader.Font = Enum.Font.GothamBlack
+crateHeader.Text = "CAIXA DE FACAS ($200)"
+crateHeader.TextColor3 = Color3.fromRGB(255, 215, 95)
+crateHeader.TextSize = 18
+crateHeader.TextXAlignment = Enum.TextXAlignment.Left
+crateHeader.ZIndex = 21
+crateHeader.Parent = cratePanel
+
+local crateCloseBtn = Instance.new("TextButton")
+crateCloseBtn.AnchorPoint = Vector2.new(1, 0)
+crateCloseBtn.Position = UDim2.new(1, -12, 0, 12)
+crateCloseBtn.Size = UDim2.fromOffset(28, 28)
+crateCloseBtn.BackgroundColor3 = Color3.fromRGB(190, 55, 70)
+crateCloseBtn.Font = Enum.Font.GothamBold
+crateCloseBtn.Text = "X"
+crateCloseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+crateCloseBtn.TextSize = 14
+crateCloseBtn.ZIndex = 21
+crateCloseBtn.Parent = cratePanel
+addCorner(crateCloseBtn, 6)
+
+local crateCashLabel = Instance.new("TextLabel")
+crateCashLabel.BackgroundTransparency = 1
+crateCashLabel.Position = UDim2.fromOffset(18, 42)
+crateCashLabel.Size = UDim2.new(1, -36, 0, 20)
+crateCashLabel.Font = Enum.Font.GothamBold
+crateCashLabel.Text = "Seu Cash: $0"
+crateCashLabel.TextColor3 = Color3.fromRGB(115, 255, 160)
+crateCashLabel.TextSize = 13
+crateCashLabel.TextXAlignment = Enum.TextXAlignment.Left
+crateCashLabel.ZIndex = 21
+crateCashLabel.Parent = cratePanel
+
+local openCrateBtn = Instance.new("TextButton")
+openCrateBtn.Position = UDim2.fromOffset(18, 68)
+openCrateBtn.Size = UDim2.new(1, -36, 0, 42)
+openCrateBtn.BackgroundColor3 = Color3.fromRGB(235, 165, 35)
+openCrateBtn.Font = Enum.Font.GothamBlack
+openCrateBtn.Text = "COMPRAR & ABRIR CAIXA ($200)"
+openCrateBtn.TextColor3 = Color3.fromRGB(16, 20, 28)
+openCrateBtn.TextSize = 14
+openCrateBtn.ZIndex = 21
+openCrateBtn.Parent = cratePanel
+addCorner(openCrateBtn, 8)
+
+local crateStatusLabel = Instance.new("TextLabel")
+crateStatusLabel.BackgroundTransparency = 1
+crateStatusLabel.Position = UDim2.fromOffset(18, 114)
+crateStatusLabel.Size = UDim2.new(1, -36, 0, 20)
+crateStatusLabel.Font = Enum.Font.GothamSemibold
+crateStatusLabel.Text = "Desbloqueie facas giratórias exclusivas!"
+crateStatusLabel.TextColor3 = Color3.fromRGB(200, 215, 235)
+crateStatusLabel.TextSize = 12
+crateStatusLabel.ZIndex = 21
+crateStatusLabel.Parent = cratePanel
+
+local skinListFrame = Instance.new("Frame")
+skinListFrame.Position = UDim2.fromOffset(18, 140)
+skinListFrame.Size = UDim2.new(1, -36, 1, -154)
+skinListFrame.BackgroundTransparency = 1
+skinListFrame.ZIndex = 21
+skinListFrame.Parent = cratePanel
+
+local skinListLayout = Instance.new("UIListLayout")
+skinListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+skinListLayout.Padding = UDim.new(0, 8)
+skinListLayout.Parent = skinListFrame
+
+local skinButtons = {}
+
+local function refreshCrateUI()
+	local cash = getPlayerCash()
+	cashLabel.Text = string.format("CASH: $%d", cash)
+	crateCashLabel.Text = string.format("Seu Cash: $%d", cash)
+
+	local equipped = tostring(localPlayer:GetAttribute("KnifeSkin") or "Normal")
+	for _, skin in ipairs(KNIFE_SKINS) do
+		local entry = skinButtons[skin.Id]
+		if entry then
+			local isUnlocked = unlockedSkins[skin.Id] == true
+			local isEquipped = (equipped == skin.Id)
+			if isEquipped then
+				entry.ActionBtn.Text = "EQUIPADO"
+				entry.ActionBtn.BackgroundColor3 = Color3.fromRGB(55, 195, 120)
+				entry.Stroke.Color = skin.Color
+				entry.Stroke.Transparency = 0.05
+			elseif isUnlocked then
+				entry.ActionBtn.Text = "EQUIPAR"
+				entry.ActionBtn.BackgroundColor3 = Color3.fromRGB(0, 155, 235)
+				entry.Stroke.Color = Color3.fromRGB(80, 100, 130)
+				entry.Stroke.Transparency = 0.35
+			else
+				entry.ActionBtn.Text = "BLOQUEADA"
+				entry.ActionBtn.BackgroundColor3 = Color3.fromRGB(45, 50, 62)
+				entry.Stroke.Color = Color3.fromRGB(50, 58, 72)
+				entry.Stroke.Transparency = 0.55
+			end
+		end
+	end
+end
+
+for idx, skin in ipairs(KNIFE_SKINS) do
+	local row = Instance.new("Frame")
+	row.LayoutOrder = idx
+	row.Size = UDim2.new(1, 0, 0, 52)
+	row.BackgroundColor3 = Color3.fromRGB(20, 26, 40)
+	row.ZIndex = 21
+	row.Parent = skinListFrame
+	addCorner(row, 8)
+	local rowStroke = addStroke(row, skin.Color, 1.3, 0.35)
+
+	local swatch = Instance.new("Frame")
+	swatch.Position = UDim2.fromOffset(10, 11)
+	swatch.Size = UDim2.fromOffset(30, 30)
+	swatch.BackgroundColor3 = skin.Color
+	swatch.ZIndex = 22
+	swatch.Parent = row
+	addCorner(swatch, 6)
+
+	local title = Instance.new("TextLabel")
+	title.BackgroundTransparency = 1
+	title.Position = UDim2.fromOffset(50, 6)
+	title.Size = UDim2.new(1, -155, 0, 20)
+	title.Font = Enum.Font.GothamBold
+	title.Text = skin.Name
+	title.TextColor3 = Color3.fromRGB(240, 246, 255)
+	title.TextSize = 13
+	title.TextXAlignment = Enum.TextXAlignment.Left
+	title.ZIndex = 22
+	title.Parent = row
+
+	local desc = Instance.new("TextLabel")
+	desc.BackgroundTransparency = 1
+	desc.Position = UDim2.fromOffset(50, 26)
+	desc.Size = UDim2.new(1, -155, 0, 18)
+	desc.Font = Enum.Font.Gotham
+	desc.Text = skin.Desc
+	desc.TextColor3 = Color3.fromRGB(165, 180, 205)
+	desc.TextSize = 11
+	desc.TextXAlignment = Enum.TextXAlignment.Left
+	desc.ZIndex = 22
+	desc.Parent = row
+
+	local actionBtn = Instance.new("TextButton")
+	actionBtn.AnchorPoint = Vector2.new(1, 0.5)
+	actionBtn.Position = UDim2.new(1, -10, 0.5, 0)
+	actionBtn.Size = UDim2.fromOffset(92, 32)
+	actionBtn.BackgroundColor3 = Color3.fromRGB(45, 50, 62)
+	actionBtn.Font = Enum.Font.GothamBold
+	actionBtn.Text = "BLOQUEADA"
+	actionBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	actionBtn.TextSize = 11
+	actionBtn.ZIndex = 22
+	actionBtn.Parent = row
+	addCorner(actionBtn, 6)
+
+	actionBtn.Activated:Connect(function()
+		if not unlockedSkins[skin.Id] then
+			return
+		end
+		if crateEvent then
+			crateEvent:FireServer({ Action = "Equip", SkinId = skin.Id })
+		end
+	end)
+
+	skinButtons[skin.Id] = {
+		Row = row,
+		Stroke = rowStroke,
+		ActionBtn = actionBtn,
+	}
+end
+
+local function toggleCratePanel(forceState)
+	local nextState = (forceState ~= nil) and forceState or (not cratePanel.Visible)
+	cratePanel.Visible = nextState
+	if nextState then
+		refreshCrateUI()
+		setCursorUnlocked(true)
+	else
+		setCursorUnlocked(false)
+	end
+end
+
+crateToggleBtn.Activated:Connect(function()
+	toggleCratePanel()
+end)
+
+crateCloseBtn.Activated:Connect(function()
+	toggleCratePanel(false)
+end)
+
+openCrateBtn.Activated:Connect(function()
+	if not crateEvent then
+		crateStatusLabel.Text = "Sistema de caixas indisponível no momento."
+		crateStatusLabel.TextColor3 = Color3.fromRGB(255, 110, 110)
+		return
+	end
+	crateEvent:FireServer("OpenCrate")
+end)
+
+local function bindCrateRemote(remote)
+	if not remote or not remote:IsA("RemoteEvent") then
+		return
+	end
+	crateEvent = remote
+	remote.OnClientEvent:Connect(function(payload)
+		if typeof(payload) == "table" then
+			if typeof(payload.UnlockedSkins) == "table" then
+				for k, v in pairs(payload.UnlockedSkins) do
+					if typeof(k) == "string" and v == true then
+						unlockedSkins[k] = true
+					elseif typeof(v) == "string" then
+						unlockedSkins[v] = true
+					end
+				end
+			end
+			if payload.SkinId or payload.UnlockedSkin then
+				local skinId = tostring(payload.SkinId or payload.UnlockedSkin)
+				unlockedSkins[skinId] = true
+				crateStatusLabel.Text = "Desbloqueado: " .. skinId .. "!"
+				crateStatusLabel.TextColor3 = Color3.fromRGB(115, 255, 160)
+				playSound("CrateOpen", 0.55, 1.05)
+			elseif payload.Message or payload.Error then
+				crateStatusLabel.Text = tostring(payload.Message or payload.Error)
+				crateStatusLabel.TextColor3 = payload.Error and Color3.fromRGB(255, 110, 110) or Color3.fromRGB(255, 220, 95)
+			end
+		elseif typeof(payload) == "string" then
+			crateStatusLabel.Text = payload
+			crateStatusLabel.TextColor3 = Color3.fromRGB(255, 220, 95)
+		end
+		refreshCrateUI()
+	end)
+end
+
+if crateEvent then
+	bindCrateRemote(crateEvent)
+else
+	remotes.ChildAdded:Connect(function(child)
+		if child.Name == "CrateEvent" and child:IsA("RemoteEvent") then
+			bindCrateRemote(child)
+		end
+	end)
+end
+
+localPlayer:GetAttributeChangedSignal("Cash"):Connect(refreshCrateUI)
+localPlayer:GetAttributeChangedSignal("UnlockedSkins"):Connect(function()
+	refreshUnlockedFromAttribute()
+	refreshCrateUI()
+end)
+localPlayer:GetAttributeChangedSignal("KnifeSkin"):Connect(refreshCrateUI)
+refreshCrateUI()
+
+-- 1. DYNAMIC CROSSHAIR & HITMARKER
+local crosshairContainer = Instance.new("Frame")
+crosshairContainer.Name = "Crosshair"
+crosshairContainer.AnchorPoint = Vector2.new(0.5, 0.5)
+crosshairContainer.Position = UDim2.fromScale(0.5, 0.5)
+crosshairContainer.Size = UDim2.fromOffset(80, 80)
+crosshairContainer.BackgroundTransparency = 1
+crosshairContainer.Parent = hudGui
+
+local centerDot = Instance.new("Frame")
+centerDot.AnchorPoint = Vector2.new(0.5, 0.5)
+centerDot.Position = UDim2.fromScale(0.5, 0.5)
+centerDot.Size = UDim2.fromOffset(4, 4)
+centerDot.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+centerDot.BorderSizePixel = 0
+centerDot.Parent = crosshairContainer
+addCorner(centerDot, 4)
+
+local function makeTick(name, size)
+	local tick = Instance.new("Frame")
+	tick.Name = name
+	tick.AnchorPoint = Vector2.new(0.5, 0.5)
+	tick.Size = size
+	tick.BackgroundColor3 = Color3.fromRGB(230, 245, 255)
+	tick.BorderSizePixel = 0
+	tick.Parent = crosshairContainer
+	addStroke(tick, Color3.fromRGB(0, 0, 0), 1, 0.45)
+	return tick
+end
+
+local tickTop = makeTick("Top", UDim2.fromOffset(2, 9))
+local tickBottom = makeTick("Bottom", UDim2.fromOffset(2, 9))
+local tickLeft = makeTick("Left", UDim2.fromOffset(9, 2))
+local tickRight = makeTick("Right", UDim2.fromOffset(9, 2))
+
+-- Hitmarker X
+local hitmarkerFrame = Instance.new("Frame")
+hitmarkerFrame.Name = "Hitmarker"
+hitmarkerFrame.AnchorPoint = Vector2.new(0.5, 0.5)
+hitmarkerFrame.Position = UDim2.fromScale(0.5, 0.5)
+hitmarkerFrame.Size = UDim2.fromOffset(36, 36)
+hitmarkerFrame.BackgroundTransparency = 1
+hitmarkerFrame.Visible = false
+hitmarkerFrame.Parent = hudGui
+
+local hitmarkerScale = Instance.new("UIScale")
+hitmarkerScale.Scale = 1
+hitmarkerScale.Parent = hitmarkerFrame
+
+local hitLines = {}
+local lineOffsets = {
+	{ pos = UDim2.fromScale(0.28, 0.28), rot = 45 },
+	{ pos = UDim2.fromScale(0.72, 0.28), rot = -45 },
+	{ pos = UDim2.fromScale(0.28, 0.72), rot = -45 },
+	{ pos = UDim2.fromScale(0.72, 0.72), rot = 45 },
+}
+for _, info in ipairs(lineOffsets) do
+	local line = Instance.new("Frame")
+	line.AnchorPoint = Vector2.new(0.5, 0.5)
+	line.Position = info.pos
+	line.Rotation = info.rot
+	line.Size = UDim2.fromOffset(12, 3)
+	line.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	line.BorderSizePixel = 0
+	line.Parent = hitmarkerFrame
+	table.insert(hitLines, line)
+end
+
+-- Floating Style Tags container below crosshair
+local styleTagContainer = Instance.new("Frame")
+styleTagContainer.Name = "StyleTags"
+styleTagContainer.AnchorPoint = Vector2.new(0.5, 0)
+styleTagContainer.Position = UDim2.new(0.5, 0, 0.5, 34)
+styleTagContainer.Size = UDim2.fromOffset(280, 140)
+styleTagContainer.BackgroundTransparency = 1
+styleTagContainer.Parent = hudGui
+
+local styleTagLayout = Instance.new("UIListLayout")
+styleTagLayout.SortOrder = Enum.SortOrder.LayoutOrder
+styleTagLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+styleTagLayout.Padding = UDim.new(0, 2)
+styleTagLayout.Parent = styleTagContainer
+
+local styleTagOrder = 0
+local function pushStyleTag(text, color)
+	styleTagOrder += 1
+	local lbl = Instance.new("TextLabel")
+	lbl.LayoutOrder = styleTagOrder
+	lbl.Size = UDim2.fromOffset(260, 22)
+	lbl.BackgroundTransparency = 1
+	lbl.Font = Enum.Font.GothamBlack
+	lbl.Text = text
+	lbl.TextColor3 = color or Color3.fromRGB(255, 225, 75)
+	lbl.TextSize = 16
+	lbl.TextStrokeTransparency = 0.25
+	lbl.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+	lbl.Parent = styleTagContainer
+
+	task.delay(1.35, function()
+		if not lbl.Parent then
+			return
+		end
+		local t = TweenService:Create(lbl, TweenInfo.new(0.3), {
+			TextTransparency = 1,
+			TextStrokeTransparency = 1,
+		})
+		t:Play()
+		t.Completed:Connect(function()
+			if lbl.Parent then
+				lbl:Destroy()
+			end
+		end)
+	end)
+end
+
+local hitmarkerToken = 0
+local function triggerHitmarker(isHeadshotOrKill, tags, points)
+	hitmarkerToken += 1
+	local token = hitmarkerToken
+
+	local color = isHeadshotOrKill and Color3.fromRGB(255, 200, 50) or Color3.fromRGB(255, 255, 255)
+	for _, line in ipairs(hitLines) do
+		line.BackgroundColor3 = color
+		line.BackgroundTransparency = 0
+	end
+
+	hitmarkerFrame.Visible = true
+	hitmarkerScale.Scale = isHeadshotOrKill and 1.45 or 1.15
+	TweenService:Create(hitmarkerScale, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		Scale = 0.85,
+	}):Play()
+
+	task.delay(0.2, function()
+		if hitmarkerToken ~= token then
+			return
+		end
+		for _, line in ipairs(hitLines) do
+			TweenService:Create(line, TweenInfo.new(0.15), { BackgroundTransparency = 1 }):Play()
+		end
+		task.delay(0.16, function()
+			if hitmarkerToken == token then
+				hitmarkerFrame.Visible = false
+			end
+		end)
+	end)
+
+	if typeof(tags) == "table" then
+		for _, tag in ipairs(tags) do
+			local upper = string.upper(tostring(tag))
+			local tagColor = Color3.fromRGB(255, 225, 75)
+			if string.find(upper, "HEADSHOT") then
+				tagColor = Color3.fromRGB(255, 75, 95)
+			elseif string.find(upper, "BANKSHOT") then
+				tagColor = Color3.fromRGB(0, 235, 255)
+			elseif string.find(upper, "360") or string.find(upper, "SPIN") then
+				tagColor = Color3.fromRGB(210, 120, 255)
+			end
+			pushStyleTag(upper, tagColor)
+		end
+	end
+
+	if points and tonumber(points) and tonumber(points) > 0 then
+		pushStyleTag("+" .. tostring(points), Color3.fromRGB(95, 255, 165))
+	end
+end
+
+-- 2. TIER BADGE + STREAK COUNTER + DASH PILL (above hotbar)
+local statusStrip = Instance.new("Frame")
+statusStrip.Name = "TierAndDashStrip"
+statusStrip.AnchorPoint = Vector2.new(0.5, 1)
+statusStrip.Position = UDim2.new(0.5, 0, 1, -104)
+statusStrip.Size = UDim2.fromOffset(540, 32)
+statusStrip.BackgroundTransparency = 1
+statusStrip.Parent = hudGui
+
+local tierBadge = Instance.new("Frame")
+tierBadge.Size = UDim2.fromOffset(310, 30)
+tierBadge.Position = UDim2.fromOffset(0, 0)
+tierBadge.BackgroundColor3 = Color3.fromRGB(14, 18, 28)
+tierBadge.BackgroundTransparency = 0.15
+tierBadge.Parent = statusStrip
+addCorner(tierBadge, 8)
+local tierStroke = addStroke(tierBadge, Color3.fromRGB(255, 200, 60), 1.3, 0.25)
+
+local tierLabel = Instance.new("TextLabel")
+tierLabel.BackgroundTransparency = 1
+tierLabel.Size = UDim2.fromScale(1, 1)
+tierLabel.Font = Enum.Font.GothamBlack
+tierLabel.Text = "TIER: ROOKIE  |  STREAK: 0"
+tierLabel.TextColor3 = Color3.fromRGB(255, 225, 110)
+tierLabel.TextSize = 13
+tierLabel.Parent = tierBadge
+
+local dashBadge = Instance.new("Frame")
+dashBadge.AnchorPoint = Vector2.new(1, 0)
+dashBadge.Position = UDim2.new(1, 0, 0, 0)
+dashBadge.Size = UDim2.fromOffset(215, 30)
+dashBadge.BackgroundColor3 = Color3.fromRGB(14, 18, 28)
+dashBadge.BackgroundTransparency = 0.15
+dashBadge.ClipsDescendants = true
+dashBadge.Parent = statusStrip
+addCorner(dashBadge, 8)
+local dashStroke = addStroke(dashBadge, Color3.fromRGB(0, 225, 255), 1.3, 0.25)
+
+local dashFill = Instance.new("Frame")
+dashFill.Size = UDim2.fromScale(1, 1)
+dashFill.BackgroundColor3 = Color3.fromRGB(0, 195, 255)
+dashFill.BackgroundTransparency = 0.72
+dashFill.BorderSizePixel = 0
+dashFill.Parent = dashBadge
+
+local dashLabel = Instance.new("TextLabel")
+dashLabel.BackgroundTransparency = 1
+dashLabel.Size = UDim2.fromScale(1, 1)
+dashLabel.Font = Enum.Font.GothamBold
+dashLabel.Text = "[SHIFT / E] DASH READY"
+dashLabel.TextColor3 = Color3.fromRGB(220, 248, 255)
+dashLabel.TextSize = 12
+dashLabel.Parent = dashBadge
+
+local function refreshTierDisplay()
+	tierLabel.Text = string.format("TIER: %s  |  STREAK: %d", string.upper(tostring(currentTierName)), currentStreak)
+end
+
+-- 3. WEAPON HOTBAR (bottom-center)
+local hotbarFrame = Instance.new("Frame")
+hotbarFrame.Name = "WeaponHotbar"
+hotbarFrame.AnchorPoint = Vector2.new(0.5, 1)
+hotbarFrame.Position = UDim2.new(0.5, 0, 1, -18)
+hotbarFrame.Size = UDim2.fromOffset(540, 78)
+hotbarFrame.BackgroundTransparency = 1
+hotbarFrame.Parent = hudGui
+
+local hotbarLayout = Instance.new("UIListLayout")
+hotbarLayout.FillDirection = Enum.FillDirection.Horizontal
+hotbarLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+hotbarLayout.VerticalAlignment = Enum.VerticalAlignment.Bottom
+hotbarLayout.Padding = UDim.new(0, 10)
+hotbarLayout.Parent = hotbarFrame
+
+local weaponCards = {}
+local rebuildViewmodel
+
+local function selectWeapon(weaponId, notifyServer)
+	if not weaponDefs[weaponId] then
+		return
+	end
+	currentWeaponId = weaponId
+	if weaponId ~= "PulseRail" then
+		isAdsZooming = false
+	end
+
+	for id, card in pairs(weaponCards) do
+		local isSelected = (id == weaponId)
+		local def = weaponDefs[id]
+		TweenService:Create(card.Frame, TweenInfo.new(0.15, Enum.EasingStyle.Quad), {
+			Size = isSelected and UDim2.fromOffset(132, 74) or UDim2.fromOffset(124, 66),
+			BackgroundColor3 = isSelected and Color3.fromRGB(24, 32, 50) or Color3.fromRGB(14, 18, 28),
+		}):Play()
+		card.Stroke.Color = isSelected and def.Color or Color3.fromRGB(70, 85, 110)
+		card.Stroke.Thickness = isSelected and 2.2 or 1.2
+		card.Stroke.Transparency = isSelected and 0.05 or 0.45
+	end
+
+	if rebuildViewmodel then
+		rebuildViewmodel()
+	end
+
+	if notifyServer then
+		switchWeaponEvent:FireServer(weaponId)
+	end
+end
+
+for index, id in ipairs(WEAPON_ORDER) do
+	local def = weaponDefs[id]
+
+	local card = Instance.new("TextButton")
+	card.Name = id .. "Card"
+	card.LayoutOrder = index
+	card.Size = UDim2.fromOffset(124, 66)
+	card.BackgroundColor3 = Color3.fromRGB(14, 18, 28)
+	card.BackgroundTransparency = 0.12
+	card.AutoButtonColor = false
+	card.Text = ""
+	card.ClipsDescendants = true
+	card.Parent = hotbarFrame
+	addCorner(card, 10)
+	local stroke = addStroke(card, def.Color, 1.2, 0.45)
+
+	local cooldownSweep = Instance.new("Frame")
+	cooldownSweep.Name = "CooldownSweep"
+	cooldownSweep.AnchorPoint = Vector2.new(0, 1)
+	cooldownSweep.Position = UDim2.fromScale(0, 1)
+	cooldownSweep.Size = UDim2.fromScale(1, 0)
+	cooldownSweep.BackgroundColor3 = def.Color
+	cooldownSweep.BackgroundTransparency = 0.75
+	cooldownSweep.BorderSizePixel = 0
+	cooldownSweep.Parent = card
+
+	local slotBadge = Instance.new("TextLabel")
+	slotBadge.BackgroundColor3 = def.Color
+	slotBadge.BackgroundTransparency = 0.2
+	slotBadge.Position = UDim2.fromOffset(8, 8)
+	slotBadge.Size = UDim2.fromOffset(20, 20)
+	slotBadge.Font = Enum.Font.GothamBlack
+	slotBadge.Text = tostring(index)
+	slotBadge.TextColor3 = Color3.fromRGB(10, 14, 20)
+	slotBadge.TextSize = 12
+	slotBadge.Parent = card
+	addCorner(slotBadge, 5)
+
+	local nameLabel = Instance.new("TextLabel")
+	nameLabel.BackgroundTransparency = 1
+	nameLabel.Position = UDim2.fromOffset(8, 34)
+	nameLabel.Size = UDim2.new(1, -16, 0, 26)
+	nameLabel.Font = Enum.Font.GothamBold
+	nameLabel.Text = def.Name
+	nameLabel.TextColor3 = Color3.fromRGB(235, 245, 255)
+	nameLabel.TextSize = 12
+	nameLabel.TextWrapped = true
+	nameLabel.TextXAlignment = Enum.TextXAlignment.Left
+	nameLabel.Parent = card
+
+	card.Activated:Connect(function()
+		selectWeapon(id, true)
+	end)
+
+	weaponCards[id] = {
+		Frame = card,
+		Stroke = stroke,
+		CooldownSweep = cooldownSweep,
+	}
+end
+
+selectWeapon("PulseRail", false)
+
+-- ============================================================================
+-- 3D VISUAL EFFECTS (LOCAL SPECTACLE)
+-- ============================================================================
+local fxFolder = Workspace:FindFirstChild("ClientCombatFX")
+if not fxFolder then
+	fxFolder = Instance.new("Folder")
+	fxFolder.Name = "ClientCombatFX"
+	fxFolder.Parent = Workspace
+end
+
+local function spawnShockwaveRing(position, color, maxRadius, duration)
+	local ring = Instance.new("Part")
+	ring.Name = "ShockwaveRing"
+	ring.Anchored = true
+	ring.CanCollide = false
+	ring.CanQuery = false
+	ring.CanTouch = false
+	ring.Shape = Enum.PartType.Cylinder
+	ring.Material = Enum.Material.Neon
+	ring.Color = color or Color3.fromRGB(0, 235, 255)
+	ring.Transparency = 0.2
+	ring.Size = Vector3.new(0.2, 1.5, 1.5)
+	ring.CFrame = CFrame.new(position) * CFrame.Angles(0, 0, math.rad(90))
+	ring.Parent = fxFolder
+
+	local d = duration or 0.28
+	local r = maxRadius or 8
+	local tween = TweenService:Create(ring, TweenInfo.new(d, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		Size = Vector3.new(0.08, r, r),
+		Transparency = 1,
+	})
+	tween:Play()
+	tween.Completed:Connect(function()
+		if ring.Parent then
+			ring:Destroy()
+		end
+	end)
+end
+
+local function spawnSparkBurst(position, color, count)
+	local anchor = Instance.new("Part")
+	anchor.Anchored = true
+	anchor.CanCollide = false
+	anchor.CanQuery = false
+	anchor.CanTouch = false
+	anchor.Transparency = 1
+	anchor.Size = Vector3.new(0.2, 0.2, 0.2)
+	anchor.Position = position
+	anchor.Parent = fxFolder
+
+	local emitter = Instance.new("ParticleEmitter")
+	emitter.Color = ColorSequence.new(color or Color3.fromRGB(255, 195, 100), Color3.fromRGB(255, 245, 200))
+	emitter.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.22),
+		NumberSequenceKeypoint.new(1, 0),
+	})
+	emitter.Lifetime = NumberRange.new(0.12, 0.26)
+	emitter.Speed = NumberRange.new(12, 28)
+	emitter.SpreadAngle = Vector2.new(180, 180)
+	emitter.LightEmission = 0.85
+	emitter.Rate = 0
+	emitter.Parent = anchor
+	emitter:Emit(count or 12)
+
+	task.delay(0.45, function()
+		if anchor.Parent then
+			anchor:Destroy()
+		end
+	end)
+end
+
+local function spawnBulletImpact(position, isBounced)
+	local anchor = Instance.new("Part")
+	anchor.Anchored = true
+	anchor.CanCollide = false
+	anchor.CanQuery = false
+	anchor.CanTouch = false
+	anchor.Transparency = 1
+	anchor.Size = Vector3.new(0.2, 0.2, 0.2)
+	anchor.Position = position
+	anchor.Parent = fxFolder
+
+	local sparks = Instance.new("ParticleEmitter")
+	sparks.Color = ColorSequence.new(Color3.fromRGB(255, 215, 120), Color3.fromRGB(255, 130, 40))
+	sparks.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.14),
+		NumberSequenceKeypoint.new(1, 0),
+	})
+	sparks.Lifetime = NumberRange.new(0.1, 0.22)
+	sparks.Speed = NumberRange.new(14, 30)
+	sparks.SpreadAngle = Vector2.new(85, 85)
+	sparks.Acceleration = Vector3.new(0, -35, 0)
+	sparks.LightEmission = 0.9
+	sparks.Rate = 0
+	sparks.Parent = anchor
+	sparks:Emit(isBounced and 10 or 7)
+
+	local dust = Instance.new("ParticleEmitter")
+	dust.Color = ColorSequence.new(Color3.fromRGB(165, 160, 150), Color3.fromRGB(95, 95, 95))
+	dust.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.4),
+		NumberSequenceKeypoint.new(1, 1.3),
+	})
+	dust.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.45),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	dust.Lifetime = NumberRange.new(0.25, 0.45)
+	dust.Speed = NumberRange.new(3, 8)
+	dust.SpreadAngle = Vector2.new(120, 120)
+	dust.Rate = 0
+	dust.Parent = anchor
+	dust:Emit(5)
+
+	task.delay(0.55, function()
+		if anchor.Parent then
+			anchor:Destroy()
+		end
+	end)
+end
+
+local function spawnGrenadeExplosion(position)
+	-- Expanding fireball sphere
+	local fireball = Instance.new("Part")
+	fireball.Name = "GrenadeFireball"
+	fireball.Anchored = true
+	fireball.CanCollide = false
+	fireball.CanQuery = false
+	fireball.CanTouch = false
+	fireball.Shape = Enum.PartType.Ball
+	fireball.Material = Enum.Material.Neon
+	fireball.Color = Color3.fromRGB(255, 130, 35)
+	fireball.Transparency = 0.15
+	fireball.Size = Vector3.new(2, 2, 2)
+	fireball.Position = position
+	fireball.Parent = fxFolder
+
+	local flash = Instance.new("PointLight")
+	flash.Color = Color3.fromRGB(255, 155, 55)
+	flash.Range = 28
+	flash.Brightness = 5
+	flash.Parent = fireball
+
+	TweenService:Create(fireball, TweenInfo.new(0.32, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		Size = Vector3.new(14, 14, 14),
+		Transparency = 1,
+	}):Play()
+	TweenService:Create(flash, TweenInfo.new(0.35), { Brightness = 0 }):Play()
+
+	-- Fire, smoke & debris particle burst
+	local anchor = Instance.new("Part")
+	anchor.Anchored = true
+	anchor.CanCollide = false
+	anchor.CanQuery = false
+	anchor.CanTouch = false
+	anchor.Transparency = 1
+	anchor.Size = Vector3.new(0.2, 0.2, 0.2)
+	anchor.Position = position
+	anchor.Parent = fxFolder
+
+	local fire = Instance.new("ParticleEmitter")
+	fire.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 235, 140)),
+		ColorSequenceKeypoint.new(0.45, Color3.fromRGB(255, 115, 25)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(80, 30, 15)),
+	})
+	fire.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1.8),
+		NumberSequenceKeypoint.new(0.5, 3.2),
+		NumberSequenceKeypoint.new(1, 0.2),
+	})
+	fire.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.1),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	fire.Lifetime = NumberRange.new(0.28, 0.55)
+	fire.Speed = NumberRange.new(12, 34)
+	fire.SpreadAngle = Vector2.new(180, 180)
+	fire.LightEmission = 0.9
+	fire.Rate = 0
+	fire.Parent = anchor
+	fire:Emit(28)
+
+	local smoke = Instance.new("ParticleEmitter")
+	smoke.Color = ColorSequence.new(Color3.fromRGB(70, 70, 72), Color3.fromRGB(35, 35, 38))
+	smoke.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 2.2),
+		NumberSequenceKeypoint.new(1, 6.5),
+	})
+	smoke.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.25),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	smoke.Lifetime = NumberRange.new(0.7, 1.35)
+	smoke.Speed = NumberRange.new(6, 20)
+	smoke.SpreadAngle = Vector2.new(180, 180)
+	smoke.Drag = 2.5
+	smoke.Rate = 0
+	smoke.Parent = anchor
+	smoke:Emit(22)
+
+	local debris = Instance.new("ParticleEmitter")
+	debris.Color = ColorSequence.new(Color3.fromRGB(45, 42, 38), Color3.fromRGB(255, 165, 65))
+	debris.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.28),
+		NumberSequenceKeypoint.new(1, 0.05),
+	})
+	debris.Lifetime = NumberRange.new(0.35, 0.75)
+	debris.Speed = NumberRange.new(25, 58)
+	debris.SpreadAngle = Vector2.new(180, 180)
+	debris.Acceleration = Vector3.new(0, -65, 0)
+	debris.LightEmission = 0.4
+	debris.Rate = 0
+	debris.Parent = anchor
+	debris:Emit(24)
+
+	spawnShockwaveRing(position, Color3.fromRGB(255, 160, 65), 16, 0.32)
+
+	task.delay(0.4, function()
+		if fireball.Parent then
+			fireball:Destroy()
+		end
+	end)
+	task.delay(1.5, function()
+		if anchor.Parent then
+			anchor:Destroy()
+		end
+	end)
+end
+
+local function spawnBeamSegment(startPos, endPos, _color, thickness)
+	local dist = (endPos - startPos).Magnitude
+	if dist < 0.05 then
+		return
+	end
+	local beam = Instance.new("Part")
+	beam.Name = "BulletTracer"
+	beam.Anchored = true
+	beam.CanCollide = false
+	beam.CanQuery = false
+	beam.CanTouch = false
+	beam.Material = Enum.Material.Neon
+	beam.Color = Color3.fromRGB(255, 220, 145)
+	beam.Transparency = 0.15
+	local w = math.min(thickness or 0.055, 0.08)
+	beam.Size = Vector3.new(w, w, dist)
+	beam.CFrame = CFrame.lookAt(startPos, endPos) * CFrame.new(0, 0, -dist / 2)
+	beam.Parent = fxFolder
+
+	local tween = TweenService:Create(beam, TweenInfo.new(0.11, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		Size = Vector3.new(0.015, 0.015, dist),
+		Transparency = 1,
+	})
+	tween:Play()
+	tween.Completed:Connect(function()
+		if beam.Parent then
+			beam:Destroy()
+		end
+	end)
+end
+
+local function spawnFloatingDamage(position, damage, isHeadshot, labelText)
+	if not position then
+		return
+	end
+	local anchor = Instance.new("Part")
+	anchor.Anchored = true
+	anchor.CanCollide = false
+	anchor.CanQuery = false
+	anchor.CanTouch = false
+	anchor.Transparency = 1
+	anchor.Size = Vector3.new(0.1, 0.1, 0.1)
+	anchor.Position = position + Vector3.new(0, 1.5, 0)
+	anchor.Parent = fxFolder
+
+	local billboard = Instance.new("BillboardGui")
+	billboard.Size = UDim2.fromOffset(160, 44)
+	billboard.AlwaysOnTop = true
+	billboard.MaxDistance = 260
+	billboard.Parent = anchor
+
+	local textLabel = Instance.new("TextLabel")
+	textLabel.BackgroundTransparency = 1
+	textLabel.Size = UDim2.fromScale(1, 1)
+	textLabel.Font = Enum.Font.GothamBlack
+	local suffix = isHeadshot and " HEADSHOT!" or (labelText and (" " .. labelText) or "")
+	textLabel.Text = string.format("-%d%s", math.floor(tonumber(damage) or 0), suffix)
+	textLabel.TextColor3 = isHeadshot and Color3.fromRGB(255, 210, 60) or Color3.fromRGB(255, 255, 255)
+	textLabel.TextSize = isHeadshot and 22 or 18
+	textLabel.TextStrokeTransparency = 0.2
+	textLabel.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+	textLabel.Parent = billboard
+
+	TweenService:Create(anchor, TweenInfo.new(0.85, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		Position = anchor.Position + Vector3.new(0, 4.2, 0),
+	}):Play()
+	local fade = TweenService:Create(textLabel, TweenInfo.new(0.85, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+		TextTransparency = 1,
+		TextStrokeTransparency = 1,
+	})
+	fade:Play()
+	fade.Completed:Connect(function()
+		if anchor.Parent then
+			anchor:Destroy()
+		end
+	end)
+end
+
+-- Active Grenades tracked client-side
+local activeDiscs = {}
+
+local function spawnClientDisc(discId, position, velocity, _color)
+	if activeDiscs[discId] and activeDiscs[discId].Part then
+		activeDiscs[discId].Part:Destroy()
+	end
+
+	local grenade = Instance.new("Part")
+	grenade.Name = "ClientGrenade"
+	grenade.Anchored = true
+	grenade.CanCollide = false
+	grenade.CanQuery = false
+	grenade.CanTouch = false
+	grenade.Shape = Enum.PartType.Ball
+	grenade.Material = Enum.Material.Metal
+	grenade.Color = Color3.fromRGB(72, 88, 56) -- Olive-drab frag grenade
+	grenade.Size = Vector3.new(1.15, 1.35, 1.15)
+	grenade.CFrame = CFrame.new(position)
+	grenade.Parent = fxFolder
+
+	local fuseCap = Instance.new("Part")
+	fuseCap.Anchored = true
+	fuseCap.CanCollide = false
+	fuseCap.CanQuery = false
+	fuseCap.CanTouch = false
+	fuseCap.Material = Enum.Material.Metal
+	fuseCap.Color = Color3.fromRGB(160, 165, 170)
+	fuseCap.Size = Vector3.new(0.45, 0.4, 0.45)
+	fuseCap.CFrame = grenade.CFrame * CFrame.new(0, 0.72, 0)
+	fuseCap.Parent = grenade
+
+	local a0 = Instance.new("Attachment")
+	a0.Position = Vector3.new(0, 0, -0.35)
+	a0.Parent = grenade
+	local a1 = Instance.new("Attachment")
+	a1.Position = Vector3.new(0, 0, 0.35)
+	a1.Parent = grenade
+
+	local trail = Instance.new("Trail")
+	trail.Attachment0 = a0
+	trail.Attachment1 = a1
+	trail.Color = ColorSequence.new(Color3.fromRGB(190, 190, 190), Color3.fromRGB(110, 110, 110))
+	trail.Transparency = NumberSequence.new(0.45, 1)
+	trail.Lifetime = 0.25
+	trail.Parent = grenade
+
+	activeDiscs[discId] = {
+		Part = grenade,
+		FuseCap = fuseCap,
+		Position = position,
+		Velocity = velocity or Vector3.zero,
+		Color = grenade.Color,
+		Spin = 0,
+	}
+end
+
+-- ============================================================================
+-- FIRST-PERSON 3D VIEWMODEL SYSTEM
+-- ============================================================================
+local viewmodelModel = nil
+local viewmodelOffsets = {} -- { { Part = BasePart, Offset = CFrame, IsBlade = bool, IsMuzzle = bool } }
+local viewmodelMuzzle = nil
+local muzzleFlashUntil = 0
+
+local vmRecoilZ = 0
+local vmRecoilPitch = 0
+local vmSlashProgress = 0 -- >0 during knife slash
+local vmKnifeSpinAngle = 0
+local vmWalkPhase = 0
+local vmSwayX = 0
+local vmSwayY = 0
+local vmLastPitch = nil
+
+local SKIN_STYLES = {
+	Normal = {
+		BladeColor = Color3.fromRGB(195, 205, 215),
+		HandleColor = Color3.fromRGB(32, 34, 38),
+		Material = Enum.Material.Metal,
+		Reflectance = 0.25,
+		GlowColor = nil,
+		Spins = false,
+	},
+	KarambitSpin = {
+		BladeColor = Color3.fromRGB(35, 190, 235),
+		HandleColor = Color3.fromRGB(22, 26, 36),
+		Material = Enum.Material.Metal,
+		Reflectance = 0.35,
+		GlowColor = Color3.fromRGB(0, 225, 255),
+		Spins = true,
+	},
+	GoldTactical = {
+		BladeColor = Color3.fromRGB(245, 195, 55),
+		HandleColor = Color3.fromRGB(28, 24, 20),
+		Material = Enum.Material.Metal,
+		Reflectance = 0.45,
+		GlowColor = Color3.fromRGB(255, 210, 75),
+		Spins = true,
+	},
+	ShadowDamascus = {
+		BladeColor = Color3.fromRGB(115, 55, 190),
+		HandleColor = Color3.fromRGB(18, 16, 24),
+		Material = Enum.Material.Metal,
+		Reflectance = 0.3,
+		GlowColor = Color3.fromRGB(165, 85, 255),
+		Spins = true,
+	},
+}
+
+local function makeVmPart(name, size, color, material, offsetCf, shape)
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Anchored = true
+	p.CanCollide = false
+	p.CanQuery = false
+	p.CanTouch = false
+	p.CastShadow = false
+	p.Size = size
+	p.Color = color
+	p.Material = material or Enum.Material.SmoothPlastic
+	if shape then
+		p.Shape = shape
+	end
+	p.Parent = viewmodelModel
+	table.insert(viewmodelOffsets, {
+		Part = p,
+		Offset = offsetCf,
+	})
+	return p
+end
+
+rebuildViewmodel = function()
+	if viewmodelModel then
+		viewmodelModel:Destroy()
+		viewmodelModel = nil
+	end
+	viewmodelOffsets = {}
+	viewmodelMuzzle = nil
+
+	if not camera then
+		return
+	end
+
+	viewmodelModel = Instance.new("Model")
+	viewmodelModel.Name = "WeaponViewmodel"
+	viewmodelModel.Parent = camera
+
+	if currentWeaponId == "PulseRail" then
+		-- Pistola Tática: gunmetal slide, polymer grip, barrel, muzzle flash
+		makeVmPart("Grip", Vector3.new(0.18, 0.44, 0.24), Color3.fromRGB(32, 34, 38), Enum.Material.SmoothPlastic, CFrame.new(0, -0.22, 0.26) * CFrame.Angles(math.rad(-14), 0, 0))
+		makeVmPart("Frame", Vector3.new(0.2, 0.12, 0.72), Color3.fromRGB(40, 42, 48), Enum.Material.SmoothPlastic, CFrame.new(0, -0.02, 0.04))
+		makeVmPart("Slide", Vector3.new(0.21, 0.16, 0.78), Color3.fromRGB(58, 62, 70), Enum.Material.Metal, CFrame.new(0, 0.09, 0.02))
+		makeVmPart("Barrel", Vector3.new(0.09, 0.09, 0.22), Color3.fromRGB(28, 30, 34), Enum.Material.Metal, CFrame.new(0, 0.08, -0.44))
+		makeVmPart("FrontSight", Vector3.new(0.04, 0.05, 0.05), Color3.fromRGB(255, 195, 70), Enum.Material.Neon, CFrame.new(0, 0.19, -0.32))
+		local muzzle = makeVmPart("MuzzleFlash", Vector3.new(0.32, 0.32, 0.22), Color3.fromRGB(255, 200, 95), Enum.Material.Neon, CFrame.new(0, 0.08, -0.62))
+		muzzle.Transparency = 1
+		viewmodelMuzzle = muzzle
+
+	elseif currentWeaponId == "ScatterCannon" then
+		-- Espingarda Tática: longer barrel, receiver, pump, stock
+		makeVmPart("Stock", Vector3.new(0.2, 0.26, 0.65), Color3.fromRGB(36, 38, 42), Enum.Material.SmoothPlastic, CFrame.new(0, -0.1, 0.62) * CFrame.Angles(math.rad(-6), 0, 0))
+		makeVmPart("Receiver", Vector3.new(0.24, 0.24, 0.72), Color3.fromRGB(52, 56, 62), Enum.Material.Metal, CFrame.new(0, 0.02, 0.05))
+		makeVmPart("Barrel", Vector3.new(0.11, 0.11, 1.35), Color3.fromRGB(38, 40, 46), Enum.Material.Metal, CFrame.new(0, 0.08, -0.82))
+		makeVmPart("MagTube", Vector3.new(0.09, 0.09, 1.05), Color3.fromRGB(48, 50, 56), Enum.Material.Metal, CFrame.new(0, -0.02, -0.68))
+		makeVmPart("Pump", Vector3.new(0.2, 0.16, 0.48), Color3.fromRGB(28, 30, 34), Enum.Material.SmoothPlastic, CFrame.new(0, -0.04, -0.58))
+		local muzzle = makeVmPart("MuzzleFlash", Vector3.new(0.45, 0.45, 0.28), Color3.fromRGB(255, 185, 80), Enum.Material.Neon, CFrame.new(0, 0.08, -1.6))
+		muzzle.Transparency = 1
+		viewmodelMuzzle = muzzle
+
+	elseif currentWeaponId == "RicochetDisc" then
+		-- Granada: olive-drab segmented frag body, metallic fuse, spoon & pin
+		makeVmPart("Body", Vector3.new(0.36, 0.44, 0.36), Color3.fromRGB(72, 88, 56), Enum.Material.Metal, CFrame.new(0, 0, 0), Enum.PartType.Ball)
+		makeVmPart("Fuse", Vector3.new(0.14, 0.16, 0.14), Color3.fromRGB(165, 170, 175), Enum.Material.Metal, CFrame.new(0, 0.24, 0))
+		makeVmPart("Spoon", Vector3.new(0.06, 0.32, 0.08), Color3.fromRGB(130, 135, 140), Enum.Material.Metal, CFrame.new(0.12, 0.08, 0) * CFrame.Angles(0, 0, math.rad(-12)))
+		makeVmPart("PinRing", Vector3.new(0.12, 0.12, 0.04), Color3.fromRGB(210, 215, 220), Enum.Material.Metal, CFrame.new(-0.1, 0.24, 0))
+
+	elseif currentWeaponId == "DashBlade" then
+		-- Faca de Mão: handle, guard, metallic blade + KnifeSkin style
+		local skinId = tostring(localPlayer:GetAttribute("KnifeSkin") or "Normal")
+		local style = SKIN_STYLES[skinId] or SKIN_STYLES.Normal
+
+		makeVmPart("Handle", Vector3.new(0.12, 0.14, 0.42), style.HandleColor, Enum.Material.SmoothPlastic, CFrame.new(0, 0, 0.28))
+		makeVmPart("Guard", Vector3.new(0.24, 0.18, 0.06), Color3.fromRGB(60, 64, 72), Enum.Material.Metal, CFrame.new(0, 0, 0.05))
+		local blade = makeVmPart("Blade", Vector3.new(0.04, 0.18, 0.78), style.BladeColor, style.Material, CFrame.new(0, 0.02, -0.36))
+		blade.Reflectance = style.Reflectance
+
+		if style.GlowColor then
+			local edge = makeVmPart("BladeEdge", Vector3.new(0.05, 0.04, 0.76), style.GlowColor, Enum.Material.Neon, CFrame.new(0, -0.06, -0.36))
+			edge.Transparency = 0.2
+			local light = Instance.new("PointLight")
+			light.Color = style.GlowColor
+			light.Range = 5
+			light.Brightness = 1.4
+			light.Parent = blade
+		end
+	end
+end
+
+rebuildViewmodel()
+localPlayer:GetAttributeChangedSignal("KnifeSkin"):Connect(function()
+	if currentWeaponId == "DashBlade" then
+		rebuildViewmodel()
+	end
+end)
+
+-- ============================================================================
+-- COMBAT ACTIONS (FIRE, DASH, DOUBLE JUMP, SWITCH)
+-- ============================================================================
+local function tryFire()
+	if cursorUnlocked then
+		return
+	end
+
+	local character = localPlayer.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if not humanoid or humanoid.Health <= 0 then
+		return
+	end
+
+	local def = weaponDefs[currentWeaponId]
+	local cooldown = def.FireRate or def.Cooldown or 0.85
+	if localPlayer:GetAttribute("Overcharged") == true then
+		cooldown *= 0.7
+	end
+	local now = os.clock()
+	local last = weaponLastFired[currentWeaponId] or -10
+	if now - last < cooldown then
+		return
+	end
+	weaponLastFired[currentWeaponId] = now
+
+	-- Cooldown sweep UI
+	local card = weaponCards[currentWeaponId]
+	if card then
+		card.CooldownSweep.Size = UDim2.fromScale(1, 1)
+		TweenService:Create(card.CooldownSweep, TweenInfo.new(cooldown, Enum.EasingStyle.Linear), {
+			Size = UDim2.fromScale(1, 0),
+		}):Play()
+	end
+
+	-- Calculate camera ray & style metadata
+	local origin = camera.CFrame.Position
+	local direction = camera.CFrame.LookVector
+	local spinDegrees = getAccumulatedSpinDegrees(now)
+
+	-- Local juice: recoil, crosshair bloom, viewmodel kick/slash, audio
+	recoilPitch += def.Recoil * 0.45 * (isAdsZooming and 0.6 or 1.0)
+	recoilYaw += (math.random() - 0.5) * def.Recoil * 0.25
+	shakeIntensity = math.min(shakeIntensity + def.Recoil * 0.12, 1.0)
+	crosshairBloom = math.min(crosshairBloom + def.Bloom, 24)
+
+	if currentWeaponId == "DashBlade" then
+		vmSlashProgress = 1.0
+	else
+		vmRecoilZ = math.min(vmRecoilZ + (currentWeaponId == "ScatterCannon" and 0.36 or 0.22), 0.45)
+		vmRecoilPitch = math.min(vmRecoilPitch + (currentWeaponId == "ScatterCannon" and 16 or 10), 22)
+		if viewmodelMuzzle then
+			muzzleFlashUntil = now + 0.055
+		end
+	end
+
+	local pitch = 0.96 + math.random() * 0.08
+	if currentWeaponId == "ScatterCannon" then
+		pitch = 0.72 + math.random() * 0.06
+	end
+	playSound(currentWeaponId, 0.48, pitch)
+
+	fireWeaponEvent:FireServer(currentWeaponId, origin, direction, spinDegrees)
+end
+
+local function tryAirDash()
+	local now = os.clock()
+	if now - lastDashTime < DASH_COOLDOWN then
+		return
+	end
+
+	local character = localPlayer.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if not root or not humanoid or humanoid.Health <= 0 then
+		return
+	end
+
+	lastDashTime = now
+
+	local moveDir = humanoid.MoveDirection
+	if moveDir.Magnitude < 0.1 then
+		local camLook = camera.CFrame.LookVector
+		moveDir = Vector3.new(camLook.X, 0, camLook.Z).Unit
+	else
+		moveDir = moveDir.Unit
+	end
+
+	-- Local velocity burst + FOV punch
+	local currentVel = root.AssemblyLinearVelocity
+	root.AssemblyLinearVelocity = Vector3.new(moveDir.X * 82, math.max(currentVel.Y, 16), moveDir.Z * 82)
+	fovPunchOffset = math.min(fovPunchOffset + 9, 14)
+	shakeIntensity = math.min(shakeIntensity + 0.35, 1.5)
+	playSound("Dash", 0.5, 1.15)
+	spawnShockwaveRing(root.Position, Color3.fromRGB(0, 235, 255), 7, 0.25)
+
+	dashEvent:FireServer(moveDir)
+end
+
+-- Double Jump Hook
+UserInputService.JumpRequest:Connect(function()
+	local character = localPlayer.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if not humanoid or not root or humanoid.Health <= 0 then
+		return
+	end
+
+	if humanoid:GetState() == Enum.HumanoidStateType.Freefall and doubleJumpAvailable then
+		doubleJumpAvailable = false
+		local vel = root.AssemblyLinearVelocity
+		root.AssemblyLinearVelocity = Vector3.new(vel.X, math.max(humanoid.JumpPower * 1.15, 58), vel.Z)
+		humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+		spawnShockwaveRing(root.Position - Vector3.new(0, 2.5, 0), Color3.fromRGB(110, 245, 255), 6.5, 0.24)
+		playSound("DoubleJump", 0.4, 1.3)
+	end
+end)
+
+local function bindCharacter(character)
+	doubleJumpAvailable = true
+	local humanoid = character:WaitForChild("Humanoid", 5)
+	if humanoid then
+		humanoid.StateChanged:Connect(function(_, newState)
+			if newState == Enum.HumanoidStateType.Landed or newState == Enum.HumanoidStateType.Running then
+				doubleJumpAvailable = true
+			end
+		end)
+	end
+end
+
+if localPlayer.Character then
+	bindCharacter(localPlayer.Character)
+end
+localPlayer.CharacterAdded:Connect(bindCharacter)
+
+-- Input Listeners
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+	if UserInputService:GetFocusedTextBox() then
+		return
+	end
+
+	if input.KeyCode == Enum.KeyCode.LeftAlt or input.KeyCode == Enum.KeyCode.RightAlt then
+		if cratePanel.Visible then
+			cratePanel.Visible = false
+		end
+		setCursorUnlocked(not cursorUnlocked)
+		return
+	end
+
+	if gameProcessed then
+		return
+	end
+
+	if input.KeyCode == Enum.KeyCode.B then
+		toggleCratePanel()
+		return
+	end
+
+	if input.UserInputType == Enum.UserInputType.MouseButton1 then
+		if not cursorUnlocked then
+			tryFire()
+		end
+	elseif input.UserInputType == Enum.UserInputType.MouseButton2 then
+		if not cursorUnlocked and currentWeaponId == "PulseRail" then
+			isAdsZooming = true
+		end
+	elseif input.KeyCode == Enum.KeyCode.One then
+		selectWeapon(WEAPON_ORDER[1] or "PulseRail", true)
+	elseif input.KeyCode == Enum.KeyCode.Two then
+		selectWeapon(WEAPON_ORDER[2] or "ScatterCannon", true)
+	elseif input.KeyCode == Enum.KeyCode.Three then
+		selectWeapon(WEAPON_ORDER[3] or "RicochetDisc", true)
+	elseif input.KeyCode == Enum.KeyCode.Four then
+		selectWeapon(WEAPON_ORDER[4] or "DashBlade", true)
+	elseif input.KeyCode == Enum.KeyCode.LeftShift or input.KeyCode == Enum.KeyCode.E then
+		tryAirDash()
+	end
+end)
+
+UserInputService.InputEnded:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton2 then
+		isAdsZooming = false
+	end
+end)
+
+-- ============================================================================
+-- SERVER REMOTE LISTENERS
+-- ============================================================================
+combatFXEvent.OnClientEvent:Connect(function(fxType, data)
+	local payload = typeof(data) == "table" and data or {}
+
+	if fxType == "Beam" then
+		local color = payload.Color or Color3.fromRGB(255, 220, 145)
+		local segments = payload.Segments
+		if typeof(segments) == "table" and #segments > 0 then
+			for _, seg in ipairs(segments) do
+				local segOrigin = seg.Origin
+				local segHitPos = seg.HitPos
+				if segOrigin and segHitPos then
+					spawnBeamSegment(segOrigin, segHitPos, color, payload.Thickness)
+					spawnBulletImpact(segHitPos, seg.Bounced)
+					if seg.Bounced then
+						playSound("Ricochet", 0.28, 1.18)
+					end
+				end
+			end
+		elseif typeof(payload.Points) == "table" and #payload.Points >= 2 then
+			local points = payload.Points
+			for i = 1, #points - 1 do
+				spawnBeamSegment(points[i], points[i + 1], color, payload.Thickness)
+				if i > 1 then
+					spawnBulletImpact(points[i], true)
+					playSound("Ricochet", 0.28, 1.18)
+				end
+			end
+			spawnBulletImpact(points[#points], false)
+		elseif payload.StartPos and payload.EndPos then
+			spawnBeamSegment(payload.StartPos, payload.EndPos, color, payload.Thickness)
+			spawnBulletImpact(payload.EndPos, false)
+		end
+
+		if payload.Damage and payload.HitPos then
+			spawnFloatingDamage(payload.HitPos, payload.Damage, payload.Headshot, payload.Label)
+		end
+
+	elseif fxType == "DiscSpawn" then
+		local id = payload.Id or payload.DiscId or tostring(os.clock())
+		if payload.Position then
+			spawnClientDisc(id, payload.Position, payload.Velocity, payload.Color)
+		end
+
+	elseif fxType == "DiscBounce" then
+		local id = payload.Id or payload.DiscId
+		local disc = id ~= nil and activeDiscs[id] or nil
+		if disc then
+			if payload.Position then
+				disc.Position = payload.Position
+			end
+			if payload.Velocity then
+				disc.Velocity = payload.Velocity
+			end
+		end
+		if payload.Position then
+			spawnSparkBurst(payload.Position, Color3.fromRGB(220, 210, 180), 8)
+			playSound("DiscBounce", 0.38, 1.35 + math.random() * 0.1)
+		end
+
+	elseif fxType == "DiscExplode" then
+		local id = payload.Id or payload.DiscId
+		local disc = id ~= nil and activeDiscs[id] or nil
+		local pos = payload.Position or (disc and disc.Position)
+		if disc then
+			if disc.Part then
+				disc.Part:Destroy()
+			end
+			activeDiscs[id] = nil
+		end
+		if pos then
+			spawnGrenadeExplosion(pos)
+			playSound("DiscExplode", 0.72, 0.95 + math.random() * 0.1)
+		end
+		if payload.Damage and payload.HitPos then
+			spawnFloatingDamage(payload.HitPos, payload.Damage, payload.Headshot, payload.Label)
+		end
+
+	elseif fxType == "Dash" then
+		local pos = payload.Origin or payload.Position
+		if pos then
+			spawnShockwaveRing(pos, Color3.fromRGB(0, 225, 255), 7, 0.25)
+			spawnSparkBurst(pos, Color3.fromRGB(0, 225, 255), 10)
+		end
+
+	elseif fxType == "Slash" then
+		local pos = payload.Origin or payload.Position
+		local dir = payload.Direction or Vector3.new(0, 0, -1)
+		if pos then
+			local arc = Instance.new("Part")
+			arc.Anchored = true
+			arc.CanCollide = false
+			arc.CanQuery = false
+			arc.CanTouch = false
+			arc.Material = Enum.Material.Neon
+			arc.Color = payload.Color or Color3.fromRGB(255, 65, 125)
+			arc.Size = Vector3.new(6.5, 0.25, 2.2)
+			arc.CFrame = CFrame.lookAt(pos + dir * 3, pos + dir * 6) * CFrame.Angles(0, 0, math.rad(math.random(-25, 25)))
+			arc.Parent = fxFolder
+
+			local t = TweenService:Create(arc, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				Size = Vector3.new(8.5, 0.05, 3.2),
+				Transparency = 1,
+			})
+			t:Play()
+			t.Completed:Connect(function()
+				if arc.Parent then
+					arc:Destroy()
+				end
+			end)
+		end
+		if payload.Damage and payload.HitPos then
+			spawnFloatingDamage(payload.HitPos, payload.Damage, payload.Headshot, payload.Label)
+		end
+
+	elseif fxType == "CrystalShatter" then
+		local pos = payload.Position
+		if pos then
+			spawnSparkBurst(pos, payload.Color or Color3.fromRGB(0, 255, 215), 26)
+			spawnShockwaveRing(pos, payload.Color or Color3.fromRGB(0, 255, 215), 12, 0.35)
+			playSound("CrystalShatter", 0.55, 1.1)
+		end
+
+	elseif fxType == "JumpPad" then
+		local pos = payload.Position
+		if pos then
+			spawnShockwaveRing(pos, Color3.fromRGB(0, 245, 255), 11, 0.32)
+			spawnSparkBurst(pos, Color3.fromRGB(0, 245, 255), 16)
+		end
+		if payload.Player == localPlayer or payload.UserId == localPlayer.UserId or pos == nil then
+			fovPunchOffset = math.min(fovPunchOffset + 10, 15)
+			playSound("JumpPad", 0.5, 1.2)
+			doubleJumpAvailable = true
+		end
+	end
+end)
+
+hitFeedbackEvent.OnClientEvent:Connect(function(data)
+	local payload = typeof(data) == "table" and data or {}
+	local isKill = (payload.IsKill == true) or (payload.Killed == true) or (payload.Kill == true)
+	local isHeadshot = (payload.Headshot == true) or isKill
+	triggerHitmarker(isHeadshot, payload.Tags, payload.Points)
+
+	if payload.TierName then
+		currentTierName = payload.TierName
+	end
+	if payload.Streak ~= nil then
+		currentStreak = tonumber(payload.Streak) or currentStreak
+	end
+	refreshTierDisplay()
+
+	local hitPos = payload.HitPos or payload.Position
+	if payload.Damage and hitPos then
+		spawnFloatingDamage(hitPos, payload.Damage, payload.Headshot, isKill and "ELIM!" or nil)
+	end
+
+	playSound(isHeadshot and "HitHeadshot" or "HitBody", 0.55, isHeadshot and 1.1 or 1.0)
+end)
+
+announceEvent.OnClientEvent:Connect(function(eventType, data)
+	if eventType == "TierUp" and typeof(data) == "table" then
+		if data.Player == localPlayer.Name or data.UserId == localPlayer.UserId or data.Player == nil then
+			if data.TierName then
+				currentTierName = data.TierName
+			end
+			if data.Streak ~= nil then
+				currentStreak = tonumber(data.Streak) or currentStreak
+			end
+			refreshTierDisplay()
+		end
+	end
+end)
+
+localPlayer:GetAttributeChangedSignal("Tier"):Connect(function()
+	local val = localPlayer:GetAttribute("Tier")
+	if val then
+		currentTierName = tostring(val)
+		refreshTierDisplay()
+	end
+end)
+
+localPlayer:GetAttributeChangedSignal("Streak"):Connect(function()
+	local val = localPlayer:GetAttribute("Streak")
+	if val ~= nil then
+		currentStreak = tonumber(val) or 0
+		refreshTierDisplay()
+	end
+end)
+
+-- ============================================================================
+-- RENDER STEPPED: CURSOR LOCK, CAMERA JUICE, VIEWMODEL, CROSSHAIR & GRENADES
+-- ============================================================================
+RunService:BindToRenderStep("TrickshotCombatCamera", Enum.RenderPriority.Camera.Value + 1, function(dt)
+	camera = Workspace.CurrentCamera
+	if not camera then
+		return
+	end
+
+	-- Enforce cursor lock/unlock state each frame
+	applyCursorState()
+
+	local now = os.clock()
+
+	-- Track camera yaw delta for 360° spin detection
+	local yaw = getCameraYaw()
+	local yawDelta = 0
+	if lastCameraYaw ~= nil then
+		yawDelta = normalizeAngleDelta(yaw - lastCameraYaw)
+		table.insert(yawSamples, { t = now, d = yawDelta })
+	end
+	lastCameraYaw = yaw
+	for i = #yawSamples, 1, -1 do
+		if now - yawSamples[i].t > SPIN_WINDOW then
+			table.remove(yawSamples, i)
+		end
+	end
+
+	local camLook = camera.CFrame.LookVector
+	local camPitch = math.asin(math.clamp(camLook.Y, -1, 1))
+	local pitchDelta = 0
+	if vmLastPitch ~= nil then
+		pitchDelta = camPitch - vmLastPitch
+	end
+	vmLastPitch = camPitch
+
+	-- Smooth recoil & shake decay
+	local decay = math.exp(-12 * dt)
+	recoilPitch *= decay
+	recoilYaw *= decay
+	shakeIntensity *= math.exp(-14 * dt)
+	fovPunchOffset *= math.exp(-10 * dt)
+	crosshairBloom *= math.exp(-11 * dt)
+
+	if math.abs(recoilPitch) > 0.001 or math.abs(recoilYaw) > 0.001 or shakeIntensity > 0.005 then
+		local shakeX = (math.random() - 0.5) * shakeIntensity
+		local shakeY = (math.random() - 0.5) * shakeIntensity
+		camera.CFrame = camera.CFrame * CFrame.Angles(math.rad(recoilPitch + shakeY), math.rad(recoilYaw + shakeX), 0)
+	end
+
+	-- FOV lerp (ADS + punch)
+	local targetFov = (isAdsZooming and currentWeaponId == "PulseRail") and adsFov or baseFov
+	camera.FieldOfView = camera.FieldOfView + ((targetFov + fovPunchOffset) - camera.FieldOfView) * math.clamp(dt * 14, 0, 1)
+
+	-- Crosshair spread based on movement + bloom + ADS
+	local speedSpread = 0
+	local horizSpeed = 0
+	local char = localPlayer.Character
+	local root = char and char:FindFirstChild("HumanoidRootPart")
+	local humanoid = char and char:FindFirstChildOfClass("Humanoid")
+	if root then
+		local vel = root.AssemblyLinearVelocity
+		speedSpread = math.min(vel.Magnitude * 0.22, 12)
+		horizSpeed = Vector3.new(vel.X, 0, vel.Z).Magnitude
+	end
+	local spread = (isAdsZooming and 4 or 11) + speedSpread + crosshairBloom
+	tickTop.Position = UDim2.new(0.5, 0, 0.5, -spread)
+	tickBottom.Position = UDim2.new(0.5, 0, 0.5, spread)
+	tickLeft.Position = UDim2.new(0.5, -spread, 0.5, 0)
+	tickRight.Position = UDim2.new(0.5, spread, 0.5, 0)
+	crosshairContainer.Visible = not cursorUnlocked
+
+	-- Update First-Person 3D Viewmodel
+	if viewmodelModel and viewmodelModel.Parent == camera and humanoid and humanoid.Health > 0 then
+		-- Walk bob
+		if horizSpeed > 1.5 then
+			vmWalkPhase += dt * math.clamp(horizSpeed * 0.48, 6, 14)
+		else
+			vmWalkPhase += dt * 1.4 -- subtle idle breathing
+		end
+		local bobAmp = horizSpeed > 1.5 and 0.045 or 0.006
+		local bobX = math.cos(vmWalkPhase * 0.5) * bobAmp
+		local bobY = math.abs(math.sin(vmWalkPhase)) * -bobAmp
+
+		-- Weapon sway
+		local targetSwayX = math.clamp(-yawDelta * 2.2, -0.09, 0.09)
+		local targetSwayY = math.clamp(-pitchDelta * 2.2, -0.09, 0.09)
+		vmSwayX += (targetSwayX - vmSwayX) * math.clamp(dt * 12, 0, 1)
+		vmSwayY += (targetSwayY - vmSwayY) * math.clamp(dt * 12, 0, 1)
+
+		-- Recoil & slash decay
+		vmRecoilZ *= math.exp(-14 * dt)
+		vmRecoilPitch *= math.exp(-14 * dt)
+		if vmSlashProgress > 0 then
+			vmSlashProgress = math.max(0, vmSlashProgress - dt * 4.5)
+		end
+
+		-- Base weapon placement in camera space
+		local baseOffset
+		if currentWeaponId == "PulseRail" then
+			if isAdsZooming then
+				baseOffset = CFrame.new(0.0, -0.44, -1.15)
+			else
+				baseOffset = CFrame.new(0.68, -0.56, -1.25)
+			end
+		elseif currentWeaponId == "ScatterCannon" then
+			baseOffset = CFrame.new(0.66, -0.58, -1.35)
+		elseif currentWeaponId == "RicochetDisc" then
+			baseOffset = CFrame.new(0.64, -0.58, -1.18)
+		else -- DashBlade
+			baseOffset = CFrame.new(0.66, -0.52, -1.2)
+		end
+
+		local slashCf = CFrame.new()
+		if currentWeaponId == "DashBlade" and vmSlashProgress > 0 then
+			local swing = math.sin(vmSlashProgress * math.pi)
+			slashCf = CFrame.new(-0.48 * swing, -0.1 * swing, -0.55 * swing)
+				* CFrame.Angles(math.rad(-42 * swing), math.rad(55 * swing), math.rad(35 * swing))
+		end
+
+		-- Knife skin spin: Normal stays steady/still; crate skins spin smoothly!
+		local spinCf = CFrame.new()
+		if currentWeaponId == "DashBlade" then
+			local skinId = tostring(localPlayer:GetAttribute("KnifeSkin") or "Normal")
+			local style = SKIN_STYLES[skinId]
+			if style and style.Spins then
+				vmKnifeSpinAngle = (vmKnifeSpinAngle + dt * 4.2) % (math.pi * 2)
+				spinCf = CFrame.Angles(0, 0, vmKnifeSpinAngle)
+			else
+				vmKnifeSpinAngle = 0
+			end
+		end
+
+		local recoilCf = CFrame.new(0, 0, vmRecoilZ) * CFrame.Angles(math.rad(vmRecoilPitch), 0, 0)
+		local swayBobCf = CFrame.new(bobX + vmSwayX, bobY + vmSwayY, 0)
+		local rootCf = camera.CFrame * baseOffset * swayBobCf * recoilCf * slashCf * spinCf
+
+		if viewmodelMuzzle then
+			viewmodelMuzzle.Transparency = (now < muzzleFlashUntil) and 0.1 or 1
+		end
+
+		for _, entry in ipairs(viewmodelOffsets) do
+			if entry.Part and entry.Part.Parent then
+				entry.Part.CFrame = rootCf * entry.Offset
+			end
+		end
+	elseif viewmodelModel and (not humanoid or humanoid.Health <= 0) then
+		for _, entry in ipairs(viewmodelOffsets) do
+			if entry.Part and entry.Part.Parent then
+				entry.Part.CFrame = CFrame.new(0, -5000, 0)
+			end
+		end
+	end
+
+	-- Dash cooldown UI update
+	local dashElapsed = now - lastDashTime
+	if dashElapsed >= DASH_COOLDOWN then
+		dashFill.Size = UDim2.fromScale(1, 1)
+		dashStroke.Color = Color3.fromRGB(0, 225, 255)
+		dashLabel.Text = "[SHIFT / E] DASH READY"
+	else
+		local ratio = math.clamp(dashElapsed / DASH_COOLDOWN, 0, 1)
+		dashFill.Size = UDim2.fromScale(ratio, 1)
+		dashStroke.Color = Color3.fromRGB(110, 130, 160)
+		dashLabel.Text = string.format("DASH %.1fs", DASH_COOLDOWN - dashElapsed)
+	end
+
+	-- Client grenade spin & extrapolation
+	for id, disc in pairs(activeDiscs) do
+		if disc.Part and disc.Part.Parent then
+			disc.Position = disc.Position + disc.Velocity * dt
+			disc.Spin += dt * 10
+			local gCf = CFrame.new(disc.Position) * CFrame.Angles(disc.Spin, disc.Spin * 0.6, 0)
+			disc.Part.CFrame = gCf
+			if disc.FuseCap and disc.FuseCap.Parent then
+				disc.FuseCap.CFrame = gCf * CFrame.new(0, 0.72, 0)
+			end
+		else
+			activeDiscs[id] = nil
+		end
+	end
+end)
+]]></ProtectedString>
+			</Properties>
+		</Item>
+		</Item>
+	</Item>
+</roblox>

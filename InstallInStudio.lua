@@ -73,7 +73,7 @@ WeaponConfig.Weapons = {
 		Color = Color3.fromRGB(255, 210, 130),
 	},
 	ScatterCannon = {
-		Name = "Scatter Cannon",
+		Name = "Espingarda Tática",
 		Slot = 2,
 		Type = "Beam",
 		Damage = 16,

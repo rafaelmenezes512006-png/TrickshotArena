@@ -911,6 +911,7 @@ local hotbarLayout = Instance.new("UIListLayout")
 hotbarLayout.FillDirection = Enum.FillDirection.Horizontal
 hotbarLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
 hotbarLayout.VerticalAlignment = Enum.VerticalAlignment.Bottom
+hotbarLayout.SortOrder = Enum.SortOrder.LayoutOrder
 hotbarLayout.Padding = UDim.new(0, 10)
 hotbarLayout.Parent = hotbarFrame
 
@@ -1427,8 +1428,8 @@ local SKIN_STYLES = {
 	},
 }
 
-local function makeVmPart(name, size, color, material, offsetCf, shape)
-	local p = Instance.new("Part")
+local function makeVmPart(name, size, color, material, offsetCf, shape, partClass)
+	local p = Instance.new(partClass or "Part")
 	p.Name = name
 	p.Anchored = true
 	p.CanCollide = false
@@ -1438,7 +1439,7 @@ local function makeVmPart(name, size, color, material, offsetCf, shape)
 	p.Size = size
 	p.Color = color
 	p.Material = material or Enum.Material.SmoothPlastic
-	if shape then
+	if shape and p:IsA("Part") then
 		p.Shape = shape
 	end
 	p.Parent = viewmodelModel
@@ -1447,6 +1448,10 @@ local function makeVmPart(name, size, color, material, offsetCf, shape)
 		Offset = offsetCf,
 	})
 	return p
+end
+
+local function makeVmWedge(name, size, color, material, offsetCf)
+	return makeVmPart(name, size, color, material, offsetCf, nil, "WedgePart")
 end
 
 rebuildViewmodel = function()
@@ -1466,52 +1471,174 @@ rebuildViewmodel = function()
 	viewmodelModel.Parent = camera
 
 	if currentWeaponId == "PulseRail" then
-		-- Pistola Tática: gunmetal slide, polymer grip, barrel, muzzle flash
-		makeVmPart("Grip", Vector3.new(0.18, 0.44, 0.24), Color3.fromRGB(32, 34, 38), Enum.Material.SmoothPlastic, CFrame.new(0, -0.22, 0.26) * CFrame.Angles(math.rad(-14), 0, 0))
-		makeVmPart("Frame", Vector3.new(0.2, 0.12, 0.72), Color3.fromRGB(40, 42, 48), Enum.Material.SmoothPlastic, CFrame.new(0, -0.02, 0.04))
-		makeVmPart("Slide", Vector3.new(0.21, 0.16, 0.78), Color3.fromRGB(58, 62, 70), Enum.Material.Metal, CFrame.new(0, 0.09, 0.02))
-		makeVmPart("Barrel", Vector3.new(0.09, 0.09, 0.22), Color3.fromRGB(28, 30, 34), Enum.Material.Metal, CFrame.new(0, 0.08, -0.44))
-		makeVmPart("FrontSight", Vector3.new(0.04, 0.05, 0.05), Color3.fromRGB(255, 195, 70), Enum.Material.Neon, CFrame.new(0, 0.19, -0.32))
-		local muzzle = makeVmPart("MuzzleFlash", Vector3.new(0.32, 0.32, 0.22), Color3.fromRGB(255, 200, 95), Enum.Material.Neon, CFrame.new(0, 0.08, -0.62))
+		-- Pistola Tática: ergonomic angled grip, trigger guard, rail frame, chamfered slide, cylinder barrel, tritium sights
+		local gripCf = CFrame.new(0, -0.23, 0.28) * CFrame.Angles(math.rad(-16), 0, 0)
+		makeVmPart("GripCore", Vector3.new(0.16, 0.40, 0.20), Color3.fromRGB(30, 32, 36), Enum.Material.Slate, gripCf)
+		makeVmWedge("GripBackstrap", Vector3.new(0.14, 0.36, 0.08), Color3.fromRGB(26, 28, 32), Enum.Material.Slate, gripCf * CFrame.new(0, -0.01, 0.12) * CFrame.Angles(0, math.rad(180), 0))
+		makeVmPart("MagBaseplate", Vector3.new(0.18, 0.04, 0.24), Color3.fromRGB(20, 22, 26), Enum.Material.Metal, gripCf * CFrame.new(0, -0.21, 0.01))
+
+		-- Trigger guard & trigger
+		makeVmPart("TriggerGuardBottom", Vector3.new(0.05, 0.03, 0.22), Color3.fromRGB(36, 38, 44), Enum.Material.SmoothPlastic, CFrame.new(0, -0.14, 0.06))
+		makeVmPart("TriggerGuardFront", Vector3.new(0.05, 0.12, 0.03), Color3.fromRGB(36, 38, 44), Enum.Material.SmoothPlastic, CFrame.new(0, -0.08, -0.04) * CFrame.Angles(math.rad(18), 0, 0))
+		makeVmPart("Trigger", Vector3.new(0.03, 0.09, 0.03), Color3.fromRGB(145, 150, 160), Enum.Material.Metal, CFrame.new(0, -0.07, 0.07) * CFrame.Angles(math.rad(-22), 0, 0))
+
+		-- Metallic frame & underbarrel tactical rail
+		makeVmPart("Frame", Vector3.new(0.18, 0.09, 0.72), Color3.fromRGB(44, 48, 56), Enum.Material.Metal, CFrame.new(0, -0.01, 0.02))
+		makeVmPart("TacRailBase", Vector3.new(0.12, 0.035, 0.26), Color3.fromRGB(32, 35, 42), Enum.Material.Metal, CFrame.new(0, -0.065, -0.20))
+		for i = 0, 2 do
+			makeVmPart("TacRailNotch" .. i, Vector3.new(0.13, 0.015, 0.03), Color3.fromRGB(22, 24, 28), Enum.Material.Metal, CFrame.new(0, -0.082, -0.12 - i * 0.07))
+		end
+
+		-- Chamfered slide, ejection port & rear serrations
+		makeVmPart("SlideMain", Vector3.new(0.19, 0.12, 0.76), Color3.fromRGB(68, 74, 84), Enum.Material.Metal, CFrame.new(0, 0.09, 0.01))
+		makeVmWedge("SlideChamferL", Vector3.new(0.04, 0.04, 0.74), Color3.fromRGB(78, 84, 96), Enum.Material.Metal, CFrame.new(-0.075, 0.17, 0.01) * CFrame.Angles(0, 0, math.rad(90)))
+		makeVmWedge("SlideChamferR", Vector3.new(0.04, 0.04, 0.74), Color3.fromRGB(78, 84, 96), Enum.Material.Metal, CFrame.new(0.075, 0.17, 0.01) * CFrame.Angles(0, 0, math.rad(-90)))
+		makeVmPart("SlideTop", Vector3.new(0.11, 0.04, 0.74), Color3.fromRGB(62, 68, 78), Enum.Material.Metal, CFrame.new(0, 0.17, 0.01))
+		makeVmPart("EjectionPort", Vector3.new(0.025, 0.06, 0.18), Color3.fromRGB(26, 28, 32), Enum.Material.Metal, CFrame.new(0.09, 0.11, -0.04))
+		for i = 0, 4 do
+			makeVmPart("Serration" .. i, Vector3.new(0.202, 0.09, 0.018), Color3.fromRGB(45, 50, 58), Enum.Material.Metal, CFrame.new(0, 0.09, 0.22 + i * 0.034))
+		end
+
+		-- Cylindrical barrel extending slightly + recoil guide rod
+		makeVmPart("Barrel", Vector3.new(0.26, 0.085, 0.085), Color3.fromRGB(30, 32, 36), Enum.Material.Metal, CFrame.new(0, 0.09, -0.34) * CFrame.Angles(0, math.rad(90), 0), Enum.PartType.Cylinder)
+		makeVmPart("BarrelBore", Vector3.new(0.02, 0.055, 0.055), Color3.fromRGB(10, 10, 12), Enum.Material.SmoothPlastic, CFrame.new(0, 0.09, -0.465) * CFrame.Angles(0, math.rad(90), 0), Enum.PartType.Cylinder)
+		makeVmPart("GuideRod", Vector3.new(0.10, 0.045, 0.045), Color3.fromRGB(140, 145, 155), Enum.Material.Metal, CFrame.new(0, 0.01, -0.36) * CFrame.Angles(0, math.rad(90), 0), Enum.PartType.Cylinder)
+
+		-- Glowing tritium front & rear iron sights
+		makeVmPart("FrontSightPost", Vector3.new(0.028, 0.042, 0.045), Color3.fromRGB(30, 32, 36), Enum.Material.Metal, CFrame.new(0, 0.205, -0.32))
+		makeVmPart("FrontTritium", Vector3.new(0.02, 0.02, 0.02), Color3.fromRGB(90, 255, 140), Enum.Material.Neon, CFrame.new(0, 0.212, -0.305))
+		makeVmPart("RearSightL", Vector3.new(0.035, 0.04, 0.045), Color3.fromRGB(30, 32, 36), Enum.Material.Metal, CFrame.new(-0.045, 0.205, 0.33))
+		makeVmPart("RearSightR", Vector3.new(0.035, 0.04, 0.045), Color3.fromRGB(30, 32, 36), Enum.Material.Metal, CFrame.new(0.045, 0.205, 0.33))
+		makeVmPart("RearTritiumL", Vector3.new(0.018, 0.018, 0.018), Color3.fromRGB(90, 255, 140), Enum.Material.Neon, CFrame.new(-0.045, 0.21, 0.35))
+		makeVmPart("RearTritiumR", Vector3.new(0.018, 0.018, 0.018), Color3.fromRGB(90, 255, 140), Enum.Material.Neon, CFrame.new(0.045, 0.21, 0.35))
+
+		local muzzle = makeVmPart("MuzzleFlash", Vector3.new(0.32, 0.32, 0.22), Color3.fromRGB(255, 200, 95), Enum.Material.Neon, CFrame.new(0, 0.09, -0.60))
 		muzzle.Transparency = 1
 		viewmodelMuzzle = muzzle
 
 	elseif currentWeaponId == "ScatterCannon" then
-		-- Espingarda Tática: longer barrel, receiver, pump, stock
-		makeVmPart("Stock", Vector3.new(0.2, 0.26, 0.65), Color3.fromRGB(36, 38, 42), Enum.Material.SmoothPlastic, CFrame.new(0, -0.1, 0.62) * CFrame.Angles(math.rad(-6), 0, 0))
-		makeVmPart("Receiver", Vector3.new(0.24, 0.24, 0.72), Color3.fromRGB(52, 56, 62), Enum.Material.Metal, CFrame.new(0, 0.02, 0.05))
-		makeVmPart("Barrel", Vector3.new(0.11, 0.11, 1.35), Color3.fromRGB(38, 40, 46), Enum.Material.Metal, CFrame.new(0, 0.08, -0.82))
-		makeVmPart("MagTube", Vector3.new(0.09, 0.09, 1.05), Color3.fromRGB(48, 50, 56), Enum.Material.Metal, CFrame.new(0, -0.02, -0.68))
-		makeVmPart("Pump", Vector3.new(0.2, 0.16, 0.48), Color3.fromRGB(28, 30, 34), Enum.Material.SmoothPlastic, CFrame.new(0, -0.04, -0.58))
-		local muzzle = makeVmPart("MuzzleFlash", Vector3.new(0.45, 0.45, 0.28), Color3.fromRGB(255, 185, 80), Enum.Material.Neon, CFrame.new(0, 0.08, -1.6))
+		-- Espingarda Tática: sculpted stock & angled grip, receiver, cylinder barrel & mag tube, ribbed pump, bead sight, shell holder
+		makeVmPart("StockBody", Vector3.new(0.16, 0.22, 0.58), Color3.fromRGB(34, 36, 40), Enum.Material.Slate, CFrame.new(0, -0.09, 0.62) * CFrame.Angles(math.rad(-6), 0, 0))
+		makeVmWedge("StockComb", Vector3.new(0.14, 0.10, 0.44), Color3.fromRGB(38, 40, 45), Enum.Material.Slate, CFrame.new(0, 0.05, 0.62) * CFrame.Angles(math.rad(-6), 0, 0))
+		makeVmPart("Buttpad", Vector3.new(0.17, 0.25, 0.05), Color3.fromRGB(20, 22, 24), Enum.Material.SmoothPlastic, CFrame.new(0, -0.11, 0.91) * CFrame.Angles(math.rad(-6), 0, 0))
+
+		local gripCf = CFrame.new(0, -0.17, 0.34) * CFrame.Angles(math.rad(-22), 0, 0)
+		makeVmPart("Grip", Vector3.new(0.14, 0.28, 0.16), Color3.fromRGB(30, 32, 36), Enum.Material.Slate, gripCf)
+		makeVmWedge("GripContour", Vector3.new(0.12, 0.24, 0.06), Color3.fromRGB(26, 28, 32), Enum.Material.Slate, gripCf * CFrame.new(0, 0, 0.09) * CFrame.Angles(0, math.rad(180), 0))
+		makeVmPart("TriggerGuard", Vector3.new(0.04, 0.09, 0.16), Color3.fromRGB(38, 40, 46), Enum.Material.Metal, CFrame.new(0, -0.10, 0.18))
+
+		-- Receiver with chamfered top & ejection port
+		makeVmPart("Receiver", Vector3.new(0.21, 0.20, 0.68), Color3.fromRGB(52, 56, 64), Enum.Material.Metal, CFrame.new(0, 0.02, 0.04))
+		makeVmWedge("ReceiverBevelL", Vector3.new(0.04, 0.04, 0.66), Color3.fromRGB(62, 66, 74), Enum.Material.Metal, CFrame.new(-0.085, 0.13, 0.04) * CFrame.Angles(0, 0, math.rad(90)))
+		makeVmWedge("ReceiverBevelR", Vector3.new(0.04, 0.04, 0.66), Color3.fromRGB(62, 66, 74), Enum.Material.Metal, CFrame.new(0.085, 0.13, 0.04) * CFrame.Angles(0, 0, math.rad(-90)))
+		makeVmPart("EjectionPort", Vector3.new(0.02, 0.07, 0.24), Color3.fromRGB(24, 26, 30), Enum.Material.Metal, CFrame.new(0.10, 0.04, -0.02))
+
+		-- Side shell-holder accent (4 shells on left side of receiver)
+		makeVmPart("ShellHolderPlate", Vector3.new(0.03, 0.11, 0.34), Color3.fromRGB(24, 26, 30), Enum.Material.SmoothPlastic, CFrame.new(-0.115, 0.02, 0.06))
+		for i = 0, 3 do
+			local shellZ = -0.06 + i * 0.08
+			makeVmPart("ShellBody" .. i, Vector3.new(0.11, 0.045, 0.045), Color3.fromRGB(165, 36, 36), Enum.Material.SmoothPlastic, CFrame.new(-0.135, 0.025, shellZ) * CFrame.Angles(0, 0, math.rad(90)), Enum.PartType.Cylinder)
+			makeVmPart("ShellBrass" .. i, Vector3.new(0.03, 0.048, 0.048), Color3.fromRGB(215, 175, 70), Enum.Material.Metal, CFrame.new(-0.135, -0.03, shellZ) * CFrame.Angles(0, 0, math.rad(90)), Enum.PartType.Cylinder)
+		end
+
+		-- Cylindrical main barrel + cylindrical underbarrel tube magazine + clamp
+		makeVmPart("Barrel", Vector3.new(1.36, 0.105, 0.105), Color3.fromRGB(36, 38, 44), Enum.Material.Metal, CFrame.new(0, 0.08, -0.94) * CFrame.Angles(0, math.rad(90), 0), Enum.PartType.Cylinder)
+		makeVmPart("BarrelBore", Vector3.new(0.02, 0.07, 0.07), Color3.fromRGB(10, 10, 12), Enum.Material.SmoothPlastic, CFrame.new(0, 0.08, -1.615) * CFrame.Angles(0, math.rad(90), 0), Enum.PartType.Cylinder)
+		makeVmPart("MagTube", Vector3.new(1.10, 0.088, 0.088), Color3.fromRGB(48, 52, 58), Enum.Material.Metal, CFrame.new(0, -0.02, -0.82) * CFrame.Angles(0, math.rad(90), 0), Enum.PartType.Cylinder)
+		makeVmPart("BarrelClamp", Vector3.new(0.11, 0.18, 0.06), Color3.fromRGB(30, 32, 36), Enum.Material.Metal, CFrame.new(0, 0.03, -1.32))
+
+		-- Ribbed pump-action forend
+		makeVmPart("PumpBody", Vector3.new(0.46, 0.14, 0.14), Color3.fromRGB(28, 30, 34), Enum.Material.Slate, CFrame.new(0, -0.03, -0.66) * CFrame.Angles(0, math.rad(90), 0), Enum.PartType.Cylinder)
+		for i = 0, 5 do
+			makeVmPart("PumpRib" .. i, Vector3.new(0.024, 0.155, 0.155), Color3.fromRGB(20, 22, 26), Enum.Material.SmoothPlastic, CFrame.new(0, -0.03, -0.49 - i * 0.068) * CFrame.Angles(0, math.rad(90), 0), Enum.PartType.Cylinder)
+		end
+
+		-- Iron sight bead
+		makeVmPart("FrontSightBase", Vector3.new(0.04, 0.03, 0.06), Color3.fromRGB(36, 38, 44), Enum.Material.Metal, CFrame.new(0, 0.14, -1.55))
+		makeVmPart("FrontSightBead", Vector3.new(0.028, 0.028, 0.028), Color3.fromRGB(255, 195, 70), Enum.Material.Neon, CFrame.new(0, 0.165, -1.56), Enum.PartType.Ball)
+
+		local muzzle = makeVmPart("MuzzleFlash", Vector3.new(0.45, 0.45, 0.28), Color3.fromRGB(255, 185, 80), Enum.Material.Neon, CFrame.new(0, 0.08, -1.68))
 		muzzle.Transparency = 1
 		viewmodelMuzzle = muzzle
 
 	elseif currentWeaponId == "RicochetDisc" then
-		-- Granada: olive-drab segmented frag body, metallic fuse, spoon & pin
-		makeVmPart("Body", Vector3.new(0.36, 0.44, 0.36), Color3.fromRGB(72, 88, 56), Enum.Material.Metal, CFrame.new(0, 0, 0), Enum.PartType.Ball)
-		makeVmPart("Fuse", Vector3.new(0.14, 0.16, 0.14), Color3.fromRGB(165, 170, 175), Enum.Material.Metal, CFrame.new(0, 0.24, 0))
-		makeVmPart("Spoon", Vector3.new(0.06, 0.32, 0.08), Color3.fromRGB(130, 135, 140), Enum.Material.Metal, CFrame.new(0.12, 0.08, 0) * CFrame.Angles(0, 0, math.rad(-12)))
-		makeVmPart("PinRing", Vector3.new(0.12, 0.12, 0.04), Color3.fromRGB(210, 215, 220), Enum.Material.Metal, CFrame.new(-0.1, 0.24, 0))
+		-- Granada: cylindrical + rounded ball caps, segmented grip bands, fuse neck, curved spoon lever, metallic pull-ring
+		local olive = Color3.fromRGB(70, 88, 54)
+		local darkOlive = Color3.fromRGB(48, 62, 38)
+		makeVmPart("BodyCenter", Vector3.new(0.22, 0.34, 0.34), olive, Enum.Material.Metal, CFrame.new(0, 0, 0) * CFrame.Angles(0, 0, math.rad(90)), Enum.PartType.Cylinder)
+		makeVmPart("BodyCapTop", Vector3.new(0.34, 0.24, 0.34), olive, Enum.Material.Metal, CFrame.new(0, 0.10, 0), Enum.PartType.Ball)
+		makeVmPart("BodyCapBot", Vector3.new(0.34, 0.24, 0.34), olive, Enum.Material.Metal, CFrame.new(0, -0.10, 0), Enum.PartType.Ball)
+
+		-- Segmented grip bands
+		for i = -1, 1 do
+			makeVmPart("GripBand" .. i, Vector3.new(0.032, 0.355, 0.355), darkOlive, Enum.Material.Slate, CFrame.new(0, i * 0.075, 0) * CFrame.Angles(0, 0, math.rad(90)), Enum.PartType.Cylinder)
+		end
+
+		-- Top fuse neck & striker head
+		makeVmPart("FuseNeck", Vector3.new(0.12, 0.14, 0.14), Color3.fromRGB(165, 170, 178), Enum.Material.Metal, CFrame.new(0, 0.24, 0) * CFrame.Angles(0, 0, math.rad(90)), Enum.PartType.Cylinder)
+		makeVmPart("FuseHead", Vector3.new(0.16, 0.07, 0.12), Color3.fromRGB(145, 150, 158), Enum.Material.Metal, CFrame.new(0.02, 0.31, 0))
+
+		-- Curved spoon lever
+		makeVmPart("SpoonTop", Vector3.new(0.11, 0.028, 0.08), Color3.fromRGB(130, 136, 144), Enum.Material.Metal, CFrame.new(0.11, 0.30, 0) * CFrame.Angles(0, 0, math.rad(-22)))
+		makeVmPart("SpoonMid", Vector3.new(0.028, 0.18, 0.08), Color3.fromRGB(130, 136, 144), Enum.Material.Metal, CFrame.new(0.18, 0.18, 0) * CFrame.Angles(0, 0, math.rad(-10)))
+		makeVmPart("SpoonTip", Vector3.new(0.028, 0.16, 0.075), Color3.fromRGB(120, 126, 134), Enum.Material.Metal, CFrame.new(0.19, 0.02, 0) * CFrame.Angles(0, 0, math.rad(8)))
+
+		-- Metallic pull-ring (4-segment ring loop + safety pin)
+		makeVmPart("SafetyPin", Vector3.new(0.09, 0.02, 0.02), Color3.fromRGB(205, 210, 218), Enum.Material.Metal, CFrame.new(-0.06, 0.28, 0) * CFrame.Angles(0, 0, math.rad(90)), Enum.PartType.Cylinder)
+		local ringCenter = CFrame.new(-0.14, 0.26, 0) * CFrame.Angles(0, math.rad(15), math.rad(20))
+		local ringColor = Color3.fromRGB(215, 220, 228)
+		for i = 0, 7 do
+			local a = (i / 8) * math.pi * 2
+			local r = 0.055
+			makeVmPart("PullRing" .. i, Vector3.new(0.048, 0.018, 0.018), ringColor, Enum.Material.Metal, ringCenter * CFrame.new(math.cos(a) * r, math.sin(a) * r, 0) * CFrame.Angles(0, 0, a + math.pi * 0.5))
+		end
 
 	elseif currentWeaponId == "DashBlade" then
-		-- Faca de Mão: handle, guard, metallic blade + KnifeSkin style
+		-- Faca de Mão: ergonomic contoured handle with finger grooves, crossguard, tapered WedgePart blade + karambit ring for crate skins
 		local skinId = tostring(localPlayer:GetAttribute("KnifeSkin") or "Normal")
 		local style = SKIN_STYLES[skinId] or SKIN_STYLES.Normal
 
-		makeVmPart("Handle", Vector3.new(0.12, 0.14, 0.42), style.HandleColor, Enum.Material.SmoothPlastic, CFrame.new(0, 0, 0.28))
-		makeVmPart("Guard", Vector3.new(0.24, 0.18, 0.06), Color3.fromRGB(60, 64, 72), Enum.Material.Metal, CFrame.new(0, 0, 0.05))
-		local blade = makeVmPart("Blade", Vector3.new(0.04, 0.18, 0.78), style.BladeColor, style.Material, CFrame.new(0, 0.02, -0.36))
+		-- Contoured handle with finger grooves
+		makeVmPart("HandleCore", Vector3.new(0.10, 0.12, 0.42), style.HandleColor, Enum.Material.SmoothPlastic, CFrame.new(0, -0.01, 0.28))
+		for i = 0, 3 do
+			makeVmPart("GripGroove" .. i, Vector3.new(0.115, 0.135, 0.032), Color3.fromRGB(16, 18, 22), Enum.Material.Slate, CFrame.new(0, -0.015, 0.16 + i * 0.08))
+		end
+		makeVmPart("Pommel", Vector3.new(0.11, 0.13, 0.06), Color3.fromRGB(54, 58, 66), Enum.Material.Metal, CFrame.new(0, -0.01, 0.51))
+
+		-- Metallic crossguard / bolster
+		makeVmPart("Guard", Vector3.new(0.18, 0.20, 0.05), Color3.fromRGB(64, 68, 76), Enum.Material.Metal, CFrame.new(0, 0, 0.05))
+		makeVmWedge("GuardChamferTop", Vector3.new(0.16, 0.05, 0.05), Color3.fromRGB(76, 80, 90), Enum.Material.Metal, CFrame.new(0, 0.12, 0.05))
+
+		-- Tapered blade: main body + bevel spine + WedgePart tip
+		local blade = makeVmPart("Blade", Vector3.new(0.036, 0.15, 0.58), style.BladeColor, style.Material, CFrame.new(0, 0.01, -0.26))
 		blade.Reflectance = style.Reflectance
+		local bladeTip = makeVmWedge("BladeTip", Vector3.new(0.034, 0.15, 0.24), style.BladeColor, style.Material, CFrame.new(0, 0.01, -0.67))
+		bladeTip.Reflectance = style.Reflectance
+		local bladeSpine = makeVmWedge("BladeSpine", Vector3.new(0.022, 0.04, 0.58), Color3.fromRGB(140, 146, 156), Enum.Material.Metal, CFrame.new(0, 0.10, -0.26) * CFrame.Angles(0, math.rad(180), 0))
+		bladeSpine.Reflectance = style.Reflectance
 
 		if style.GlowColor then
-			local edge = makeVmPart("BladeEdge", Vector3.new(0.05, 0.04, 0.76), style.GlowColor, Enum.Material.Neon, CFrame.new(0, -0.06, -0.36))
+			local edge = makeVmPart("BladeEdge", Vector3.new(0.042, 0.032, 0.58), style.GlowColor, Enum.Material.Neon, CFrame.new(0, -0.06, -0.26))
 			edge.Transparency = 0.2
+			local tipEdge = makeVmWedge("BladeTipEdge", Vector3.new(0.04, 0.032, 0.22), style.GlowColor, Enum.Material.Neon, CFrame.new(0, -0.055, -0.66))
+			tipEdge.Transparency = 0.2
 			local light = Instance.new("PointLight")
 			light.Color = style.GlowColor
 			light.Range = 5
 			light.Brightness = 1.4
 			light.Parent = blade
+		end
+
+		-- Curved karambit ring at pommel for KarambitSpin / GoldTactical / ShadowDamascus
+		if skinId == "KarambitSpin" or skinId == "GoldTactical" or skinId == "ShadowDamascus" then
+			local ringCenter = CFrame.new(0, -0.02, 0.61)
+			local ringColor = style.GlowColor or Color3.fromRGB(200, 205, 215)
+			for i = 0, 7 do
+				local a = (i / 8) * math.pi * 2
+				local r = 0.075
+				local seg = makeVmPart("KarambitRing" .. i, Vector3.new(0.035, 0.024, 0.062), ringColor, Enum.Material.Metal, ringCenter * CFrame.new(0, math.sin(a) * r, math.cos(a) * r) * CFrame.Angles(-a, 0, 0))
+				seg.Reflectance = style.Reflectance
+			end
 		end
 	end
 end
@@ -2014,9 +2141,22 @@ RunService:BindToRenderStep("TrickshotCombatCamera", Enum.RenderPriority.Camera.
 
 		local slashCf = CFrame.new()
 		if currentWeaponId == "DashBlade" and vmSlashProgress > 0 then
-			local swing = math.sin(vmSlashProgress * math.pi)
-			slashCf = CFrame.new(-0.48 * swing, -0.1 * swing, -0.55 * swing)
-				* CFrame.Angles(math.rad(-42 * swing), math.rad(55 * swing), math.rad(35 * swing))
+			local t = 1 - vmSlashProgress
+			local windupAngle = CFrame.Angles(math.rad(-25), math.rad(55), math.rad(-65))
+			local cutAngle = CFrame.Angles(math.rad(-45), math.rad(-50), math.rad(35))
+			local windupPos = Vector3.new(0.22, 0.22, -0.15)
+			local cutPos = Vector3.new(-0.56, -0.26, -0.45)
+
+			if t < 0.22 then
+				local alpha = math.sin((t / 0.22) * (math.pi * 0.5))
+				slashCf = CFrame.new(Vector3.zero:Lerp(windupPos, alpha)) * CFrame.new():Lerp(windupAngle, alpha)
+			elseif t < 0.65 then
+				local alpha = 1 - math.pow(1 - (t - 0.22) / 0.43, 2.2)
+				slashCf = CFrame.new(windupPos:Lerp(cutPos, alpha)) * windupAngle:Lerp(cutAngle, alpha)
+			else
+				local alpha = (t - 0.65) / 0.35
+				slashCf = CFrame.new(cutPos:Lerp(Vector3.zero, alpha)) * cutAngle:Lerp(CFrame.new(), alpha)
+			end
 		end
 
 		-- Knife skin spin: Normal stays steady/still; crate skins spin smoothly!

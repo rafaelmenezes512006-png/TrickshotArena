@@ -10,6 +10,9 @@ local COLOR_CRATE_TAN = Color3.fromRGB(128, 114, 92)
 local COLOR_ACCENT_BLUE = Color3.fromRGB(70, 175, 220)
 local COLOR_ACCENT_AMBER = Color3.fromRGB(235, 165, 55)
 
+local COLOR_WOOD = Color3.fromRGB(122, 92, 62)
+local COLOR_WOOD_TRIM = Color3.fromRGB(78, 58, 38)
+
 local function getCombatFX(): RemoteEvent?
 	local remotes = ReplicatedStorage:FindFirstChild("Remotes")
 	if remotes then
@@ -30,6 +33,17 @@ local function makePart(props: { [string]: any }): Part
 		(part :: any)[key] = val
 	end
 	return part
+end
+
+local function makeWedge(props: { [string]: any }): WedgePart
+	local wedge = Instance.new("WedgePart")
+	wedge.Anchored = true
+	wedge.TopSurface = Enum.SurfaceType.Smooth
+	wedge.BottomSurface = Enum.SurfaceType.Smooth
+	for key, val in pairs(props) do
+		(wedge :: any)[key] = val
+	end
+	return wedge
 end
 
 local function addPaintedStrip(parent: Instance, size: Vector3, cframe: CFrame, color: Color3, name: string?, material: Enum.Material?)
@@ -165,16 +179,248 @@ local function createRamp(parent: Instance, startPos: Vector3, endPos: Vector3, 
 	return ramp
 end
 
-local function createIndustrialCrate(parent: Instance, position: Vector3, size: Vector3, color: Color3, material: Enum.Material, yawDeg: number, name: string)
-	local crate = makePart({
-		Name = name,
+local function createConcretePillar(parent: Instance, baseCenter: Vector3, height: number, width: number, name: string)
+	local model = Instance.new("Model")
+	model.Name = name
+	model.Parent = parent
+
+	local baseH = 0.8
+	local capH = 0.8
+	local chamferH = 0.7
+	local chamferDepth = 0.65
+	local plinthW = width + chamferDepth * 2
+
+	local basePlinth = makePart({
+		Name = "BasePlinth",
+		Size = Vector3.new(plinthW, baseH, plinthW),
+		Position = baseCenter + Vector3.new(0, baseH * 0.5, 0),
+		Color = COLOR_DARK_CONCRETE,
+		Material = Enum.Material.Concrete,
+	})
+	basePlinth.Parent = model
+
+	local shaftH = math.max(1, height - baseH - capH)
+	local shaft = makePart({
+		Name = "Shaft",
+		Size = Vector3.new(width, shaftH, width),
+		Position = baseCenter + Vector3.new(0, baseH + shaftH * 0.5, 0),
+		Color = COLOR_CONCRETE,
+		Material = Enum.Material.Concrete,
+	})
+	shaft.Parent = model
+
+	local collar = makePart({
+		Name = "SteelCollar",
+		Size = Vector3.new(width + 0.35, 0.45, width + 0.35),
+		Position = baseCenter + Vector3.new(0, height - capH - chamferH - 0.25, 0),
+		Color = COLOR_METAL,
+		Material = Enum.Material.Metal,
+	})
+	collar.Parent = model
+
+	local topCap = makePart({
+		Name = "TopCap",
+		Size = Vector3.new(plinthW, capH, plinthW),
+		Position = baseCenter + Vector3.new(0, height - capH * 0.5, 0),
+		Color = COLOR_DARK_CONCRETE,
+		Material = Enum.Material.Concrete,
+	})
+	topCap.Parent = model
+
+	local dirs = {
+		Vector3.new(1, 0, 0),
+		Vector3.new(-1, 0, 0),
+		Vector3.new(0, 0, 1),
+		Vector3.new(0, 0, -1),
+	}
+	for idx, dir in ipairs(dirs) do
+		local dist = width * 0.5 + chamferDepth * 0.5
+		local botPos = baseCenter + Vector3.new(0, baseH + chamferH * 0.5, 0) + dir * dist
+		local botChamfer = makeWedge({
+			Name = "BaseChamfer" .. idx,
+			Size = Vector3.new(width, chamferH, chamferDepth),
+			CFrame = CFrame.lookAt(botPos, botPos + dir),
+			Color = COLOR_DARK_CONCRETE,
+			Material = Enum.Material.Concrete,
+			CanCollide = false,
+		})
+		botChamfer.Parent = model
+
+		local topPos = baseCenter + Vector3.new(0, height - capH - chamferH * 0.5, 0) + dir * dist
+		local topChamfer = makeWedge({
+			Name = "CapChamfer" .. idx,
+			Size = Vector3.new(width, chamferH, chamferDepth),
+			CFrame = CFrame.lookAt(topPos, topPos + dir) * CFrame.Angles(0, 0, math.pi),
+			Color = COLOR_DARK_CONCRETE,
+			Material = Enum.Material.Concrete,
+			CanCollide = false,
+		})
+		topChamfer.Parent = model
+	end
+
+	return model
+end
+
+local function createSteelBeam(parent: Instance, startPos: Vector3, endPos: Vector3, height: number, thickness: number, name: string)
+	local model = Instance.new("Model")
+	model.Name = name
+	model.Parent = parent
+
+	local diff = endPos - startPos
+	local length = diff.Magnitude
+	local mid = (startPos + endPos) * 0.5
+	local cf = CFrame.lookAt(mid, endPos)
+	local flangeH = math.max(0.2, height * 0.2)
+
+	local web = makePart({
+		Name = "Web",
+		Size = Vector3.new(thickness * 0.45, height - flangeH * 2, length),
+		CFrame = cf,
+		Color = COLOR_METAL,
+		Material = Enum.Material.Metal,
+	})
+	web.Parent = model
+
+	local topFlange = makePart({
+		Name = "TopFlange",
+		Size = Vector3.new(thickness, flangeH, length),
+		CFrame = cf * CFrame.new(0, (height - flangeH) * 0.5, 0),
+		Color = COLOR_DARK_CONCRETE,
+		Material = Enum.Material.Metal,
+	})
+	topFlange.Parent = model
+
+	local botFlange = makePart({
+		Name = "BotFlange",
+		Size = Vector3.new(thickness, flangeH, length),
+		CFrame = cf * CFrame.new(0, -(height - flangeH) * 0.5, 0),
+		Color = COLOR_DARK_CONCRETE,
+		Material = Enum.Material.Metal,
+	})
+	botFlange.Parent = model
+
+	return model
+end
+
+local function createShippingCrate(parent: Instance, position: Vector3, size: Vector3, color: Color3, material: Enum.Material, yawDeg: number, name: string, trimColor: Color3?)
+	local model = Instance.new("Model")
+	model.Name = name
+	model.Parent = parent
+
+	local cf = CFrame.new(position) * CFrame.Angles(0, math.rad(yawDeg), 0)
+	local body = makePart({
+		Name = "Body",
 		Size = size,
-		CFrame = CFrame.new(position) * CFrame.Angles(0, math.rad(yawDeg), 0),
+		CFrame = cf,
 		Color = color,
 		Material = material,
 	})
-	crate.Parent = parent
-	return crate
+	body.Parent = model
+
+	local frameColor = trimColor or (if material == Enum.Material.WoodPlanks or material == Enum.Material.Wood then COLOR_WOOD_TRIM else COLOR_DARK_CONCRETE)
+	local frameMat = if material == Enum.Material.WoodPlanks or material == Enum.Material.Wood then Enum.Material.Wood else Enum.Material.Metal
+	local railT = 0.28
+
+	-- Top & bottom perimeter trim rails
+	for _, ySign in ipairs({ -1, 1 }) do
+		local yOff = ySign * (size.Y * 0.5 - railT * 0.35)
+		for _, zSign in ipairs({ -1, 1 }) do
+			local railX = makePart({
+				Name = "RailX",
+				Size = Vector3.new(size.X + 0.12, railT, railT),
+				CFrame = cf * CFrame.new(0, yOff, zSign * (size.Z * 0.5 - railT * 0.35)),
+				Color = frameColor,
+				Material = frameMat,
+				CanCollide = false,
+			})
+			railX.Parent = model
+		end
+		for _, xSign in ipairs({ -1, 1 }) do
+			local railZ = makePart({
+				Name = "RailZ",
+				Size = Vector3.new(railT, railT, size.Z + 0.12),
+				CFrame = cf * CFrame.new(xSign * (size.X * 0.5 - railT * 0.35), yOff, 0),
+				Color = frameColor,
+				Material = frameMat,
+				CanCollide = false,
+			})
+			railZ.Parent = model
+		end
+	end
+
+	-- 4 vertical corner posts
+	for _, xSign in ipairs({ -1, 1 }) do
+		for _, zSign in ipairs({ -1, 1 }) do
+			local post = makePart({
+				Name = "CornerPost",
+				Size = Vector3.new(railT, size.Y + 0.08, railT),
+				CFrame = cf * CFrame.new(xSign * (size.X * 0.5 - railT * 0.35), 0, zSign * (size.Z * 0.5 - railT * 0.35)),
+				Color = frameColor,
+				Material = frameMat,
+				CanCollide = false,
+			})
+			post.Parent = model
+		end
+	end
+
+	-- Subtle tactical stencil stripe
+	addPaintedStrip(model, Vector3.new(size.X + 0.06, 0.22, size.Z + 0.06), cf * CFrame.new(0, size.Y * 0.15, 0), COLOR_ACCENT_AMBER, name .. "_Stencil", Enum.Material.SmoothPlastic)
+
+	return model
+end
+
+local function createConcreteBarrier(parent: Instance, baseCenter: Vector3, length: number, height: number, yawDeg: number, name: string)
+	local model = Instance.new("Model")
+	model.Name = name
+	model.Parent = parent
+
+	local cf = CFrame.new(baseCenter) * CFrame.Angles(0, math.rad(yawDeg), 0)
+	local baseH = height * 0.24
+	local baseDepth = 2.6
+	local coreDepth = 1.15
+	local slopeDepth = (baseDepth - coreDepth) * 0.5
+	local slopeH = height * 0.56
+
+	local base = makePart({
+		Name = "Base",
+		Size = Vector3.new(length, baseH, baseDepth),
+		CFrame = cf * CFrame.new(0, baseH * 0.5, 0),
+		Color = COLOR_DARK_CONCRETE,
+		Material = Enum.Material.Concrete,
+	})
+	base.Parent = model
+
+	local core = makePart({
+		Name = "Core",
+		Size = Vector3.new(length, height - baseH, coreDepth),
+		CFrame = cf * CFrame.new(0, baseH + (height - baseH) * 0.5, 0),
+		Color = COLOR_CONCRETE,
+		Material = Enum.Material.Concrete,
+	})
+	core.Parent = model
+
+	local frontSlope = makeWedge({
+		Name = "FrontSlope",
+		Size = Vector3.new(length, slopeH, slopeDepth),
+		CFrame = cf * CFrame.new(0, baseH + slopeH * 0.5, -(coreDepth * 0.5 + slopeDepth * 0.5)),
+		Color = COLOR_CONCRETE,
+		Material = Enum.Material.Concrete,
+	})
+	frontSlope.Parent = model
+
+	local backSlope = makeWedge({
+		Name = "BackSlope",
+		Size = Vector3.new(length, slopeH, slopeDepth),
+		CFrame = cf * CFrame.new(0, baseH + slopeH * 0.5, coreDepth * 0.5 + slopeDepth * 0.5) * CFrame.Angles(0, math.pi, 0),
+		Color = COLOR_CONCRETE,
+		Material = Enum.Material.Concrete,
+	})
+	backSlope.Parent = model
+
+	-- Top tactical hazard stripe
+	addPaintedStrip(model, Vector3.new(length + 0.04, 0.14, coreDepth + 0.04), cf * CFrame.new(0, height - 0.2, 0), COLOR_ACCENT_AMBER, name .. "_Stripe", Enum.Material.SmoothPlastic)
+
+	return model
 end
 
 local function buildArena1()
@@ -250,12 +496,12 @@ local function buildArena1()
 		createRicochetPanel(arena, CFrame.new(m.Pos) * m.Rot, Vector3.new(28, 20, 1.2), m.Color, "RicochetMid" .. i)
 	end
 
-	-- 4 Corner Sniper Towers (elevated platforms at y=16) with ramps
+	-- 4 Corner Sniper Towers (elevated platforms at y=16) with ramps & steel support columns
 	local towerPositions = {
-		{ Pos = Vector3.new(-52, 16, -52), RampStart = Vector3.new(-30, 1, -52), RampEnd = Vector3.new(-42, 16, -52) },
-		{ Pos = Vector3.new(52, 16, -52), RampStart = Vector3.new(30, 1, -52), RampEnd = Vector3.new(42, 16, -52) },
-		{ Pos = Vector3.new(-52, 16, 52), RampStart = Vector3.new(-30, 1, 52), RampEnd = Vector3.new(-42, 16, 52) },
-		{ Pos = Vector3.new(52, 16, 52), RampStart = Vector3.new(30, 1, 52), RampEnd = Vector3.new(42, 16, 52) },
+		{ Pos = Vector3.new(-52, 16, -52), RampStart = Vector3.new(-30, 1, -52), RampEnd = Vector3.new(-42, 16, -52), SignX = -1, SignZ = -1 },
+		{ Pos = Vector3.new(52, 16, -52), RampStart = Vector3.new(30, 1, -52), RampEnd = Vector3.new(42, 16, -52), SignX = 1, SignZ = -1 },
+		{ Pos = Vector3.new(-52, 16, 52), RampStart = Vector3.new(-30, 1, 52), RampEnd = Vector3.new(-42, 16, 52), SignX = -1, SignZ = 1 },
+		{ Pos = Vector3.new(52, 16, 52), RampStart = Vector3.new(30, 1, 52), RampEnd = Vector3.new(42, 16, 52), SignX = 1, SignZ = 1 },
 	}
 	for i, t in ipairs(towerPositions) do
 		local plat = makePart({
@@ -268,9 +514,33 @@ local function buildArena1()
 		plat.Parent = arena
 		addPaintedStrip(plat, Vector3.new(20.4, 0.3, 20.4), CFrame.new(t.Pos + Vector3.new(0, 0.9, 0)), COLOR_DARK_CONCRETE, "TowerTrim" .. i, Enum.Material.Metal)
 		createRamp(arena, t.RampStart, t.RampEnd, 7, COLOR_ACCENT_AMBER, "TowerRamp" .. i)
+
+		-- Architectural concrete support pillars & steel cross-beams under each tower
+		local innerX = t.Pos.X - t.SignX * 8
+		local outerX = t.Pos.X + t.SignX * 8
+		local innerZ = t.Pos.Z - t.SignZ * 8
+		local outerZ = t.Pos.Z + t.SignZ * 8
+		createConcretePillar(arena, Vector3.new(innerX, 1, innerZ), 14, 2.2, "TowerPillarInner" .. i)
+		createConcretePillar(arena, Vector3.new(outerX, 1, innerZ), 14, 2.2, "TowerPillarSideX" .. i)
+		createConcretePillar(arena, Vector3.new(innerX, 1, outerZ), 14, 2.2, "TowerPillarSideZ" .. i)
+		createSteelBeam(arena, Vector3.new(innerX, 14.3, innerZ), Vector3.new(outerX, 14.3, innerZ), 1.4, 1.0, "TowerBeamX" .. i)
+		createSteelBeam(arena, Vector3.new(innerX, 14.3, innerZ), Vector3.new(innerX, 14.3, outerZ), 1.4, 1.0, "TowerBeamZ" .. i)
 	end
 
-	-- Central elevated bridge/platform (y=12) + ramps
+	-- Perimeter architectural concrete pillars & overhead industrial steel beams
+	local wallPillarOffsets = { -36, 0, 36 }
+	for idx, offset in ipairs(wallPillarOffsets) do
+		createConcretePillar(arena, Vector3.new(offset, 1, -72.5), 30, 3.0, "WallPillarN" .. idx)
+		createConcretePillar(arena, Vector3.new(offset, 1, 72.5), 30, 3.0, "WallPillarS" .. idx)
+		createConcretePillar(arena, Vector3.new(-72.5, 1, offset), 30, 3.0, "WallPillarW" .. idx)
+		createConcretePillar(arena, Vector3.new(72.5, 1, offset), 30, 3.0, "WallPillarE" .. idx)
+	end
+	createSteelBeam(arena, Vector3.new(-72.5, 29.8, -36), Vector3.new(72.5, 29.8, -36), 1.8, 1.2, "OverheadBeamN")
+	createSteelBeam(arena, Vector3.new(-72.5, 29.8, 36), Vector3.new(72.5, 29.8, 36), 1.8, 1.2, "OverheadBeamS")
+	createSteelBeam(arena, Vector3.new(-36, 29.8, -72.5), Vector3.new(-36, 29.8, 72.5), 1.8, 1.2, "OverheadBeamW")
+	createSteelBeam(arena, Vector3.new(36, 29.8, -72.5), Vector3.new(36, 29.8, 72.5), 1.8, 1.2, "OverheadBeamE")
+
+	-- Central elevated bridge/platform (y=12) + ramps & supporting pillars/beams
 	local centerPlat = makePart({
 		Name = "CenterBridge",
 		Size = Vector3.new(34, 2, 18),
@@ -283,15 +553,29 @@ local function buildArena1()
 	createRamp(arena, Vector3.new(-36, 1, 0), Vector3.new(-17, 12, 0), 8, COLOR_ACCENT_AMBER, "CenterRampW")
 	createRamp(arena, Vector3.new(36, 1, 0), Vector3.new(17, 12, 0), 8, COLOR_ACCENT_AMBER, "CenterRampE")
 
-	-- Industrial crates & concrete barriers for tactical cover
-	createIndustrialCrate(arena, Vector3.new(-22, 4, -20), Vector3.new(6, 6, 6), COLOR_CRATE_OLIVE, Enum.Material.CorrugatedMetal, 10, "CrateNW")
-	createIndustrialCrate(arena, Vector3.new(22, 4, -20), Vector3.new(6, 6, 6), COLOR_CRATE_TAN, Enum.Material.CorrugatedMetal, -15, "CrateNE")
-	createIndustrialCrate(arena, Vector3.new(-22, 4, 20), Vector3.new(6, 6, 6), COLOR_CRATE_TAN, Enum.Material.CorrugatedMetal, -10, "CrateSW")
-	createIndustrialCrate(arena, Vector3.new(22, 4, 20), Vector3.new(6, 6, 6), COLOR_CRATE_OLIVE, Enum.Material.CorrugatedMetal, 15, "CrateSE")
-	createIndustrialCrate(arena, Vector3.new(0, 3, -34), Vector3.new(12, 4, 2.5), COLOR_CONCRETE, Enum.Material.Concrete, 0, "BarrierN")
-	createIndustrialCrate(arena, Vector3.new(0, 3, 34), Vector3.new(12, 4, 2.5), COLOR_CONCRETE, Enum.Material.Concrete, 0, "BarrierS")
-	createIndustrialCrate(arena, Vector3.new(-46, 3.5, 0), Vector3.new(3, 5, 10), COLOR_CRATE_OLIVE, Enum.Material.CorrugatedMetal, 0, "ContainerW")
-	createIndustrialCrate(arena, Vector3.new(46, 3.5, 0), Vector3.new(3, 5, 10), COLOR_CRATE_OLIVE, Enum.Material.CorrugatedMetal, 0, "ContainerE")
+	for _, xSign in ipairs({ -1, 1 }) do
+		for _, zSign in ipairs({ -1, 1 }) do
+			createConcretePillar(arena, Vector3.new(xSign * 14, 1, zSign * 7), 10, 2.2, "CenterPillar_" .. xSign .. "_" .. zSign)
+		end
+		createSteelBeam(arena, Vector3.new(xSign * 14, 10.3, -7), Vector3.new(xSign * 14, 10.3, 7), 1.4, 1.0, "CenterBeamZ_" .. xSign)
+	end
+	createSteelBeam(arena, Vector3.new(-14, 10.3, -7), Vector3.new(14, 10.3, -7), 1.4, 1.0, "CenterBeamN")
+	createSteelBeam(arena, Vector3.new(-14, 10.3, 7), Vector3.new(14, 10.3, 7), 1.4, 1.0, "CenterBeamS")
+
+	-- Tactical wooden/metal shipping-crate covers with trim & realistic concrete barriers
+	createShippingCrate(arena, Vector3.new(-22, 4, -20), Vector3.new(6, 6, 6), COLOR_WOOD, Enum.Material.WoodPlanks, 10, "CrateNW")
+	createShippingCrate(arena, Vector3.new(22, 4, -20), Vector3.new(6, 6, 6), COLOR_CRATE_TAN, Enum.Material.CorrugatedMetal, -15, "CrateNE")
+	createShippingCrate(arena, Vector3.new(-22, 4, 20), Vector3.new(6, 6, 6), COLOR_CRATE_TAN, Enum.Material.CorrugatedMetal, -10, "CrateSW")
+	createShippingCrate(arena, Vector3.new(22, 4, 20), Vector3.new(6, 6, 6), COLOR_WOOD, Enum.Material.WoodPlanks, 15, "CrateSE")
+	createShippingCrate(arena, Vector3.new(-46, 3.5, 0), Vector3.new(3.5, 5, 10), COLOR_CRATE_OLIVE, Enum.Material.CorrugatedMetal, 0, "ContainerW")
+	createShippingCrate(arena, Vector3.new(46, 3.5, 0), Vector3.new(3.5, 5, 10), COLOR_CRATE_OLIVE, Enum.Material.CorrugatedMetal, 0, "ContainerE")
+
+	createConcreteBarrier(arena, Vector3.new(0, 1, -34), 12, 4.2, 0, "BarrierN")
+	createConcreteBarrier(arena, Vector3.new(0, 1, 34), 12, 4.2, 0, "BarrierS")
+	createConcreteBarrier(arena, Vector3.new(-24, 1, -40), 9, 4.0, 20, "BarrierNW")
+	createConcreteBarrier(arena, Vector3.new(24, 1, -40), 9, 4.0, -20, "BarrierNE")
+	createConcreteBarrier(arena, Vector3.new(-24, 1, 40), 9, 4.0, -20, "BarrierSW")
+	createConcreteBarrier(arena, Vector3.new(24, 1, 40), 9, 4.0, 20, "BarrierSE")
 
 	-- 4 JumpPads launching players upward
 	local jumpPads = {
@@ -458,6 +742,22 @@ local function buildLobby()
 
 	-- Ricochet practice wall behind targets
 	createRicochetPanel(lobby, CFrame.new(0, 7, 96.5), Vector3.new(28, 12, 1), COLOR_ACCENT_AMBER, "LobbyRicochetPanel")
+
+	-- Architectural concrete pillars, overhead steel beams, firing-line barriers & tactical crates
+	createConcretePillar(lobby, Vector3.new(-27, 0.5, 98), 14, 2.6, "LobbyPillarNW")
+	createConcretePillar(lobby, Vector3.new(27, 0.5, 98), 14, 2.6, "LobbyPillarNE")
+	createConcretePillar(lobby, Vector3.new(-27, 0.5, 142), 14, 2.6, "LobbyPillarSW")
+	createConcretePillar(lobby, Vector3.new(27, 0.5, 142), 14, 2.6, "LobbyPillarSE")
+
+	createSteelBeam(lobby, Vector3.new(-27, 13.8, 98), Vector3.new(27, 13.8, 98), 1.4, 1.0, "LobbyBeamN")
+	createSteelBeam(lobby, Vector3.new(-27, 13.8, 142), Vector3.new(27, 13.8, 142), 1.4, 1.0, "LobbyBeamS")
+	createSteelBeam(lobby, Vector3.new(-27, 13.8, 98), Vector3.new(-27, 13.8, 142), 1.4, 1.0, "LobbyBeamW")
+	createSteelBeam(lobby, Vector3.new(27, 13.8, 98), Vector3.new(27, 13.8, 142), 1.4, 1.0, "LobbyBeamE")
+
+	createConcreteBarrier(lobby, Vector3.new(-11, 0.5, 114), 8, 3.6, 0, "LobbyBarrierW")
+	createConcreteBarrier(lobby, Vector3.new(11, 0.5, 114), 8, 3.6, 0, "LobbyBarrierE")
+	createShippingCrate(lobby, Vector3.new(-23, 3.0, 120), Vector3.new(5, 5, 5), COLOR_WOOD, Enum.Material.WoodPlanks, 12, "LobbyCrateW")
+	createShippingCrate(lobby, Vector3.new(23, 3.0, 120), Vector3.new(5, 5, 5), COLOR_CRATE_OLIVE, Enum.Material.CorrugatedMetal, -12, "LobbyCrateE")
 
 	-- 3 glowing Practice Targets
 	local targetPositions = {
